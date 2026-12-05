@@ -45,41 +45,47 @@
   --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
 }
 
-html {
-  font-size: 100%;
-  -webkit-text-size-adjust: 100%;
-}
-html.large-text {
-  font-size: 125%;
-}
+@layer base {
+  html {
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+  html.large-text {
+    font-size: 125%;
+  }
+  
+  body {
+    background: var(--papier);
+    color: var(--graphite);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--nuit);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  
+  :focus-visible {
+    outline: 3px solid var(--encre);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  
+  ::selection {
+    background: var(--encre-clair);
+    color: var(--nuit);
+  }
+  
+  }
 
-body {
-  background: var(--papier);
-  color: var(--graphite);
-  font-family: var(--font-sans);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-
-h1,
-h2,
-h3,
 .font-display {
   font-family: var(--font-display);
-  color: var(--nuit);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-
-:focus-visible {
-  outline: 3px solid var(--encre);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-
-::selection {
-  background: var(--encre-clair);
-  color: var(--nuit);
 }
 
 /* Paper grain: a subtle dot grid behind hero areas */
@@ -90,8 +96,8 @@ h3,
 
 .guilloche {
   background-image:
-    repeating-radial-gradient(circle at 0 0, transparent 0, transparent 9px, rgba(169, 174, 255, 0.12) 10px, transparent 11px),
-    repeating-radial-gradient(circle at 100% 100%, transparent 0, transparent 9px, rgba(169, 174, 255, 0.1) 10px, transparent 11px);
+    repeating-radial-gradient(circle at 0 0, transparent 0, transparent 9px, rgba(169, 174, 255, 0.06) 10px, transparent 11px),
+    repeating-radial-gradient(circle at 100% 100%, transparent 0, transparent 9px, rgba(169, 174, 255, 0.05) 10px, transparent 11px);
 }
 
 /* ---------- The single orchestrated motion: stamp + highlighter ---------- */

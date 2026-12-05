@@ -64,7 +64,7 @@ export function SourceChip({ fact, compact }: { fact: ShownFact; compact?: boole
   );
 }
 
-export function urgencyLabel(u: Urgency, dueDate?: string): "on_track" | "soon" | "overdue" | "hard_soon" {
+export function urgencyLabel(u: Urgency): "on_track" | "soon" | "overdue" | "hard_soon" {
   if (u === "none") return "on_track";
   return u;
 }

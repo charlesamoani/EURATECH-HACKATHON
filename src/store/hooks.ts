@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { useAppStore } from "./useAppStore";
 import { facts, journeys } from "@/lib/content";
 import { plan } from "@/lib/journey/plan";
@@ -10,13 +10,13 @@ import { resolveText } from "@/lib/facts";
 
 /** True once the persisted store has rehydrated on the client. */
 export function useHydrated(): boolean {
-  const [h, setH] = useState(() => useAppStore.persist?.hasHydrated?.() ?? false);
-  useEffect(() => {
-    const unsub = useAppStore.persist.onFinishHydration(() => setH(true));
-    if (useAppStore.persist.hasHydrated()) setH(true);
-    return unsub;
-  }, []);
-  return h;
+  // The server snapshot is false, so the hydration render never sees the
+  // persisted profile; React re-renders once the store has rehydrated.
+  return useSyncExternalStore(
+    (cb) => useAppStore.persist.onFinishHydration(cb),
+    () => useAppStore.persist.hasHydrated(),
+    () => false,
+  );
 }
 
 /** Today's date. Overridable with ?today=YYYY-MM-DD for rehearsals. */
