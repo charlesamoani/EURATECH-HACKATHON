@@ -55,6 +55,8 @@ export const Profile = z.object({
   language: Language,
   explainLanguage: ExplainLanguage,
   housing: z.enum(["tenant", "crous", "hosted"]).optional(),
+  /** Self-reported, optional. Used only to explain the path, never to decide a requirement. */
+  frenchLevel: z.enum(["beginner", "intermediate", "fluent"]).optional(),
   isMeansTestedScholar: z.boolean().optional(),
   resources: z.enum(["scholarship", "job", "sponsor", "own_funds"]).optional(),
   diplomaLevel: z.enum(["licence_pro", "master_equiv", "other"]).optional(),

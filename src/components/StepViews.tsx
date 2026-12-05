@@ -10,6 +10,7 @@ import type { PlanStep, StepStatus } from "@/lib/contracts";
 import { useAppStore } from "@/store/useAppStore";
 import { pickCopy, pickList, usePlan, useT } from "@/store/hooks";
 import { DetourNote } from "./DetourNote";
+import { WhyForYou } from "./WhyForYou";
 import { Pictogram } from "./Pictogram";
 import { DueChip, SourceChip, StampChip } from "./Chips";
 import { WordChip } from "./Words";
@@ -198,6 +199,8 @@ export function StepScreen({ step, index, total }: { step: PlanStep; index: numb
             </div>
           )}
 
+          <WhyForYou step={step} className="mt-5" />
+
           {step.factsToShow.length > 0 && (
             <div className="mt-5">
               <button type="button" onClick={() => setMore(!more)} aria-expanded={more} className="inline-flex min-h-11 items-center gap-1 font-semibold text-encre">
@@ -265,6 +268,7 @@ export function StepCard({ step, headingLevel = 1 }: { step: PlanStep; headingLe
           <H className="mt-3 font-display text-2xl font-extrabold leading-tight sm:text-3xl">{pickCopy(step.title, mode)}</H>
           <p className="mt-2 text-[17px] leading-relaxed text-graphite">{pickCopy(step.why, mode)}</p>
           <DetourNote step={step} />
+          <WhyForYou step={step} className="mt-4" />
           {step.dueDate && step.windowEnd && (
             <p className="mt-2 text-[15px] font-semibold text-nuit">
               {formatDate(step.dueDate)} → {formatDate(step.windowEnd)}
@@ -373,6 +377,7 @@ export function StepRow({ step, defaultOpen = false }: { step: PlanStep; default
             </p>
           )}
           <p className="text-graphite">{pickCopy(step.why, mode)}</p>
+          <WhyForYou step={step} />
           <ul className="list-inside list-disc text-nuit">
             {pickList(step.how, mode).map((h) => (
               <li key={h}>{h}</li>
