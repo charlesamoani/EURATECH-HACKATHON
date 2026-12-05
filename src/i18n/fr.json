@@ -371,5 +371,10 @@
   "nf.title": "Cette page n'existe pas",
   "nf.body": "Le lien est peut-être ancien. Votre plan reste enregistré sur cet appareil.",
   "nf.home": "Aller à l'accueil",
-  "step.missing": "Cette étape n'est pas dans votre plan."
+  "step.missing": "Cette étape n'est pas dans votre plan.",
+  "words.notinlist": "Ce mot n'est pas dans la liste que nous utilisons.",
+  "words.aioff": "Les explications par IA sont désactivées dans cette démo.",
+  "words.aioff.d": "Voici les mots les plus proches dans la liste que nous utilisons.",
+  "words.fallback": "Mots les plus proches dans la liste",
+  "words.closestpair": "Le plus proche en {country} : {local}"
 }

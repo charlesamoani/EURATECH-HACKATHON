@@ -371,5 +371,10 @@
   "nf.title": "This page is not here",
   "nf.body": "The link may be old. Your plan is still saved on this device.",
   "nf.home": "Go to the home page",
-  "step.missing": "This step is not in your plan."
+  "step.missing": "This step is not in your plan.",
+  "words.notinlist": "This word is not in the list we use.",
+  "words.aioff": "AI explanations are off in this demo.",
+  "words.aioff.d": "Here are the closest words from the list we use.",
+  "words.fallback": "Closest words in the list",
+  "words.closestpair": "Closest in {country}: {local}"
 }

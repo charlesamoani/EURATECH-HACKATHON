@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Search, Check, Minus, Sparkles, ArrowRight } from "lucide-react";
+import { Search, Check, Minus, ArrowRight } from "lucide-react";
 import { Suspense } from "react";
 import { useAppStore } from "@/store/useAppStore";
 import { pickCopy, useMode, useT } from "@/store/hooks";
@@ -13,43 +13,44 @@ import { StampReveal } from "@/components/StampReveal";
 import { CountryBadge } from "@/components/CountryBadge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { fetchRuntimeConfig } from "@/lib/upload";
+import { explainAvailable, fallbackEntries, requestExplanation, type ExplainOutcome } from "@/lib/words/explain";
+import { UnknownWordPanel, type UnknownWordState } from "@/components/UnknownWord";
 
-function ResultCard({ result, country, play }: { result: LookupResult; country: string; play: boolean }) {
+function ResultCard({ result, country, play, onPick }: { result: LookupResult; country: string; play: boolean; onPick: (fr: string) => void }) {
   const t = useT();
   const mode = useMode();
   const lang = useAppStore((s) => s.profile?.language ?? "en");
-  const [ai, setAi] = useState<{ state: "idle" | "loading" | "ok" | "fail"; text?: string }>({ state: "idle" });
+  const [ai, setAi] = useState<UnknownWordState>({ phase: "idle" });
   const cName = countryName(country, lang);
 
   if (result.kind === "unknown") {
     const ask = async () => {
-      setAi({ state: "loading" });
-      try {
-        const r = await fetch("/api/explain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ term: result.query, language: lang }) });
-        const j = await r.json();
-        setAi(r.ok ? { state: "ok", text: j.plain } : { state: "fail" });
-      } catch {
-        setAi({ state: "fail" });
-      }
+      setAi({ phase: "loading" });
+      // Skip the request when the server says AI explanations are off: no failed call, same notice.
+      const cfg = await fetchRuntimeConfig().catch(() => null);
+      const outcome: ExplainOutcome = explainAvailable(cfg) ? await requestExplanation(result.query, lang) : { kind: "off" };
+      setAi({ phase: "done", outcome });
     };
     return (
-      <div className="rounded-2xl border border-dashed border-brume bg-white p-6">
-        <p className="font-display text-2xl font-bold">“{result.query}”</p>
-        <p className="mt-2 text-graphite">This word is not in our checked list.</p>
-        {ai.state === "idle" && (
-          <button type="button" onClick={ask} className={cn(buttonVariants({ variant: "secondary" }), "mt-4")}>
-            <Sparkles size={16} aria-hidden /> {t("words.ask")}
-          </button>
-        )}
-        {ai.state === "loading" && <p className="mt-4 text-graphite">…</p>}
-        {ai.state === "ok" && (
-          <div className="mt-4 rounded-lg bg-warn-bg p-4">
-            <p className="text-sm font-bold text-warn">{t("words.ai")}</p>
-            <p className="mt-1 text-nuit">{ai.text}</p>
-          </div>
-        )}
-        {ai.state === "fail" && <p className="mt-4 rounded-lg bg-none-bg p-3 text-nuit">{t("words.aifail")}</p>}
-      </div>
+      <UnknownWordPanel
+        query={result.query}
+        state={ai}
+        entries={fallbackEntries(result.query, glossary, countryPacks, country)}
+        plainOf={(e) => pickCopy(e.term.plain, mode)}
+        onAsk={ask}
+        onPick={onPick}
+        labels={{
+          notInList: t("words.notinlist"),
+          ask: t("words.ask"),
+          aiLabel: t("words.ai"),
+          off: t("words.aioff"),
+          offHint: t("words.aioff.d"),
+          failed: t("words.aifail"),
+          closest: t("words.fallback"),
+          closestIn: (local) => t("words.closestpair", { country: cName, local }),
+        }}
+      />
     );
   }
 
@@ -246,7 +247,7 @@ function WordsInner() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
         <div className="space-y-6" aria-live="polite">
           {result ? (
-            <ResultCard result={result} country={country} play={play} />
+            <ResultCard key={submitted} result={result} country={country} play={play} onPick={run} />
           ) : (
             <div className="rounded-2xl border border-brume bg-white p-6">
               <p className="text-lg text-graphite">{t("words.search")}</p>
