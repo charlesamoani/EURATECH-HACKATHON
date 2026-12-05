@@ -1,0 +1,659 @@
+[
+  {
+    "fileName": "ama-passport.svg",
+    "hash": "5aa9e2c0d47106ed37fb45a4b7a38cd35b0abaeb0af51d2ec94a85314c6ee805",
+    "docType": "passport",
+    "set": "first",
+    "slot": "passport",
+    "packId": "student_permit_renewal_lille",
+    "extraction": {
+      "docType": "passport",
+      "fields": {
+        "holder_name": {
+          "value": "AMA EXAMPLE",
+          "confidence": 0.97
+        },
+        "passport_number": {
+          "value": "X0000001",
+          "confidence": 0.95
+        },
+        "nationality": {
+          "value": "GHA",
+          "confidence": 0.9
+        },
+        "birth_date": {
+          "value": "2001-04-12",
+          "confidence": 0.95
+        },
+        "expiry_date": {
+          "value": "2030-04-01",
+          "confidence": 0.96
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-passport.svg",
+      "hash": "5aa9e2c0d47106ed37fb45a4b7a38cd35b0abaeb0af51d2ec94a85314c6ee805",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-passport.svg",
+    "hash": "5aa9e2c0d47106ed37fb45a4b7a38cd35b0abaeb0af51d2ec94a85314c6ee805",
+    "docType": "passport",
+    "set": "fixed",
+    "slot": "passport",
+    "packId": "student_permit_renewal_lille",
+    "extraction": {
+      "docType": "passport",
+      "fields": {
+        "holder_name": {
+          "value": "AMA EXAMPLE",
+          "confidence": 0.97
+        },
+        "passport_number": {
+          "value": "X0000001",
+          "confidence": 0.95
+        },
+        "nationality": {
+          "value": "GHA",
+          "confidence": 0.9
+        },
+        "birth_date": {
+          "value": "2001-04-12",
+          "confidence": 0.95
+        },
+        "expiry_date": {
+          "value": "2030-04-01",
+          "confidence": 0.96
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-passport.svg",
+      "hash": "5aa9e2c0d47106ed37fb45a4b7a38cd35b0abaeb0af51d2ec94a85314c6ee805",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-passport.svg",
+    "hash": "5aa9e2c0d47106ed37fb45a4b7a38cd35b0abaeb0af51d2ec94a85314c6ee805",
+    "docType": "passport",
+    "set": "first",
+    "slot": "passport",
+    "packId": "vlsts_validation",
+    "extraction": {
+      "docType": "passport",
+      "fields": {
+        "holder_name": {
+          "value": "AMA EXAMPLE",
+          "confidence": 0.97
+        },
+        "passport_number": {
+          "value": "X0000001",
+          "confidence": 0.95
+        },
+        "nationality": {
+          "value": "GHA",
+          "confidence": 0.9
+        },
+        "birth_date": {
+          "value": "2001-04-12",
+          "confidence": 0.95
+        },
+        "expiry_date": {
+          "value": "2030-04-01",
+          "confidence": 0.96
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-passport.svg",
+      "hash": "5aa9e2c0d47106ed37fb45a4b7a38cd35b0abaeb0af51d2ec94a85314c6ee805",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-passport.svg",
+    "hash": "5aa9e2c0d47106ed37fb45a4b7a38cd35b0abaeb0af51d2ec94a85314c6ee805",
+    "docType": "passport",
+    "set": "fixed",
+    "slot": "passport",
+    "packId": "vlsts_validation",
+    "extraction": {
+      "docType": "passport",
+      "fields": {
+        "holder_name": {
+          "value": "AMA EXAMPLE",
+          "confidence": 0.97
+        },
+        "passport_number": {
+          "value": "X0000001",
+          "confidence": 0.95
+        },
+        "nationality": {
+          "value": "GHA",
+          "confidence": 0.9
+        },
+        "birth_date": {
+          "value": "2001-04-12",
+          "confidence": 0.95
+        },
+        "expiry_date": {
+          "value": "2030-04-01",
+          "confidence": 0.96
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-passport.svg",
+      "hash": "5aa9e2c0d47106ed37fb45a4b7a38cd35b0abaeb0af51d2ec94a85314c6ee805",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-permit.svg",
+    "hash": "5387596b3ca87596847407458c9dd583ac23ad213620b0e1fc3d5465855f741c",
+    "docType": "residence_permit",
+    "set": "first",
+    "slot": "permit",
+    "packId": "student_permit_renewal_lille",
+    "extraction": {
+      "docType": "residence_permit",
+      "fields": {
+        "holder_name": {
+          "value": "AMA EXAMPLE",
+          "confidence": 0.96
+        },
+        "permit_number": {
+          "value": "SAMPLE-0042",
+          "confidence": 0.93
+        },
+        "expiry_date": {
+          "value": "2027-03-10",
+          "confidence": 0.95
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-permit.svg",
+      "hash": "5387596b3ca87596847407458c9dd583ac23ad213620b0e1fc3d5465855f741c",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-permit.svg",
+    "hash": "5387596b3ca87596847407458c9dd583ac23ad213620b0e1fc3d5465855f741c",
+    "docType": "residence_permit",
+    "set": "fixed",
+    "slot": "permit",
+    "packId": "student_permit_renewal_lille",
+    "extraction": {
+      "docType": "residence_permit",
+      "fields": {
+        "holder_name": {
+          "value": "AMA EXAMPLE",
+          "confidence": 0.96
+        },
+        "permit_number": {
+          "value": "SAMPLE-0042",
+          "confidence": 0.93
+        },
+        "expiry_date": {
+          "value": "2027-03-10",
+          "confidence": 0.95
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-permit.svg",
+      "hash": "5387596b3ca87596847407458c9dd583ac23ad213620b0e1fc3d5465855f741c",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-enrolment-2025.svg",
+    "hash": "6c9b8230fca00c4e1342595f79ff938919a9d9bc7c2acfcb9c1f053c1942ddf0",
+    "docType": "enrolment_certificate",
+    "set": "first",
+    "slot": "enrolment",
+    "packId": "student_permit_renewal_lille",
+    "extraction": {
+      "docType": "enrolment_certificate",
+      "fields": {
+        "student_name": {
+          "value": "Ama Example",
+          "confidence": 0.95
+        },
+        "institution": {
+          "value": "Université Fictive de Lille",
+          "confidence": 0.9
+        },
+        "academic_year": {
+          "value": "2025-2026",
+          "confidence": 0.94
+        },
+        "issue_date": {
+          "value": "2025-09-15",
+          "confidence": 0.9
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-enrolment-2025.svg",
+      "hash": "6c9b8230fca00c4e1342595f79ff938919a9d9bc7c2acfcb9c1f053c1942ddf0",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-enrolment-2026.svg",
+    "hash": "9df6683bd3820137e820f297fe31c9d2ee19cb088d202693ed8298b9e631bdbb",
+    "docType": "enrolment_certificate",
+    "set": "fixed",
+    "slot": "enrolment",
+    "packId": "student_permit_renewal_lille",
+    "extraction": {
+      "docType": "enrolment_certificate",
+      "fields": {
+        "student_name": {
+          "value": "Ama Example",
+          "confidence": 0.95
+        },
+        "institution": {
+          "value": "Université Fictive de Lille",
+          "confidence": 0.9
+        },
+        "academic_year": {
+          "value": "2026-2027",
+          "confidence": 0.95
+        },
+        "issue_date": {
+          "value": "2026-09-14",
+          "confidence": 0.92
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-enrolment-2026.svg",
+      "hash": "9df6683bd3820137e820f297fe31c9d2ee19cb088d202693ed8298b9e631bdbb",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-address-blurry.svg",
+    "hash": "bafe7e26bd4a8501486be6623b895dfc7d7e8ea3c99cdf0b72927cc3c8517582",
+    "docType": "proof_of_address",
+    "set": "first",
+    "slot": "address",
+    "packId": "student_permit_renewal_lille",
+    "extraction": {
+      "docType": "proof_of_address",
+      "fields": {
+        "holder_name": {
+          "value": "Kofi Mensah-Example",
+          "confidence": 0.92
+        },
+        "address": {
+          "value": "12 rue Exemple, 59000 Lille",
+          "confidence": 0.9
+        },
+        "issue_date": {
+          "value": "2026-11-0?",
+          "confidence": 0.4
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-address-blurry.svg",
+      "hash": "bafe7e26bd4a8501486be6623b895dfc7d7e8ea3c99cdf0b72927cc3c8517582",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-address-nov.svg",
+    "hash": "06b5a87a3e9ea18a998668aa2b90fe6b0de90cdcee95dc0a4461f6a1b55b3547",
+    "docType": "proof_of_address",
+    "set": "fixed",
+    "slot": "address",
+    "packId": "student_permit_renewal_lille",
+    "extraction": {
+      "docType": "proof_of_address",
+      "fields": {
+        "holder_name": {
+          "value": "Kofi Mensah-Example",
+          "confidence": 0.93
+        },
+        "address": {
+          "value": "12 rue Exemple, 59000 Lille",
+          "confidence": 0.92
+        },
+        "issue_date": {
+          "value": "2026-11-02",
+          "confidence": 0.95
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-address-nov.svg",
+      "hash": "06b5a87a3e9ea18a998668aa2b90fe6b0de90cdcee95dc0a4461f6a1b55b3547",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-host-unsigned.svg",
+    "hash": "5250bf676fba24778657413c9f8cad4186fdf3655940be62e4d9a5448ba6967f",
+    "docType": "host_attestation",
+    "set": "first",
+    "slot": "host",
+    "packId": "student_permit_renewal_lille",
+    "extraction": {
+      "docType": "host_attestation",
+      "fields": {
+        "host_name": {
+          "value": "Kwame Example",
+          "confidence": 0.94
+        },
+        "guest_name": {
+          "value": "Ama Example",
+          "confidence": 0.94
+        },
+        "address": {
+          "value": "12 rue Exemple, 59000 Lille",
+          "confidence": 0.9
+        },
+        "issue_date": {
+          "value": "2026-11-18",
+          "confidence": 0.93
+        },
+        "signature_present": {
+          "value": "no",
+          "confidence": 0.9
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-host-unsigned.svg",
+      "hash": "5250bf676fba24778657413c9f8cad4186fdf3655940be62e4d9a5448ba6967f",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-host-signed.svg",
+    "hash": "6e41000e7cc6d9cc8f60f57f054abd95b6e6b72b0da75f150d1e7ca952ef57e1",
+    "docType": "host_attestation",
+    "set": "fixed",
+    "slot": "host",
+    "packId": "student_permit_renewal_lille",
+    "extraction": {
+      "docType": "host_attestation",
+      "fields": {
+        "host_name": {
+          "value": "Kofi Mensah-Example",
+          "confidence": 0.94
+        },
+        "guest_name": {
+          "value": "Ama Example",
+          "confidence": 0.94
+        },
+        "address": {
+          "value": "12 rue Exemple, 59000 Lille",
+          "confidence": 0.9
+        },
+        "issue_date": {
+          "value": "2026-11-25",
+          "confidence": 0.93
+        },
+        "signature_present": {
+          "value": "yes",
+          "confidence": 0.88
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-host-signed.svg",
+      "hash": "6e41000e7cc6d9cc8f60f57f054abd95b6e6b72b0da75f150d1e7ca952ef57e1",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-resources.svg",
+    "hash": "b7cc4c8035ac0868636bc3659c12e98a9e5303836eaf8753f7bb6b561b6a9b97",
+    "docType": "bank_certificate",
+    "set": "first",
+    "slot": "resources",
+    "packId": "student_permit_renewal_lille",
+    "extraction": {
+      "docType": "bank_certificate",
+      "fields": {
+        "holder_name": {
+          "value": "Ama Example",
+          "confidence": 0.93
+        },
+        "currency": {
+          "value": "EUR",
+          "confidence": 0.96
+        },
+        "language": {
+          "value": "fr",
+          "confidence": 0.9
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-resources.svg",
+      "hash": "b7cc4c8035ac0868636bc3659c12e98a9e5303836eaf8753f7bb6b561b6a9b97",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-resources.svg",
+    "hash": "b7cc4c8035ac0868636bc3659c12e98a9e5303836eaf8753f7bb6b561b6a9b97",
+    "docType": "bank_certificate",
+    "set": "fixed",
+    "slot": "resources",
+    "packId": "student_permit_renewal_lille",
+    "extraction": {
+      "docType": "bank_certificate",
+      "fields": {
+        "holder_name": {
+          "value": "Ama Example",
+          "confidence": 0.93
+        },
+        "currency": {
+          "value": "EUR",
+          "confidence": 0.96
+        },
+        "language": {
+          "value": "fr",
+          "confidence": 0.9
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-resources.svg",
+      "hash": "b7cc4c8035ac0868636bc3659c12e98a9e5303836eaf8753f7bb6b561b6a9b97",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-republic.svg",
+    "hash": "4f857be62f22065db7800e91e9377698355fca86665ef65ef39ef3aa63e24885",
+    "docType": "republic_commitment",
+    "set": "first",
+    "slot": "republic",
+    "packId": "student_permit_renewal_lille",
+    "extraction": {
+      "docType": "republic_commitment",
+      "fields": {
+        "holder_name": {
+          "value": "Ama Example",
+          "confidence": 0.94
+        },
+        "signature_present": {
+          "value": "yes",
+          "confidence": 0.9
+        },
+        "sign_date": {
+          "value": "2026-11-19",
+          "confidence": 0.92
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-republic.svg",
+      "hash": "4f857be62f22065db7800e91e9377698355fca86665ef65ef39ef3aa63e24885",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-republic.svg",
+    "hash": "4f857be62f22065db7800e91e9377698355fca86665ef65ef39ef3aa63e24885",
+    "docType": "republic_commitment",
+    "set": "fixed",
+    "slot": "republic",
+    "packId": "student_permit_renewal_lille",
+    "extraction": {
+      "docType": "republic_commitment",
+      "fields": {
+        "holder_name": {
+          "value": "Ama Example",
+          "confidence": 0.94
+        },
+        "signature_present": {
+          "value": "yes",
+          "confidence": 0.9
+        },
+        "sign_date": {
+          "value": "2026-11-19",
+          "confidence": 0.92
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-republic.svg",
+      "hash": "4f857be62f22065db7800e91e9377698355fca86665ef65ef39ef3aa63e24885",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-visa.svg",
+    "hash": "d61f3035463770eda853c4464c82fcdc9405389ca43245f137ce37324a0dbe22",
+    "docType": "vlsts_visa",
+    "set": "first",
+    "slot": "visa",
+    "packId": "vlsts_validation",
+    "extraction": {
+      "docType": "vlsts_visa",
+      "fields": {
+        "holder_name": {
+          "value": "AMA EXAMPLE",
+          "confidence": 0.95
+        },
+        "visa_number": {
+          "value": "SAMPLE-V-7781",
+          "confidence": 0.92
+        },
+        "validity_start": {
+          "value": "2026-03-01",
+          "confidence": 0.95
+        },
+        "validity_end": {
+          "value": "2027-02-28",
+          "confidence": 0.95
+        },
+        "entry_date": {
+          "value": "2026-03-10",
+          "confidence": 0.88
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-visa.svg",
+      "hash": "d61f3035463770eda853c4464c82fcdc9405389ca43245f137ce37324a0dbe22",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "ama-visa.svg",
+    "hash": "d61f3035463770eda853c4464c82fcdc9405389ca43245f137ce37324a0dbe22",
+    "docType": "vlsts_visa",
+    "set": "fixed",
+    "slot": "visa",
+    "packId": "vlsts_validation",
+    "extraction": {
+      "docType": "vlsts_visa",
+      "fields": {
+        "holder_name": {
+          "value": "AMA EXAMPLE",
+          "confidence": 0.95
+        },
+        "visa_number": {
+          "value": "SAMPLE-V-7781",
+          "confidence": 0.92
+        },
+        "validity_start": {
+          "value": "2026-03-01",
+          "confidence": 0.95
+        },
+        "validity_end": {
+          "value": "2027-02-28",
+          "confidence": 0.95
+        },
+        "entry_date": {
+          "value": "2026-03-10",
+          "confidence": 0.88
+        }
+      },
+      "unreadableFields": [],
+      "fileName": "ama-visa.svg",
+      "hash": "d61f3035463770eda853c4464c82fcdc9405389ca43245f137ce37324a0dbe22",
+      "corrected": []
+    }
+  },
+  {
+    "fileName": "letter-prefecture-sample.svg",
+    "hash": "1ac7a01e06c2365482c2bf53fbea0187b44cf1e944069b4e708f546b62864d97",
+    "docType": "other",
+    "set": "letter",
+    "slot": "letter",
+    "packId": "letter",
+    "letter": {
+      "sender": "Préfecture du Nord (sample)",
+      "letterType": "Decision on a residence application",
+      "summary": "The prefecture says it refused your residence request. The letter says you can challenge the decision in court within a time limit.",
+      "actions": [
+        "Contact a person who gives free legal help today",
+        "Keep the letter and its envelope"
+      ],
+      "requestedDocuments": [],
+      "dates": [
+        {
+          "label": "Time limit to challenge, as printed",
+          "date": "2026-12-31",
+          "sourceSentence": "Vous disposez d'un délai de recours de 30 jours devant le tribunal administratif de Lille."
+        }
+      ],
+      "containsLegalDecision": true,
+      "extractedText": "Madame Ama Example, Après examen de votre demande, je vous informe d'une décision de refus de séjour. Vous disposez d'un délai de recours de 30 jours devant le tribunal administratif de Lille. Date 2026-12-01"
+    }
+  },
+  {
+    "fileName": "letter-ofii-sample.svg",
+    "hash": "5bec886edf4f2b0d2371bf492347520c9e99a256de26e59564ea03f3667b8161",
+    "docType": "other",
+    "set": "letter",
+    "slot": "letter",
+    "packId": "letter",
+    "letter": {
+      "sender": "OFII Lille (sample)",
+      "letterType": "Appointment letter",
+      "summary": "OFII invites you to a welcome appointment. Bring your passport and a photo.",
+      "actions": [
+        "Go to the appointment on the date printed",
+        "Bring your passport and an ID photo"
+      ],
+      "requestedDocuments": [
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "ID photo",
+          "docType": "other"
+        }
+      ],
+      "dates": [
+        {
+          "label": "Appointment",
+          "date": "2027-01-14",
+          "sourceSentence": "Vous êtes invitée à un rendez-vous d'accueil le 2027-01-14 à 9h30."
+        }
+      ],
+      "containsLegalDecision": false,
+      "extractedText": "Madame Ama Example, Vous êtes invitée à un rendez-vous d'accueil le 2027-01-14 à 9h30, 2 rue Exemple, Lille. Merci d'apporter votre passeport et une photo."
+    }
+  }
+]

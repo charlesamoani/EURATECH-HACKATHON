@@ -1,0 +1,83 @@
+{
+  "id": "vlsts_validation",
+  "title": "VLS-TS confirmation",
+  "stepId": "s06-vlsts",
+  "slots": [
+    {
+      "id": "passport",
+      "docType": "passport",
+      "label": "Passport",
+      "icon": "passport"
+    },
+    {
+      "id": "visa",
+      "docType": "vlsts_visa",
+      "label": "Visa page (VLS-TS)",
+      "icon": "stamp"
+    }
+  ],
+  "rules": [
+    {
+      "id": "V1",
+      "label": "Passport has not expired",
+      "slot": "passport",
+      "check": "notExpired",
+      "field": "expiry_date",
+      "severity": "error",
+      "messageKey": "passport.notExpired",
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2231",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "id": "V2",
+      "label": "Visa start date is readable",
+      "slot": "visa",
+      "check": "presence",
+      "field": "validity_start",
+      "severity": "error",
+      "messageKey": "visa.dates",
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2231",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "id": "V3",
+      "label": "Visa is still valid",
+      "slot": "visa",
+      "check": "notExpired",
+      "field": "validity_end",
+      "severity": "error",
+      "messageKey": "visa.notExpired",
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2231",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "id": "V4",
+      "label": "Entry date is on the visa page",
+      "slot": "visa",
+      "check": "presence",
+      "field": "entry_date",
+      "severity": "warn",
+      "messageKey": "visa.entry",
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2231",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "id": "V5",
+      "label": "Name on visa matches passport",
+      "slot": "visa",
+      "check": "fuzzyEquals",
+      "field": "holder_name",
+      "compareSlot": "passport",
+      "compareField": "holder_name",
+      "severity": "error",
+      "messageKey": "name.match",
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2231",
+      "checkedOn": "2026-12-05"
+    }
+  ],
+  "notChecked": [
+    "Whether your visa type is a VLS-TS that needs confirming",
+    "Whether a document is authentic",
+    "The tax amount (shown on the official site at payment)"
+  ]
+}

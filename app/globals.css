@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+/* Cachet design tokens (Build Brief section 16). Pink is a highlighter fill only. */
+:root {
+  --nuit: #0e1033;
+  --encre: #2b2fcc;
+  --papier: #f4f6fb;
+  --brume: #e3e7f3;
+  --graphite: #2a2d45;
+  --surligneur: #ff5fa8;
+  --encre-clair: #a9aeff;
+  --blanc: #ffffff;
+  --ok: #1b7a4b;
+  --ok-bg: #e8f5ee;
+  --warn: #8a5300;
+  --warn-bg: #fff4dc;
+  --bad: #b42318;
+  --bad-bg: #fdecea;
+  --none: #5b607a;
+  --none-bg: #e3e7f3;
+  --radius-card: 12px;
+  --radius-btn: 10px;
+}
+
+@theme inline {
+  --color-nuit: var(--nuit);
+  --color-encre: var(--encre);
+  --color-papier: var(--papier);
+  --color-brume: var(--brume);
+  --color-graphite: var(--graphite);
+  --color-surligneur: var(--surligneur);
+  --color-encre-clair: var(--encre-clair);
+  --color-blanc: var(--blanc);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --color-none: var(--none);
+  --color-none-bg: var(--none-bg);
+  --radius-card: var(--radius-card);
+  --radius-btn: var(--radius-btn);
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+html.large-text {
+  font-size: 125%;
+}
+
+body {
+  background: var(--papier);
+  color: var(--graphite);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  color: var(--nuit);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--encre-clair);
+  color: var(--nuit);
+}
+
+/* Paper grain: a subtle dot grid behind hero areas */
+.paper-grid {
+  background-image: radial-gradient(rgba(43, 47, 204, 0.09) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.guilloche {
+  background-image:
+    repeating-radial-gradient(circle at 0 0, transparent 0, transparent 9px, rgba(169, 174, 255, 0.12) 10px, transparent 11px),
+    repeating-radial-gradient(circle at 100% 100%, transparent 0, transparent 9px, rgba(169, 174, 255, 0.1) 10px, transparent 11px);
+}
+
+/* ---------- The single orchestrated motion: stamp + highlighter ---------- */
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid currentColor;
+  border-radius: 10px;
+  padding: 0.15em 0.55em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  position: relative;
+  transform: rotate(-4deg);
+  /* worn ink edge */
+  mask-image: radial-gradient(circle at 30% 40%, #000 60%, rgba(0, 0, 0, 0.82) 61%, #000 75%);
+}
+.stamp::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1.5px solid currentColor;
+  border-radius: 6px;
+  opacity: 0.5;
+}
+
+@keyframes stamp-land {
+  0% {
+    opacity: 0;
+    transform: scale(2.4) rotate(-14deg);
+    filter: blur(4px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-3deg);
+    filter: blur(0);
+  }
+  72% {
+    transform: scale(1.04) rotate(-4.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-4deg);
+  }
+}
+@keyframes ink-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+@keyframes sweep {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes earned-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 95, 168, 0.65);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(255, 95, 168, 0);
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.85);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.anim-stamp {
+  animation: stamp-land 620ms cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+.anim-ink {
+  animation: ink-ring 700ms ease-out 260ms both;
+}
+.anim-rise {
+  animation: rise 420ms ease-out both;
+}
+.anim-pop {
+  animation: pop 320ms ease-out both;
+}
+.anim-earned {
+  animation: earned-flash 1s ease-out both;
+}
+
+/* Highlighter: pink is a fill behind Nuit text only */
+.highlight {
+  color: var(--nuit);
+  background-image: linear-gradient(100deg, transparent 0 2%, var(--surligneur) 3% 97%, transparent 98%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: 0 70%;
+  padding: 0 0.2em;
+  border-radius: 0.2em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.highlight-sweep {
+  background-size: 0% 100%;
+  animation: sweep 600ms cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+
+.delay-1 {
+  animation-delay: 120ms;
+}
+.delay-2 {
+  animation-delay: 300ms;
+}
+.delay-3 {
+  animation-delay: 650ms;
+}
+.delay-4 {
+  animation-delay: 900ms;
+}
+.delay-5 {
+  animation-delay: 1150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .highlight-sweep {
+    background-size: 100% 100%;
+  }
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  background: var(--encre);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-btn);
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Thin scrollbars for horizontal chip rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Ticket perforation edge used on the Next step card */
+.perforated {
+  --hole: 9px;
+  mask:
+    radial-gradient(circle var(--hole) at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--hole) at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}

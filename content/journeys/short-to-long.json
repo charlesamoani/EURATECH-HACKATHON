@@ -1,0 +1,15 @@
+{
+  "id": "short-to-long",
+  "title": { "guided": "From a short stay to a long stay", "standard": "Short stay to long stay", "expert": "Short to long stay" },
+  "depth": "D1",
+  "steps": [
+    {
+      "id": "l01-principle", "journey": "short-to-long", "phase": "before_flight", "icon": "plane",
+      "title": { "guided": "Staying longer needs a long-stay visa", "standard": "A long stay needs a long-stay visa", "expert": "Visa D principle" },
+      "why": { "guided": "Beyond {{fact:shortstay.principle}}, you need a long-stay visa. You get it from a consulate.", "standard": "A stay beyond {{fact:shortstay.principle}} needs a long-stay visa (type D), usually from a French consulate. Exceptions depend on each case.", "expert": "Beyond {{fact:shortstay.principle}}: visa D from consulate. Exceptions case-specific." },
+      "how": { "guided": ["Pick your reason", "Read the France-Visas page", "Ask a person if you are in France"], "standard": ["Choose why you want to stay", "Read the matching France-Visas page", "If you are already in France, talk to a person"] },
+      "where": { "label": "france-visas.gouv.fr", "url": "https://france-visas.gouv.fr/web/france-visas/visa-de-long-sejour", "kind": "online" },
+      "bring": [], "facts": ["shortstay.principle"], "words": ["titre-de-sejour"], "minutes": 10, "infoOnly": true
+    }
+  ]
+}

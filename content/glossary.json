@@ -1,0 +1,440 @@
+[
+  {
+    "id": "mairie",
+    "fr": "mairie",
+    "aliases": [
+      "hotel de ville",
+      "hôtel de ville",
+      "town hall"
+    ],
+    "plain": {
+      "guided": "The town hall. It keeps birth and marriage records.",
+      "standard": "The town hall: the local office for civil registry and local services."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "conseil-municipal",
+    "fr": "conseil municipal",
+    "aliases": [],
+    "plain": {
+      "guided": "The town council. People vote for it.",
+      "standard": "The elected town council that runs the commune."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "prefecture",
+    "fr": "préfecture",
+    "aliases": [
+      "prefecture"
+    ],
+    "plain": {
+      "guided": "The State's office in your area. It handles permits.",
+      "standard": "The office of the State in each department. It deals with many residence-permit matters."
+    },
+    "note": "Many steps are now online on ANEF",
+    "status": "draft"
+  },
+  {
+    "id": "departement",
+    "fr": "département",
+    "aliases": [
+      "departement",
+      "region",
+      "région"
+    ],
+    "plain": {
+      "guided": "A French area, bigger than a town.",
+      "standard": "A middle level of French government, between the commune and the region."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "titre-de-sejour",
+    "fr": "titre de séjour",
+    "aliases": [
+      "titre de sejour",
+      "residence permit",
+      "carte de sejour"
+    ],
+    "plain": {
+      "guided": "Your residence permit. It lets you stay.",
+      "standard": "Residence permit."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "vls-ts",
+    "fr": "VLS-TS",
+    "aliases": [
+      "vlsts",
+      "visa long sejour"
+    ],
+    "plain": {
+      "guided": "A visa that works as your permit. You must confirm it online.",
+      "standard": "A long-stay visa that also works as your residence permit for its first year, once you confirm it online."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "anef",
+    "fr": "ANEF",
+    "aliases": [],
+    "plain": {
+      "guided": "The website for visas and permits.",
+      "standard": "The government website where foreigners confirm visas and make permit requests."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ofii",
+    "fr": "OFII",
+    "aliases": [],
+    "plain": {
+      "guided": "The office for newcomers. It may invite you to a meeting.",
+      "standard": "The French Office for Immigration and Integration."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "cvec",
+    "fr": "CVEC",
+    "aliases": [],
+    "plain": {
+      "guided": "A yearly student payment. You need it to enrol.",
+      "standard": "A yearly student contribution you need before you can enrol."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "rib",
+    "fr": "RIB",
+    "aliases": [
+      "iban"
+    ],
+    "plain": {
+      "guided": "A paper with your bank details.",
+      "standard": "The sheet from your bank with your account details (IBAN)."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "pass-pass",
+    "fr": "Pass Pass",
+    "aliases": [],
+    "plain": {
+      "guided": "The travel card for Lille buses, metro and trains.",
+      "standard": "The rechargeable transport card used in the Lille area and Hauts-de-France."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ter",
+    "fr": "TER",
+    "aliases": [],
+    "plain": {
+      "guided": "Regional trains.",
+      "standard": "Regional trains. In Hauts-de-France a student plan can sit on your Pass Pass card."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "crous",
+    "fr": "CROUS",
+    "aliases": [],
+    "plain": {
+      "guided": "Student services: rooms, meals and grants.",
+      "standard": "The regional student services: housing, grants, canteens."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "caf",
+    "fr": "CAF",
+    "aliases": [],
+    "plain": {
+      "guided": "The office that pays family and housing help.",
+      "standard": "The family allowance office. It also pays housing aid."
+    },
+    "note": "No equivalent in Ghana. Do not invent one",
+    "status": "draft"
+  },
+  {
+    "id": "apl",
+    "fr": "APL",
+    "aliases": [],
+    "plain": {
+      "guided": "Help with rent, paid by CAF.",
+      "standard": "Housing aid paid by the CAF."
+    },
+    "note": "See apl.change",
+    "status": "draft"
+  },
+  {
+    "id": "visale",
+    "fr": "Visale",
+    "aliases": [],
+    "plain": {
+      "guided": "A free service that backs your rent.",
+      "standard": "A free rent guarantor service for some tenants."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ameli",
+    "fr": "Ameli",
+    "aliases": [
+      "assurance maladie",
+      "cpam"
+    ],
+    "plain": {
+      "guided": "French health insurance. It pays back doctor costs.",
+      "standard": "The national health insurance website and service."
+    },
+    "note": "Ghana: NHIS",
+    "status": "draft"
+  },
+  {
+    "id": "carte-vitale",
+    "fr": "Carte Vitale",
+    "aliases": [
+      "carte vitale"
+    ],
+    "plain": {
+      "guided": "Your health card. Show it at the doctor.",
+      "standard": "The health insurance card linked to your social security number."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "nir",
+    "fr": "NIR",
+    "aliases": [
+      "numero de securite sociale"
+    ],
+    "plain": {
+      "guided": "Your social security number.",
+      "standard": "Your French social security number."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "securite-sociale",
+    "fr": "sécurité sociale",
+    "aliases": [
+      "securite sociale",
+      "retraite"
+    ],
+    "plain": {
+      "guided": "The French system for health and pensions.",
+      "standard": "The French social security system: health, family and pensions."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "attestation",
+    "fr": "attestation",
+    "aliases": [],
+    "plain": {
+      "guided": "An official paper that proves something.",
+      "standard": "An official certificate or statement."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "justificatif-de-domicile",
+    "fr": "justificatif de domicile",
+    "aliases": [
+      "justificatif de domicile",
+      "proof of address"
+    ],
+    "plain": {
+      "guided": "A paper that shows where you live.",
+      "standard": "Proof of where you live, such as a bill or rent receipt."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "timbre-fiscal",
+    "fr": "timbre fiscal",
+    "aliases": [
+      "timbre fiscal"
+    ],
+    "plain": {
+      "guided": "A tax stamp. You buy it to pay a fee.",
+      "standard": "A tax stamp you buy online or at a tobacconist to pay some fees."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "recepisse",
+    "fr": "récépissé",
+    "aliases": [
+      "recepisse"
+    ],
+    "plain": {
+      "guided": "A receipt that shows you applied.",
+      "standard": "A receipt that shows you applied."
+    },
+    "note": "Do not claim it grants rights",
+    "status": "draft"
+  },
+  {
+    "id": "convocation",
+    "fr": "convocation",
+    "aliases": [],
+    "plain": {
+      "guided": "An official letter asking you to come. Do not ignore it.",
+      "standard": "An official summons or appointment letter. Do not ignore it."
+    },
+    "note": "Red flag if from police, court or prefecture about a decision",
+    "status": "draft"
+  },
+  {
+    "id": "oqtf",
+    "fr": "OQTF",
+    "aliases": [
+      "obligation de quitter le territoire"
+    ],
+    "plain": {
+      "guided": "An order to leave France. Get help from a person today.",
+      "standard": "An order to leave French territory."
+    },
+    "note": "RED FLAG: stop and hand off",
+    "redFlag": true,
+    "status": "draft"
+  },
+  {
+    "id": "guda",
+    "fr": "GUDA",
+    "aliases": [],
+    "plain": {
+      "guided": "The desk where you register to ask for protection.",
+      "standard": "The single desk where asylum seekers register."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ofpra",
+    "fr": "OFPRA",
+    "aliases": [],
+    "plain": {
+      "guided": "The office that decides on protection.",
+      "standard": "The office that decides asylum applications."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ada",
+    "fr": "ADA",
+    "aliases": [],
+    "plain": {
+      "guided": "Money help for people seeking protection.",
+      "standard": "The allowance for asylum seekers."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "rece",
+    "fr": "RECE",
+    "aliases": [],
+    "plain": {
+      "guided": "A permit to look for work after your degree.",
+      "standard": "The permit for graduates who look for a job or start a business."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "aps",
+    "fr": "APS",
+    "aliases": [],
+    "plain": {
+      "guided": "A short permit while you wait.",
+      "standard": "A provisional residence authorisation."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "droit-au-compte",
+    "fr": "droit au compte",
+    "aliases": [
+      "droit au compte"
+    ],
+    "plain": {
+      "guided": "Your right to a basic bank account.",
+      "standard": "The right to a basic bank account, through Banque de France."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "mutuelle",
+    "fr": "mutuelle",
+    "aliases": [],
+    "plain": {
+      "guided": "Extra health insurance. It pays what Ameli does not.",
+      "standard": "Complementary health insurance."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "quittance-de-loyer",
+    "fr": "quittance de loyer",
+    "aliases": [
+      "quittance"
+    ],
+    "plain": {
+      "guided": "A receipt for your rent.",
+      "standard": "Rent receipt."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "assurance-habitation",
+    "fr": "assurance habitation",
+    "aliases": [],
+    "plain": {
+      "guided": "Insurance for your home.",
+      "standard": "Home insurance."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "acte-de-naissance",
+    "fr": "acte de naissance",
+    "aliases": [
+      "acte de naissance",
+      "birth certificate"
+    ],
+    "plain": {
+      "guided": "Your birth certificate. It must name your parents.",
+      "standard": "Birth certificate. France often asks for a full copy that names your parents."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "impots",
+    "fr": "impôts",
+    "aliases": [
+      "impots",
+      "tax"
+    ],
+    "plain": {
+      "guided": "Taxes and the tax office.",
+      "standard": "Taxes, and the tax office website impots.gouv.fr."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "permis-de-conduire",
+    "fr": "permis de conduire",
+    "aliases": [
+      "permis"
+    ],
+    "plain": {
+      "guided": "Driving licence.",
+      "standard": "Driving licence."
+    },
+    "status": "draft"
+  }
+]

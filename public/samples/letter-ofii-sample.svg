@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" font-family="Arial, Helvetica, sans-serif">
+<defs><filter id="blur"><feGaussianBlur stdDeviation="3.2"/></filter></defs>
+<rect width="800" height="1000" fill="#FFFFFF"/>
+<rect x="24" y="24" width="752" height="952" fill="none" stroke="#2B2FCC" stroke-width="2" rx="8"/>
+<rect x="24" y="24" width="752" height="96" fill="#2B2FCC" rx="8"/>
+<text x="60" y="72" font-size="26" font-weight="700" fill="#FFFFFF">OFII (SAMPLE LETTER)</text>
+<text x="60" y="102" font-size="14" fill="#FFFFFF" opacity="0.85">Fictional letter for the Cachet demo</text>
+<text x="60" y="190" font-size="17" fill="#2A2D45">Madame Ama Example,</text>
+<text x="60" y="228" font-size="17" fill="#2A2D45">Vous êtes invitée à un rendez-vous d'accueil</text>
+<text x="60" y="266" font-size="17" fill="#2A2D45">le 2027-01-14 à 9h30, 2 rue Exemple, Lille.</text>
+<text x="60" y="304" font-size="17" fill="#2A2D45">Merci d'apporter votre passeport et une photo.</text>
+<text x="60" y="342" font-size="14" fill="#5B607A">Date</text><text x="300" y="342" font-size="18" font-weight="700" fill="#0E1033">2026-12-02</text>
+
+<text x="60" y="940" font-size="12" fill="#5B607A">Fictional sample document for the Cachet demo. Not a real document.</text>
+<g transform="rotate(-32 400 500)" opacity="0.13"><text x="400" y="540" text-anchor="middle" font-size="190" font-weight="900" fill="#B42318">SAMPLE</text></g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" font-family="Arial, Helvetica, sans-serif">
+<defs><filter id="blur"><feGaussianBlur stdDeviation="3.2"/></filter></defs>
+<rect width="800" height="1000" fill="#FFFFFF"/>
+<rect x="24" y="24" width="752" height="952" fill="none" stroke="#0E1033" stroke-width="2" rx="8"/>
+<rect x="24" y="24" width="752" height="96" fill="#0E1033" rx="8"/>
+<text x="60" y="72" font-size="26" font-weight="700" fill="#FFFFFF">PRÉFECTURE (SAMPLE LETTER)</text>
+<text x="60" y="102" font-size="14" fill="#FFFFFF" opacity="0.85">Fictional letter for the Cachet demo</text>
+<text x="60" y="190" font-size="17" fill="#2A2D45">Madame Ama Example,</text>
+<text x="60" y="228" font-size="17" fill="#2A2D45">Après examen de votre demande, je vous informe</text>
+<text x="60" y="266" font-size="17" fill="#2A2D45">d'une décision de refus de séjour.</text>
+<text x="60" y="304" font-size="17" fill="#2A2D45">Vous disposez d'un délai de recours de 30 jours</text>
+<text x="60" y="342" font-size="17" fill="#2A2D45">devant le tribunal administratif de Lille.</text>
+<text x="60" y="380" font-size="14" fill="#5B607A">Date</text><text x="300" y="380" font-size="18" font-weight="700" fill="#0E1033">2026-12-01</text>
+
+<text x="60" y="940" font-size="12" fill="#5B607A">Fictional sample document for the Cachet demo. Not a real document.</text>
+<g transform="rotate(-32 400 500)" opacity="0.13"><text x="400" y="540" text-anchor="middle" font-size="190" font-weight="900" fill="#B42318">SAMPLE</text></g>
+</svg>

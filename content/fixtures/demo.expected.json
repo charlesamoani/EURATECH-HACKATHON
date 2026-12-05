@@ -1,0 +1,40 @@
+{
+  "persona": "Ama Example",
+  "today": "2026-12-05",
+  "packId": "student_permit_renewal_lille",
+  "first": {
+    "verdicts": {
+      "R6": "RED",
+      "R5b": "RED",
+      "R11": "RED",
+      "R10": "AMBER",
+      "R5a": "GREY",
+      "R1": "GREEN",
+      "R2": "GREEN",
+      "R3": "GREEN",
+      "R4": "GREEN",
+      "R7": "GREEN",
+      "R8": "GREEN",
+      "R9": "GREEN"
+    },
+    "noBlockingIssues": false
+  },
+  "fixed": {
+    "verdicts": {
+      "R6": "GREEN",
+      "R5b": "GREEN",
+      "R11": "GREEN",
+      "R5a": "GREEN",
+      "R10": "AMBER",
+      "R1": "GREEN",
+      "R2": "GREEN",
+      "R3": "GREEN",
+      "R4": "GREEN",
+      "R7": "GREEN",
+      "R8": "GREEN",
+      "R9": "GREEN"
+    },
+    "noBlockingIssues": true,
+    "reviewCount": 1
+  }
+}

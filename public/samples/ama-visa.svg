@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" font-family="Arial, Helvetica, sans-serif">
+<defs><filter id="blur"><feGaussianBlur stdDeviation="3.2"/></filter></defs>
+<rect width="800" height="1000" fill="#FFFFFF"/>
+<rect x="24" y="24" width="752" height="952" fill="none" stroke="#2B2FCC" stroke-width="2" rx="8"/>
+<rect x="24" y="24" width="752" height="96" fill="#2B2FCC" rx="8"/>
+<text x="60" y="72" font-size="26" font-weight="700" fill="#FFFFFF">VISA D (SAMPLE)</text>
+<text x="60" y="102" font-size="14" fill="#FFFFFF" opacity="0.85">Long-stay visa - fictional layout</text>
+<text x="60" y="190" font-size="14" fill="#5B607A">Name</text><text x="300" y="190" font-size="18" font-weight="700" fill="#0E1033">AMA EXAMPLE</text>
+<text x="60" y="228" font-size="14" fill="#5B607A">Visa no.</text><text x="300" y="228" font-size="18" font-weight="700" fill="#0E1033">SAMPLE-V-7781</text>
+<text x="60" y="266" font-size="14" fill="#5B607A">Type</text><text x="300" y="266" font-size="18" font-weight="700" fill="#0E1033">D - student (sample)</text>
+<text x="60" y="304" font-size="14" fill="#5B607A">Valid from</text><text x="300" y="304" font-size="18" font-weight="700" fill="#0E1033">2026-03-01</text>
+<text x="60" y="342" font-size="14" fill="#5B607A">Valid until</text><text x="300" y="342" font-size="18" font-weight="700" fill="#0E1033">2027-02-28</text>
+<text x="60" y="380" font-size="14" fill="#5B607A">Entry stamp</text><text x="300" y="380" font-size="18" font-weight="700" fill="#0E1033">2026-03-10</text>
+
+<text x="60" y="940" font-size="12" fill="#5B607A">Fictional sample document for the Cachet demo. Not a real document.</text>
+<g transform="rotate(-32 400 500)" opacity="0.13"><text x="400" y="540" text-anchor="middle" font-size="190" font-weight="900" fill="#B42318">SAMPLE</text></g>
+</svg>

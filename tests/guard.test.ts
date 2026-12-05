@@ -1,0 +1,41 @@
+import { beforeEach, describe, expect, it } from "vitest";
+import { _resetGuard, checkDaily, checkOrigin, checkRate, checkSize, checkTier, PER_MINUTE } from "@/lib/guard";
+import { sampleManifest } from "@/lib/engine/cache";
+
+const h = (o: Record<string, string>) => new Headers(o);
+beforeEach(() => _resetGuard());
+
+describe("guard", () => {
+  it("origin must match ALLOWED_ORIGIN; localhost only in development", () => {
+    const env = { ALLOWED_ORIGIN: "https://cachet.example", NODE_ENV: "production" };
+    expect(checkOrigin(h({ origin: "https://cachet.example" }), env)).toBeNull();
+    expect(checkOrigin(h({ origin: "https://evil.example" }), env)?.code).toBe("FORBIDDEN_ORIGIN");
+    expect(checkOrigin(h({ origin: "http://localhost:3000" }), env)?.code).toBe("FORBIDDEN_ORIGIN");
+    expect(checkOrigin(h({ origin: "http://localhost:3000" }), { NODE_ENV: "development" })).toBeNull();
+    expect(checkOrigin(h({}), env)?.code).toBe("FORBIDDEN_ORIGIN");
+  });
+  it("20 requests a minute per IP", () => {
+    for (let i = 0; i < PER_MINUTE; i++) expect(checkRate("1.2.3.4", 1000)).toBeNull();
+    expect(checkRate("1.2.3.4", 1000)?.code).toBe("RATE_LIMITED");
+    expect(checkRate("5.6.7.8", 1000)).toBeNull();
+    expect(checkRate("1.2.3.4", 62_000)).toBeNull();
+  });
+  it("body over 8 MB is TOO_LARGE", () => {
+    expect(checkSize(9 * 1024 * 1024)?.code).toBe("TOO_LARGE");
+    expect(checkSize(1024)).toBeNull();
+  });
+  it("daily cap", () => {
+    const env = { DAILY_REQUEST_CAP: "2" };
+    expect(checkDaily(env)).toBeNull();
+    expect(checkDaily(env)).toBeNull();
+    expect(checkDaily(env)?.code).toBe("RATE_LIMITED");
+  });
+  it("free tier accepts sample hashes only; paid needs consent", () => {
+    const sample = sampleManifest[0].hash;
+    const other = "a".repeat(64);
+    expect(checkTier(sample, { AI_TIER: "free" }, false)).toBeNull();
+    expect(checkTier(other, { AI_TIER: "free" }, true)?.code).toBe("SAMPLES_ONLY");
+    expect(checkTier(other, { AI_TIER: "paid" }, false)?.code).toBe("SAMPLES_ONLY");
+    expect(checkTier(other, { AI_TIER: "paid" }, true)).toBeNull();
+  });
+});

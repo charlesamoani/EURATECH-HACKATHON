@@ -1,0 +1,61 @@
+{
+  "id": "student-to-work",
+  "title": { "guided": "From student to work", "standard": "From student permit to work", "expert": "Student to work (RECE)" },
+  "depth": "D2",
+  "steps": [
+    {
+      "id": "w01-eligible", "journey": "student-to-work", "phase": "first_week", "icon": "question",
+      "title": { "guided": "Can I switch now?", "standard": "Can I ask for the job-search permit now?", "expert": "RECE: conditions" },
+      "why": { "guided": "Answer a few questions. We show your dates.", "standard": "A short planner compares your diploma, dates and permit with the published conditions. It never gives a decision.", "expert": "Deterministic planner. No decision, dates only." },
+      "how": { "guided": ["Pick your diploma", "Add your diploma date", "Read your dates"], "standard": ["Choose your diploma type and date", "Check your permit end date", "Read the result and the dates"] },
+      "where": { "label": "Planner in this app", "kind": "online" },
+      "bring": [], "facts": ["rece.eligibility", "rece.bilateral"], "words": ["rece", "aps"], "minutes": 5
+    },
+    {
+      "id": "w02-papers", "journey": "student-to-work", "phase": "first_week", "icon": "folder",
+      "title": { "guided": "Collect your papers", "standard": "Collect your papers for the job-search permit", "expert": "RECE file" },
+      "why": { "guided": "The office asks for a set list. Get it ready.", "standard": "The job-search permit asks for a fixed list of documents. Having them ready saves weeks.", "expert": "Per the official list." },
+      "how": { "guided": ["Read the list", "Collect each paper", "Scan them"], "standard": ["Read the full list below", "Ask your school for the completion certificate", "Get ID photos and a recent proof of address"] },
+      "where": { "label": "service-public.gouv.fr", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319", "kind": "online" },
+      "bring": [
+        { "label": "Student card" }, { "label": "Passport", "docType": "passport" },
+        { "label": "Recent proof of address", "docType": "proof_of_address" }, { "label": "Health insurance proof" },
+        { "label": "Diploma or completion certificate" }, { "label": "ID photos" },
+        { "label": "Signed commitment to the Republic's principles", "docType": "republic_commitment" }
+      ],
+      "facts": ["rece.docs"], "words": ["justificatif-de-domicile"], "minutes": 60
+    },
+    {
+      "id": "w03-apply", "journey": "student-to-work", "phase": "first_month", "icon": "laptop",
+      "title": { "guided": "Apply and pay", "standard": "Apply online and pay the fee", "expert": "ANEF request + fee" },
+      "why": { "guided": "You apply on the ANEF site. You pay with tax stamps.", "standard": "The request is made on ANEF. The fee is paid in tax stamps: {{fact:rece.fee}}.", "expert": "Fee: {{fact:rece.fee}}." },
+      "how": { "guided": ["Open the ANEF site", "Upload your papers", "Pay the fee"], "standard": ["Start the request on ANEF", "Upload your documents", "Buy the tax stamp online and keep the receipt"] },
+      "where": { "label": "ANEF website", "url": "https://administration-etrangers-en-france.interieur.gouv.fr", "kind": "online" },
+      "bring": [], "dependsOn": ["w02-papers"], "facts": ["rece.fee", "vlsts.platform"], "words": ["timbre-fiscal"], "minutes": 45
+    },
+    {
+      "id": "w04-search", "journey": "student-to-work", "phase": "first_month", "icon": "clock",
+      "title": { "guided": "Your job-search year", "standard": "The job-search period", "expert": "RECE validity" },
+      "why": { "guided": "The permit lasts {{fact:rece.duration}}. Use the time well.", "standard": "The permit lasts {{fact:rece.duration}}. You may work as an employee under conditions.", "expert": "{{fact:rece.duration}}. Employment allowed under conditions." },
+      "how": { "guided": ["Note the end date", "Look for jobs in your field", "Keep every offer letter"], "standard": ["Note the end date", "Target jobs linked to your studies", "Check the salary condition on the official page"] },
+      "where": { "label": "service-public.gouv.fr", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319", "kind": "online" },
+      "bring": [], "facts": ["rece.duration", "rece.work"], "words": [], "minutes": 5, "infoOnly": true
+    },
+    {
+      "id": "w05-switch", "journey": "student-to-work", "phase": "settling_in", "icon": "hand-off",
+      "title": { "guided": "You have a job offer", "standard": "With a job offer: switch to an employee card", "expert": "Change of status: salarie" },
+      "why": { "guided": "Your employer and the prefecture must act. Ask a person.", "standard": "Changing status needs an employer file and a prefecture or ANEF request. Procedures differ by prefecture, so talk to a person.", "expert": "Employer file + prefecture procedure. Hand-off." },
+      "how": { "guided": ["Tell your employer", "Read the prefecture page", "Ask an association"], "standard": ["Ask your employer to prepare their part", "Read your prefecture's page", "Ask an association or your school for help"] },
+      "where": { "label": "Your prefecture's website", "kind": "online" },
+      "bring": [], "facts": ["salarie.change", "salarie.fee"], "words": ["titre-de-sejour"], "minutes": 30
+    },
+    {
+      "id": "w06-alerts", "journey": "student-to-work", "phase": "settling_in", "icon": "calendar",
+      "title": { "guided": "Dates that can catch you out", "standard": "Dates that can catch you out", "expert": "Key dates" },
+      "why": { "guided": "Two dates matter most. Start before your student permit ends.", "standard": "Your diploma date and your permit end date set the window. Start before your student permit ends.", "expert": "Diploma date + window; permit expiry." },
+      "how": { "guided": ["Open the planner", "Note both dates", "Set a reminder"], "standard": ["Open the planner", "Note both dates", "Add a reminder in your own calendar"] },
+      "where": { "label": "Planner in this app", "kind": "online" },
+      "bring": [], "due": { "from": "permitExpiry", "offsetMonths": -2 }, "facts": ["rece.eligibility"], "words": [], "minutes": 5
+    }
+  ]
+}

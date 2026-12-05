@@ -1,0 +1,209 @@
+{
+  "id": "student_permit_renewal_lille",
+  "title": "Student permit renewal (Lille)",
+  "stepId": "s15-renew",
+  "slots": [
+    {
+      "id": "passport",
+      "docType": "passport",
+      "label": "Passport",
+      "icon": "passport"
+    },
+    {
+      "id": "permit",
+      "docType": "residence_permit",
+      "label": "Current residence permit",
+      "icon": "id-card"
+    },
+    {
+      "id": "enrolment",
+      "docType": "enrolment_certificate",
+      "label": "Enrolment certificate",
+      "icon": "school",
+      "hint": "For the current academic year"
+    },
+    {
+      "id": "address",
+      "docType": "proof_of_address",
+      "label": "Proof of address",
+      "icon": "house",
+      "hint": "A recent bill or rent receipt"
+    },
+    {
+      "id": "host",
+      "docType": "host_attestation",
+      "label": "Host attestation",
+      "icon": "people",
+      "requiredIf": {
+        "field": "housing",
+        "eq": "hosted"
+      },
+      "hint": "Only if a friend or family hosts you"
+    },
+    {
+      "id": "resources",
+      "docType": "bank_certificate",
+      "label": "Proof of resources",
+      "icon": "bank"
+    },
+    {
+      "id": "republic",
+      "docType": "republic_commitment",
+      "label": "Commitment to the Republic's principles",
+      "icon": "document"
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "label": "Passport is readable",
+      "slot": "passport",
+      "check": "presence",
+      "field": "holder_name",
+      "severity": "error",
+      "messageKey": "passport.present",
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17279",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "id": "R2",
+      "label": "Passport has not expired",
+      "slot": "passport",
+      "check": "notExpired",
+      "field": "expiry_date",
+      "severity": "error",
+      "messageKey": "passport.notExpired",
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17279",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "id": "R3",
+      "label": "Current permit is readable",
+      "slot": "permit",
+      "check": "presence",
+      "field": "permit_number",
+      "severity": "error",
+      "messageKey": "permit.present",
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17279",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "id": "R4",
+      "label": "Name on permit matches passport",
+      "slot": "permit",
+      "check": "fuzzyEquals",
+      "field": "holder_name",
+      "compareSlot": "passport",
+      "compareField": "holder_name",
+      "severity": "error",
+      "messageKey": "name.match",
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17279",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "id": "R5a",
+      "label": "Proof of address is recent",
+      "slot": "address",
+      "check": "notExpired",
+      "field": "issue_date",
+      "params": {
+        "validMonths": 3
+      },
+      "severity": "error",
+      "messageKey": "address.recent",
+      "sourceUrl": "https://www.nord.gouv.fr/Demarches/Titres-de-sejour",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "id": "R5b",
+      "label": "Host's name matches the proof of address",
+      "slot": "host",
+      "check": "fuzzyEquals",
+      "field": "host_name",
+      "compareSlot": "address",
+      "compareField": "holder_name",
+      "severity": "error",
+      "messageKey": "host.matchesAddress",
+      "sourceUrl": "https://www.nord.gouv.fr/Demarches/Titres-de-sejour",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "id": "R6",
+      "label": "Enrolment is for this academic year",
+      "slot": "enrolment",
+      "check": "yearMatches",
+      "field": "academic_year",
+      "severity": "error",
+      "messageKey": "enrolment.year",
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17279",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "id": "R7",
+      "label": "Resources are shown in euros",
+      "slot": "resources",
+      "check": "currencyIs",
+      "field": "currency",
+      "params": {
+        "currency": "EUR"
+      },
+      "severity": "warn",
+      "messageKey": "resources.currency",
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17279",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "id": "R8",
+      "label": "Commitment is signed",
+      "slot": "republic",
+      "check": "signed",
+      "field": "signature_present",
+      "severity": "error",
+      "messageKey": "republic.signed",
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17279",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "id": "R9",
+      "label": "Name on enrolment matches passport",
+      "slot": "enrolment",
+      "check": "fuzzyEquals",
+      "field": "student_name",
+      "compareSlot": "passport",
+      "compareField": "holder_name",
+      "severity": "error",
+      "messageKey": "name.match",
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17279",
+      "checkedOn": "2026-12-05"
+    },
+    {
+      "id": "R10",
+      "label": "The prefecture may ask for more",
+      "slot": "passport",
+      "check": "manualReview",
+      "severity": "warn",
+      "messageKey": "prefecture.extras",
+      "sourceUrl": "https://www.nord.gouv.fr/Demarches/Titres-de-sejour",
+      "checkedOn": "2026-12-05",
+      "toReverify": true,
+      "quote": "The prefecture may ask for additional documents depending on your situation."
+    },
+    {
+      "id": "R11",
+      "label": "Host attestation is signed",
+      "slot": "host",
+      "check": "signed",
+      "field": "signature_present",
+      "severity": "error",
+      "messageKey": "host.signed",
+      "sourceUrl": "https://www.nord.gouv.fr/Demarches/Titres-de-sejour",
+      "checkedOn": "2026-12-05"
+    }
+  ],
+  "notChecked": [
+    "Whether you are eligible for renewal",
+    "Whether a document is authentic",
+    "Extra documents your prefecture may ask for",
+    "Whether your resources are enough"
+  ]
+}

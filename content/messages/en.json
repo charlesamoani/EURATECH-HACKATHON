@@ -1,0 +1,87 @@
+{
+  "passport.present": {
+    "pass": "We could read your passport.",
+    "fail": "We could not find your passport details.",
+    "fix": "Add a clear photo of the passport page with your photo."
+  },
+  "passport.notExpired": {
+    "pass": "Your passport date is still in the future.",
+    "fail": "Your passport looks expired.",
+    "fix": "Renew your passport with your embassy before you apply."
+  },
+  "permit.present": {
+    "pass": "We could read your current permit.",
+    "fail": "We could not find your permit number.",
+    "fix": "Add a clear photo of both sides of your permit."
+  },
+  "name.match": {
+    "pass": "The names match.",
+    "fail": "The names do not match.",
+    "fix": "Ask the issuer to correct the name so it matches your passport exactly."
+  },
+  "address.recent": {
+    "pass": "Your proof of address is recent enough.",
+    "fail": "Your proof of address looks too old.",
+    "fix": "Use a bill or rent receipt from the last three months."
+  },
+  "host.matchesAddress": {
+    "pass": "The host on the attestation is the person on the bill.",
+    "fail": "The host's name is not the name on the proof of address.",
+    "fix": "Your host must sign the attestation and the bill must be in the host's name."
+  },
+  "enrolment.year": {
+    "pass": "Your enrolment is for this academic year.",
+    "fail": "Your enrolment certificate is for another academic year.",
+    "fix": "Ask your school for a certificate for the current academic year."
+  },
+  "resources.currency": {
+    "pass": "Your resources are shown in euros.",
+    "fail": "Your resources are not shown in euros.",
+    "fix": "Ask your bank for a statement in euros, or add a conversion from your bank."
+  },
+  "republic.signed": {
+    "pass": "The commitment looks signed.",
+    "fail": "We could not see a signature on the commitment.",
+    "fix": "Sign and date the commitment, then scan it again."
+  },
+  "prefecture.extras": {
+    "pass": "Please review.",
+    "fail": "The prefecture may ask for documents that are not on our list.",
+    "fix": "Read your prefecture's own page before you send. This rule is to re-verify."
+  },
+  "host.signed": {
+    "pass": "The host attestation looks signed.",
+    "fail": "We could not see your host's signature.",
+    "fix": "Ask your host to sign and date the attestation, and attach a copy of their ID."
+  },
+  "visa.dates": {
+    "pass": "We could read your visa start date.",
+    "fail": "We could not read your visa start date.",
+    "fix": "Take a sharper photo of the visa page."
+  },
+  "visa.notExpired": {
+    "pass": "Your visa end date is still in the future.",
+    "fail": "Your visa end date has passed.",
+    "fix": "Talk to a person at your school's international office today."
+  },
+  "visa.entry": {
+    "pass": "Your entry date is visible.",
+    "fail": "We could not find the entry stamp date.",
+    "fix": "Photograph the page with your entry stamp."
+  },
+  "_grey": {
+    "pass": "",
+    "fail": "We could not read this. Check what we read, or ask a person.",
+    "fix": "Correct the value in Check what we read, or upload a sharper copy."
+  },
+  "_missing": {
+    "pass": "",
+    "fail": "This document is missing.",
+    "fix": "Add this document to continue."
+  },
+  "_close": {
+    "pass": "",
+    "fail": "The names are close but not identical.",
+    "fix": "Check the spelling. A small difference can delay your file."
+  }
+}

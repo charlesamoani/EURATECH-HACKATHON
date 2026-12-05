@@ -1,0 +1,170 @@
+{
+  "country": "GH",
+  "countryName": "Ghana",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "GH",
+      "local": "MMDA office (Metropolitan, Municipal or District Assembly)",
+      "status": "sourced",
+      "same": [
+        "Local office closest to residents",
+        "Runs local services and local planning"
+      ],
+      "differences": [
+        "Ghana has metropolitan, municipal and district assemblies (2022 count, re-check).",
+        "An MMDA chief executive is appointed by the President; a French mayor is elected by the town council.",
+        "Births and deaths are registered by the Births and Deaths Registry in Ghana, not the assembly (Draft)."
+      ]
+    },
+    {
+      "termId": "conseil-municipal",
+      "country": "GH",
+      "local": "The Assembly of the MMDA",
+      "status": "draft",
+      "same": [
+        "Local deliberating body"
+      ],
+      "differences": [
+        "In Ghana part of the assembly is elected and part appointed."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "GH",
+      "local": "Regional Coordinating Council; for permits: Ghana Immigration Service",
+      "status": "sourced",
+      "same": [
+        "Represents central government locally"
+      ],
+      "differences": [
+        "A French prefect represents the State in a department. There is no governor in Ghana.",
+        "Permit matters in Ghana go to the Ghana Immigration Service (Draft)."
+      ]
+    },
+    {
+      "termId": "departement",
+      "country": "GH",
+      "local": "Region",
+      "status": "draft",
+      "same": [
+        "Level between local and national"
+      ],
+      "differences": [
+        "Ghana has regions and districts, not departments."
+      ]
+    },
+    {
+      "termId": "ameli",
+      "country": "GH",
+      "local": "NHIS (National Health Insurance Scheme, run by the NHIA)",
+      "status": "sourced",
+      "same": [
+        "National public health insurance",
+        "Has local offices",
+        "Gives you a card to show at care"
+      ],
+      "differences": [
+        "NHIS links to the Ghana Card.",
+        "The card validity period needs re-checking with the reviewer.",
+        "Foreign students join Ameli for free on etudiant-etranger.ameli.fr."
+      ]
+    },
+    {
+      "termId": "carte-vitale",
+      "country": "GH",
+      "local": "NHIS card",
+      "status": "sourced",
+      "same": [
+        "Card you show when you get care"
+      ],
+      "differences": [
+        "The Carte Vitale is linked to your French social security number (NIR)."
+      ]
+    },
+    {
+      "termId": "titre-de-sejour",
+      "country": "GH",
+      "local": "Ghana Immigration Service residence permit",
+      "status": "draft",
+      "same": [
+        "Lets a foreigner live in the country"
+      ],
+      "differences": []
+    },
+    {
+      "termId": "caf",
+      "country": "GH",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No equivalent known."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "GH",
+      "local": "Births and Deaths Registry certificate",
+      "status": "draft",
+      "same": [
+        "Official record of birth"
+      ],
+      "differences": [
+        "France asks for a copy that names both parents."
+      ]
+    },
+    {
+      "termId": "impots",
+      "country": "GH",
+      "local": "Ghana Revenue Authority (GRA)",
+      "status": "draft",
+      "same": [
+        "National tax authority"
+      ],
+      "differences": []
+    },
+    {
+      "termId": "securite-sociale",
+      "country": "GH",
+      "local": "SSNIT",
+      "status": "draft",
+      "same": [
+        "Social security contributions and pensions"
+      ],
+      "differences": [
+        "French social security also covers health; in Ghana health is NHIS."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "MMDA (Metropolitan, Municipal or District Assembly)",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "District level (closest match unclear)",
+      "status": "draft"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "Regional Coordinating Council; Ghana Immigration Service for permits",
+      "status": "draft"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "Region",
+      "status": "draft"
+    }
+  ],
+  "openPoints": [
+    "Is a Ghanaian 'assembly' smaller than a 'district'? Sources say the district assembly is the district-level body. A Ghanaian reviewer must settle this.",
+    "NHIS card validity period to re-check."
+  ]
+}
