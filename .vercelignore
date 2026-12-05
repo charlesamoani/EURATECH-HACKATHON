@@ -1,0 +1,10 @@
+# Never upload local secrets or build output.
+.env*
+!.env.example
+.neon
+.vercel
+node_modules
+.next
+src/generated
+coverage
+*.log
