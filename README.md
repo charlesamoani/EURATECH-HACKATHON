@@ -22,6 +22,8 @@ npm run dev                  # http://localhost:3000
 | `npm test` | Vitest: engine, planner, words, red flags, copy lint, content schema, demo fixture |
 | `npm run facts:check` | Validates `content/facts.json` and lists stale facts |
 | `npm run lint` | ESLint |
+| `npm run db:migrate` | Apply Prisma migrations to Neon (`prisma migrate deploy`) |
+| `npm run db:studio` | Browse the database with Prisma Studio |
 
 Rehearse a date with `?today=YYYY-MM-DD` on any app page.
 
@@ -48,9 +50,31 @@ Rehearse a date with `?today=YYYY-MM-DD` on any app page.
 | Facts (amounts, deadlines) | `content/facts.json`, each with source, date and confidence. Facts marked `toVerify` show no figure |
 | Worker and Family journeys | Stubs, routed to `/not-covered` |
 
+## Backend (Neon)
+
+Neon project `steep-fire-89073993`, branch `production`, declared in `neon.ts`.
+
+| Service | Used for | Code |
+| --- | --- | --- |
+| Postgres, through Prisma 7 with `@prisma/adapter-pg` (node-postgres over the pooled URL) | Rate limit and daily cap counters shared by every server instance (`rate_counters`), and backup pointers (`backups`) | `prisma/schema.prisma`, `src/lib/server/db.ts`, `src/lib/server/counters.ts`, `src/lib/guard.ts` |
+| Object Storage, bucket `uploads` (private), through the Files SDK | Backups that the browser encrypted (AES-GCM, key from a passphrase with PBKDF2) before upload | `src/lib/server/storage.ts`, `app/api/backup/*`, `src/lib/backup.ts`, `src/components/MoveDevice.tsx` |
+
+`/api/health` runs a round trip on each service (a Postgres query; write, read and delete of a throwaway object). In production it needs the `x-health-token` header.
+
+Set up a new machine:
+
+```bash
+npm i -g neon@latest
+neon login
+neon deploy            # provisions neon.ts services and pulls env vars into .env.local
+npm run db:migrate     # applies prisma/migrations
+```
+
+Migrations use the direct (non-pooled) URL; `prisma.config.ts` derives it from `DATABASE_URL` by dropping `-pooler`, or reads `DIRECT_URL`. All credentials are read on the server only.
+
 ## Privacy
 
-No accounts, no database, no analytics, no third-party scripts, no cookies. Everything you enter stays in `localStorage` on your device (key `cachet`), with export, import and erase on the Me page. Fonts are self-hosted at build time. Uploaded files are only sent to the AI service when a real upload is enabled and you consent; the server does not log request bodies.
+No accounts, no analytics, no third-party scripts, no cookies. Everything you enter stays in `localStorage` on your device (key `cachet`), with export, import and erase on the Me page. The server database holds only request counters (keyed by a salted hash of the IP, deleted after two days) and, if someone uses Move to another device, a pointer to a backup their browser encrypted with their passphrase. The server never sees the passphrase. Backups expire after 30 days and can be deleted at once. Fonts are self-hosted at build time. Uploaded files are only sent to the AI service when a real upload is enabled and you consent; the server does not log request bodies.
 
 ## Add content
 
@@ -90,6 +114,13 @@ Choices made where the brief left room. The simpler option was taken each time.
 - A field below 0.6 confidence, or unreadable, gives Could not read. A value the person corrects counts as readable.
 - Count banners avoid plurals ("Items to review: 1") so both languages stay correct without plural rules.
 - Sample SVGs are marked `-text` in `.gitattributes` so line endings never change their hash.
+- Neon was added on request. Rule 4 was narrowed from "no database" to "no personal data on the server in readable form": Postgres holds counters and backup pointers only, and backups are encrypted in the browser.
+- Prisma is pinned to 7.10.1 (stable). The `latest` tag on npm points at an 8.0 release candidate.
+- Prisma uses node-postgres (`@prisma/adapter-pg`) over Neon's pooled URL, which suits Vercel's Node runtime.
+- Rate counters fail open to in-memory counters if the database is unreachable, so a database outage does not take the app down.
+- The visual theme moved to bleu, blanc, rouge. Cachet is not a government service, so it never uses the Marianne block, the "République française" mark or official logos.
+- Points (XP), levels and the daily streak are a UI device only, derived on the device: 50 per done step, 100 per check with no blocking issue, a level every 250. They never stand for an official status.
+- The Path is a Duolingo-style trail: a step with unmet dependencies shows a lock but can still be opened.
 
 ## Open items
 

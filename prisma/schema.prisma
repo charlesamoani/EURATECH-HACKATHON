@@ -1,0 +1,36 @@
+// Cachet server data. No personal data lives here: only request counters
+// (keyed by a salted hash of the IP) and pointers to encrypted backups that
+// were encrypted in the browser before upload. See README "Privacy".
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Fixed-window request counter. key is "m:<ip hash>" per minute or "day" per day.
+model RateCounter {
+  key         String
+  windowStart DateTime @map("window_start")
+  count       Int      @default(0)
+
+  @@id([key, windowStart])
+  @@index([windowStart])
+  @@map("rate_counters")
+}
+
+/// An end-to-end encrypted backup blob in object storage. The server never
+/// holds the passphrase, so it cannot read the contents.
+model Backup {
+  id         String   @id
+  objectKey  String   @unique @map("object_key")
+  sizeBytes  Int      @map("size_bytes")
+  createdAt  DateTime @default(now()) @map("created_at")
+  expiresAt  DateTime @map("expires_at")
+
+  @@index([expiresAt])
+  @@map("backups")
+}

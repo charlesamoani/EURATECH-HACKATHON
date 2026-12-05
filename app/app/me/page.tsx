@@ -13,6 +13,7 @@ import { countryName } from "@/lib/countries";
 import type { JourneyId, UiMode } from "@/lib/contracts";
 import { journeys } from "@/lib/content";
 import { formatDate } from "@/lib/journey/dates";
+import { MoveDevice } from "@/components/MoveDevice";
 
 export default function MePage() {
   const t = useT();
@@ -145,6 +146,8 @@ export default function MePage() {
         </div>
         {msg && <p className="mt-3 font-semibold text-ok" role="status">{msg}</p>}
       </section>
+
+      <MoveDevice />
 
       <section className="rounded-2xl border border-brume bg-white p-5 sm:p-6">
         <h2 className="font-display text-xl font-bold">{t("me.legal")}</h2>

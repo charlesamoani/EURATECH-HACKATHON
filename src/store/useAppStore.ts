@@ -38,6 +38,8 @@ const Persisted = z.object({
   letterSteps: z.array(LetterStep),
   recentWords: z.array(z.string()),
   profilingDismissed: z.boolean(),
+  /** Days (YYYY-MM-DD) the app was opened, for the streak. Last 60 only. */
+  visitDays: z.array(z.string()).default([]),
 });
 type Persisted = z.infer<typeof Persisted>;
 
@@ -52,6 +54,7 @@ type Actions = {
   addLetterStep: (l: LetterStep) => void;
   addRecentWord: (w: string) => void;
   dismissProfiling: () => void;
+  markVisit: (day: string) => void;
   exportJson: () => string;
   importJson: (json: string) => boolean;
   eraseAll: () => void;
@@ -72,6 +75,7 @@ const empty: Persisted = {
   letterSteps: [],
   recentWords: [],
   profilingDismissed: false,
+  visitDays: [],
 };
 
 const pick = (s: AppState): Persisted => ({
@@ -84,6 +88,7 @@ const pick = (s: AppState): Persisted => ({
   letterSteps: s.letterSteps,
   recentWords: s.recentWords,
   profilingDismissed: s.profilingDismissed,
+  visitDays: s.visitDays,
 });
 
 export const useAppStore = create<AppState>()(
@@ -114,6 +119,11 @@ export const useAppStore = create<AppState>()(
       addLetterStep: (l) => set({ letterSteps: [...get().letterSteps.filter((x) => x.id !== l.id), l] }),
       addRecentWord: (w) => set({ recentWords: [w, ...get().recentWords.filter((x) => x !== w)].slice(0, 8) }),
       dismissProfiling: () => set({ profilingDismissed: true }),
+      markVisit: (day) => {
+        const cur = get().visitDays ?? [];
+        if (cur.includes(day)) return;
+        set({ visitDays: [...cur, day].sort().slice(-60) });
+      },
       exportJson: () => JSON.stringify({ app: "cachet", ...pick(get()) }, null, 2),
       importJson: (json) => {
         try {

@@ -1,7 +1,8 @@
 /**
  * Guard for every API route: origin check, per-IP rate limit, size limit,
  * daily cap and the free-tier gate (samples only when AI_TIER=free).
- * In-memory counters: fine for a demo, reset on each server start.
+ * Counters live in Postgres (Neon) when DATABASE_URL is set, so limits hold
+ * across server instances. Without it they fall back to process memory.
  */
 import { isSampleHash } from "./engine/cache";
 
@@ -61,14 +62,32 @@ export function checkTier(hash: string, env: Env, consented: boolean): GuardErro
   return null;
 }
 
-export function guard(req: Request, env: Env = process.env as Env): GuardError | null {
+const RATE_MSG = "Too many requests. Wait a minute and try again.";
+const DAILY_MSG = "The daily limit for this demo was reached. Try sample files or come back tomorrow.";
+
+/** Shared counters in Postgres. Fails open to the in-memory counters if the database is unreachable. */
+async function checkCountersDb(ip: string, env: Env, now = new Date()): Promise<GuardError | null> {
+  const { hit, ipKey, minuteStart, dayStart } = await import("./server/counters");
+  try {
+    const perIp = await hit(ipKey(ip), minuteStart(now));
+    if (perIp > PER_MINUTE) return { status: 429, code: "RATE_LIMITED", message: RATE_MSG };
+    const day = await hit("day", dayStart(now));
+    if (day > Number(env.DAILY_REQUEST_CAP ?? 300)) return { status: 429, code: "RATE_LIMITED", message: DAILY_MSG };
+    return null;
+  } catch {
+    return checkRate(ip) ?? checkDaily(env);
+  }
+}
+
+export async function guard(req: Request, env: Env & { DATABASE_URL?: string } = process.env as Env, maxBytes = MAX_BYTES): Promise<GuardError | null> {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
-  return (
-    checkOrigin(req.headers, env) ??
-    checkSize(Number(req.headers.get("content-length") ?? "0") || null) ??
-    checkRate(ip) ??
-    checkDaily(env)
-  );
+  const len = Number(req.headers.get("content-length") ?? "0") || null;
+  const tooBig: GuardError | null =
+    len !== null && len > maxBytes ? (maxBytes === MAX_BYTES ? checkSize(len) : { status: 413, code: "TOO_LARGE", message: "This file is too large." }) : null;
+  const sync = checkOrigin(req.headers, env) ?? tooBig;
+  if (sync) return sync;
+  if (env.DATABASE_URL) return checkCountersDb(ip, env);
+  return checkRate(ip) ?? checkDaily(env);
 }
 
 export function errorJson(e: GuardError | { status: number; code: string; message: string }) {

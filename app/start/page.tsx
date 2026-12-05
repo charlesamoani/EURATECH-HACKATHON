@@ -14,11 +14,13 @@ import { addMonths, formatDate } from "@/lib/journey/dates";
 import { sourcedPairs } from "@/lib/words/lookup";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
-import { Logo } from "@/components/Logo";
+import { Logo, LogoMark } from "@/components/Logo";
 import { ModePreview } from "@/components/ModePreview";
 import { StampReveal } from "@/components/StampReveal";
 import { Pictogram } from "@/components/Pictogram";
 import { useToday } from "@/store/hooks";
+import { Mascot } from "@/components/game/Mascot";
+import { burstConfetti } from "@/components/game/confetti";
 
 type Choice = "study" | "work_after" | "short" | "protection" | "work" | "family";
 type Where = "before" | "recent" | "longer";
@@ -55,6 +57,7 @@ function OptionCard({
   icon,
   children,
   disabled,
+  index,
 }: {
   selected: boolean;
   onSelect: () => void;
@@ -63,6 +66,7 @@ function OptionCard({
   icon?: React.ReactNode;
   children?: React.ReactNode;
   disabled?: boolean;
+  index?: number;
 }) {
   return (
     <button
@@ -71,12 +75,17 @@ function OptionCard({
       aria-checked={selected}
       disabled={disabled}
       onClick={onSelect}
+      style={index !== undefined ? { animationDelay: `${index * 55}ms` } : undefined}
       className={cn(
-        "group relative flex w-full items-center gap-4 rounded-[var(--radius-card)] border-2 bg-white p-4 text-left transition-[border-color,box-shadow,transform] duration-150 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0",
-        selected ? "border-encre shadow-[0_10px_30px_-14px_rgba(43,47,204,.55)]" : "border-brume hover:border-encre-clair",
+        "anim-pop-in-b group relative flex w-full items-center gap-4 rounded-[var(--radius-card)] border-2 bg-white p-4 text-left transition-[border-color,box-shadow,transform,background-color] duration-150 active:translate-y-[3px] disabled:cursor-not-allowed disabled:opacity-50",
+        selected
+          ? "border-encre bg-[#f2f4ff] shadow-[0_4px_0_var(--encre)] active:shadow-[0_1px_0_var(--encre)]"
+          : "border-brume shadow-[0_4px_0_var(--brume)] hover:-translate-y-0.5 hover:border-encre-clair active:shadow-[0_1px_0_var(--brume)]",
       )}
     >
-      {icon && <span className="shrink-0">{icon}</span>}
+      {icon && (
+        <span className={cn("grid size-14 shrink-0 place-items-center rounded-xl transition-colors", selected ? "bg-white" : "bg-papier group-hover:bg-[#eef0fb]")}>{icon}</span>
+      )}
       <span className="min-w-0 flex-1">
         <span className="block font-display text-lg font-bold leading-tight text-nuit">{title}</span>
         {desc && <span className="mt-0.5 block text-[15px] text-graphite">{desc}</span>}
@@ -84,9 +93,9 @@ function OptionCard({
       </span>
       <span
         aria-hidden
-        className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2", selected ? "border-encre bg-encre text-white" : "border-brume")}
+        className={cn("grid size-7 shrink-0 place-items-center rounded-full border-2 transition-all", selected ? "scale-110 border-encre bg-encre text-white" : "border-brume")}
       >
-        {selected && <Check size={14} strokeWidth={3.5} />}
+        {selected && <Check size={15} strokeWidth={3.5} className="anim-pop-in" />}
       </span>
     </button>
   );
@@ -213,42 +222,69 @@ export default function StartPage() {
   const questions: I18nKey[] = ["onb.q1", "onb.q2", "onb.q3", "onb.q4", "onb.q5", "onb.q6"];
 
   return (
-    <div className="min-h-dvh bg-papier">
+    <div className="min-h-dvh bg-papier lg:grid lg:grid-cols-[minmax(0,1fr)_460px] xl:grid-cols-[minmax(0,1fr)_540px]">
       <a href="#q" className="skip-link">
         {t("skip")}
       </a>
-      <header className="mx-auto flex max-w-2xl items-center justify-between px-5 pt-5">
-        <Link href="/" aria-label="Home">
-          <Logo />
-        </Link>
-        <ol className="flex items-center gap-1.5" aria-label={t("onb.step", { n: step + 1, total })}>
-          {Array.from({ length: total }).map((_, i) => (
-            <li
-              key={i}
-              className={cn("h-2 rounded-full transition-all duration-300", i === step ? "w-7 bg-encre" : i < step ? "w-2 bg-encre" : "w-2 bg-brume")}
-              aria-current={i === step ? "step" : undefined}
-            />
-          ))}
-        </ol>
-      </header>
+      <div
+        className="relative flex min-h-dvh flex-col"
+        onKeyDown={(e) => {
+          const el = e.target as HTMLElement;
+          const isOption = el.getAttribute("role") === "radio" || el.getAttribute("role") === "option";
+          if (e.key === "Enter" && canNext && (isOption || (el.tagName !== "BUTTON" && el.tagName !== "A"))) {
+            e.preventDefault();
+            next();
+          }
+        }}
+      >
+        <div className="tricolore h-1" aria-hidden />
+        <header className="mx-auto flex w-full max-w-2xl items-center gap-4 px-5 pt-5">
+          <Link href="/" aria-label="Home" className="shrink-0">
+            <Logo />
+          </Link>
+          <div
+            className="h-4 flex-1 overflow-hidden rounded-full bg-brume"
+            role="progressbar"
+            aria-label={t("onb.step", { n: step + 1, total })}
+            aria-valuemin={1}
+            aria-valuemax={total}
+            aria-valuenow={step + 1}
+          >
+            <div
+              className="shine relative h-full rounded-full bg-encre transition-[width] duration-500 ease-out"
+              style={{ width: `${((step + (canNext ? 1 : 0.5)) / total) * 100}%` }}
+            >
+              <span className="absolute inset-x-2 top-1 h-1 rounded-full bg-white/30" />
+            </div>
+          </div>
+          <span className="shrink-0 font-display text-sm font-extrabold text-none">
+            {step + 1}/{total}
+          </span>
+        </header>
 
-      <main id="q" className="mx-auto max-w-2xl px-5 pb-36 pt-8">
-        {step === 0 && (
-          <p className="mb-6 flex items-start gap-2 rounded-[var(--radius-card)] border border-brume bg-white p-3 text-[15px] text-graphite">
-            <Lock size={18} className="mt-0.5 shrink-0 text-encre" aria-hidden />
-            {t("onb.device")}
-          </p>
-        )}
-        <p className="text-sm font-semibold text-encre">{t("onb.step", { n: step + 1, total })}</p>
-        <h1 ref={headingRef} tabIndex={-1} className="mt-1 font-display text-3xl font-extrabold outline-none sm:text-4xl">
-          {t(questions[step])}
-        </h1>
+        <main id="q" className="mx-auto w-full max-w-2xl flex-1 px-5 pb-40 pt-8">
+          {step === 0 && (
+            <p className="anim-rise mb-6 flex items-start gap-2 rounded-[var(--radius-card)] border border-brume bg-white p-3 text-[15px] text-graphite">
+              <Lock size={18} className="mt-0.5 shrink-0 text-encre" aria-hidden />
+              {t("onb.device")}
+            </p>
+          )}
+          <div key={`h${step}`} className="anim-slide-right flex items-end gap-3">
+            <Mascot size={64} className="anim-float shrink-0" mood={canNext ? "cheer" : "happy"} />
+            <div className="relative mb-4 rounded-2xl border-2 border-brume bg-white px-4 py-3 shadow-[0_4px_0_var(--brume)]">
+              <span className="absolute -left-2 bottom-4 size-4 rotate-45 border-b-2 border-l-2 border-brume bg-white" aria-hidden />
+              <p className="text-xs font-bold uppercase tracking-wider text-encre">{t("onb.step", { n: step + 1, total })}</p>
+              <h1 ref={headingRef} tabIndex={-1} className="mt-0.5 font-display text-2xl font-extrabold outline-none sm:text-3xl">
+                {t(questions[step])}
+              </h1>
+            </div>
+          </div>
 
-        <div key={step} className="anim-rise mt-7 space-y-3" role="radiogroup" aria-label={t(questions[step])}>
+        <div key={step} className="anim-slide-right mt-7 space-y-3" role="radiogroup" aria-label={t(questions[step])}>
           {step === 0 && (
             <>
-              <OptionCard selected={draft.language === "en"} onSelect={() => set({ language: "en" })} title="English" icon={<CountryBadge code="EN" />} />
-              <OptionCard selected={draft.language === "fr"} onSelect={() => set({ language: "fr" })} title="Français" icon={<CountryBadge code="FR" />} />
+              <OptionCard index={0} selected={draft.language === "en"} onSelect={() => set({ language: "en" })} title="English" icon={<CountryBadge code="EN" />} />
+              <OptionCard index={1} selected={draft.language === "fr"} onSelect={() => set({ language: "fr" })} title="Français" icon={<CountryBadge code="FR" />} />
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {[
                   ["Español", "es"],
@@ -266,9 +302,10 @@ export default function StartPage() {
           )}
 
           {step === 1 &&
-            (["study", "work_after", "short", "protection", "work", "family"] as Choice[]).map((c) => (
+            (["study", "work_after", "short", "protection", "work", "family"] as Choice[]).map((c, i) => (
               <OptionCard
                 key={c}
+                index={i}
                 selected={draft.choice === c}
                 onSelect={() => set({ choice: c })}
                 title={t(`onb.q2.${c}` as I18nKey)}
@@ -286,7 +323,7 @@ export default function StartPage() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={t("onb.q3.search")}
-                  className="h-14 w-full rounded-[var(--radius-card)] border-2 border-brume bg-white pl-12 pr-4 text-lg text-nuit outline-none placeholder:text-none focus:border-encre"
+                  className="h-14 w-full rounded-[var(--radius-card)] border-2 border-brume bg-white pl-12 pr-4 text-lg text-nuit shadow-[0_4px_0_var(--brume)] outline-none transition-colors placeholder:text-none focus:border-encre"
                   autoFocus
                 />
               </label>
@@ -327,9 +364,10 @@ export default function StartPage() {
 
           {step === 3 && (
             <>
-              {(["before", "recent", "longer"] as Where[]).map((w) => (
+              {(["before", "recent", "longer"] as Where[]).map((w, i) => (
                 <OptionCard
                   key={w}
+                  index={i}
                   selected={draft.where === w}
                   onSelect={() =>
                     set({
@@ -390,8 +428,8 @@ export default function StartPage() {
 
           {step === 4 && (
             <>
-              <OptionCard selected={draft.region === "lille"} onSelect={() => set({ region: "lille" })} title={t("onb.q5.lille")} desc={t("onb.q5.lille.d")} icon={<Pictogram name="bus" size={40} />} />
-              <OptionCard selected={draft.region === "other"} onSelect={() => set({ region: "other" })} title={t("onb.q5.other")} desc={t("onb.q5.other.d")} icon={<Pictogram name="building" size={40} />} />
+              <OptionCard index={0} selected={draft.region === "lille"} onSelect={() => set({ region: "lille" })} title={t("onb.q5.lille")} desc={t("onb.q5.lille.d")} icon={<Pictogram name="bus" size={40} />} />
+              <OptionCard index={1} selected={draft.region === "other"} onSelect={() => set({ region: "other" })} title={t("onb.q5.other")} desc={t("onb.q5.other.d")} icon={<Pictogram name="building" size={40} />} />
             </>
           )}
 
@@ -406,8 +444,8 @@ export default function StartPage() {
                     aria-checked={draft.uiMode === m}
                     onClick={() => set({ uiMode: m, largeText: m === "guided" ? true : draft.largeText })}
                     className={cn(
-                      "flex flex-col gap-3 rounded-[var(--radius-card)] border-2 bg-white p-3 text-left transition hover:-translate-y-0.5",
-                      draft.uiMode === m ? "border-encre shadow-[0_10px_30px_-14px_rgba(43,47,204,.55)]" : "border-brume hover:border-encre-clair",
+                      "anim-pop-in-b flex flex-col gap-3 rounded-[var(--radius-card)] border-2 bg-white p-3 text-left transition active:translate-y-[3px]",
+                      draft.uiMode === m ? "border-encre bg-[#f2f4ff] shadow-[0_4px_0_var(--encre)]" : "border-brume shadow-[0_4px_0_var(--brume)] hover:-translate-y-0.5 hover:border-encre-clair",
                     )}
                   >
                     <ModePreview mode={m} />
@@ -427,24 +465,33 @@ export default function StartPage() {
             </>
           )}
         </div>
-      </main>
+        </main>
 
-      <div className="fixed inset-x-0 bottom-0 border-t border-brume bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-5 py-4">
-          <button
-            type="button"
-            onClick={() => (step === 0 ? router.push("/") : setStep(step - 1))}
-            className={buttonVariants({ variant: "ghost", size: "lg" })}
-          >
-            <ArrowLeft size={18} aria-hidden />
-            {t("onb.back")}
-          </button>
-          <button type="button" disabled={!canNext} onClick={next} className={buttonVariants({ size: "lg" })}>
-            {step === 5 ? t("onb.finish") : t("onb.next")}
-            <ArrowRight size={18} aria-hidden />
-          </button>
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-brume bg-white/95 backdrop-blur lg:right-[460px] xl:right-[540px]">
+          <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-5 py-4">
+            <button
+              type="button"
+              onClick={() => (step === 0 ? router.push("/") : setStep(step - 1))}
+              className={buttonVariants({ variant: "secondary", size: "lg" })}
+            >
+              <ArrowLeft size={18} aria-hidden />
+              {t("onb.back")}
+            </button>
+            <span className="hidden text-sm text-none md:block">{canNext ? t("onb.hint.enter") : ""}</span>
+            <button
+              type="button"
+              disabled={!canNext}
+              onClick={next}
+              className={cn(buttonVariants({ size: "lg" }), "min-w-44 font-display uppercase tracking-wide", canNext && "anim-pop-in")}
+            >
+              {step === 5 ? t("onb.finish") : t("onb.next")}
+              <ArrowRight size={18} aria-hidden />
+            </button>
+          </div>
         </div>
       </div>
+
+      <PlanCard draft={draft} step={step} t={t} />
     </div>
   );
 }
@@ -457,9 +504,17 @@ function Reveal({ profile, today, t, onGo }: { profile: Profile; today: string; 
   const pairTerm = pair ? glossary.find((g) => g.id === pair.termId) : undefined;
   const country = countryName(profile.nationality, profile.language);
   const shortLocal = pair ? pair.local.split(" (")[0] : "";
+  useEffect(() => {
+    const id = setTimeout(() => burstConfetti(90), 500);
+    return () => clearTimeout(id);
+  }, []);
   return (
     <main className="guilloche relative grid min-h-dvh place-items-center overflow-hidden bg-nuit px-5 py-16 text-white">
+      <div className="tricolore absolute inset-x-0 top-0 h-1.5" aria-hidden />
+      <div className="absolute -left-20 top-10 size-80 rounded-full bg-encre/35 blur-3xl" aria-hidden />
+      <div className="absolute -right-20 bottom-0 size-80 rounded-full bg-rouge/25 blur-3xl" aria-hidden />
       <div className="relative flex max-w-xl flex-col items-center text-center">
+        <Mascot size={72} mood="cheer" className="anim-float mb-8" />
         {pairTerm ? (
           <StampReveal french={pairTerm.fr} plain={shortLocal} caption={translate(profile.language, "words.closest", { country })} />
         ) : (
@@ -469,11 +524,84 @@ function Reveal({ profile, today, t, onGo }: { profile: Profile; today: string; 
         <p className="anim-rise delay-4 mt-2 text-lg text-encre-clair">
           {next?.dueDate ? t("reveal.next", { date: formatDate(next.dueDate, profile.language === "fr" ? "fr-FR" : "en-GB") }) : t("reveal.nodeadline")}
         </p>
-        <button type="button" onClick={onGo} className={cn(buttonVariants({ variant: "dark", size: "lg" }), "anim-rise delay-5 mt-8")} autoFocus>
+        <button type="button" onClick={onGo} className={cn(buttonVariants({ variant: "rouge", size: "lg" }), "anim-rise delay-5 mt-8 min-w-56 font-display uppercase tracking-wide")} autoFocus>
           {t("reveal.go")}
           <ArrowRight size={18} aria-hidden />
         </button>
       </div>
     </main>
+  );
+}
+
+/** Live preview that fills in and gets stamped as the person answers. Not an official document. */
+function PlanCard({ draft, step, t }: { draft: Draft; step: number; t: (k: I18nKey, v?: Record<string, string | number>) => string }) {
+  const locale = draft.language === "fr" ? "fr-FR" : "en-GB";
+  const rows: { label: string; value?: React.ReactNode; active: boolean }[] = [
+    { label: t("onb.card.lang"), value: draft.language === "fr" ? "Français" : "English", active: step === 0 },
+    {
+      label: t("onb.card.journey"),
+      value: draft.choice ? (
+        <span className="inline-flex items-center gap-2">
+          <Pictogram name={CHOICE_ICON[draft.choice]} size={22} />
+          {t(`onb.q2.${draft.choice}` as I18nKey)}
+        </span>
+      ) : undefined,
+      active: step === 1,
+    },
+    {
+      label: t("onb.card.country"),
+      value: draft.nationality ? (
+        <span className="inline-flex items-center gap-2">
+          <CountryBadge code={draft.nationality} className="h-6 min-w-8 text-xs" />
+          {countryName(draft.nationality, draft.language)}
+        </span>
+      ) : undefined,
+      active: step === 2,
+    },
+    { label: t("onb.card.arrival"), value: draft.arrivalDate ? formatDate(draft.arrivalDate, locale) : undefined, active: step === 3 },
+    { label: t("onb.card.city"), value: draft.region ? t(draft.region === "lille" ? "onb.q5.lille" : "onb.q5.other") : undefined, active: step === 4 },
+    { label: t("onb.card.mode"), value: draft.uiMode ? t(`onb.q6.${draft.uiMode}` as I18nKey) : undefined, active: step === 5 },
+  ];
+  const stamps = [
+    draft.nationality && countryPacks[draft.nationality] ? { text: `${t("onb.card.stamp.country")} · ${draft.nationality}`, cls: "text-encre -rotate-6" } : null,
+    draft.arrivalDate ? { text: `${t("onb.card.stamp.arrival")} ${draft.arrivalDate.slice(5).split("-").reverse().join(".")}`, cls: "text-rouge rotate-3" } : null,
+    draft.region === "lille" ? { text: "Lille", cls: "text-nuit -rotate-12" } : null,
+  ].filter(Boolean) as { text: string; cls: string }[];
+
+  return (
+    <aside className="guilloche sticky top-0 hidden h-dvh flex-col justify-center overflow-hidden bg-nuit px-10 lg:flex" aria-label={t("onb.card.title")}>
+      <div className="absolute -right-24 -top-24 size-72 rounded-full bg-encre/30 blur-3xl" aria-hidden />
+      <div className="absolute -bottom-24 -left-10 size-72 rounded-full bg-rouge/20 blur-3xl" aria-hidden />
+
+      <div className="relative mx-auto w-full max-w-sm" style={{ perspective: 1200 }}>
+        <div className="anim-float relative rotate-[-2deg] overflow-hidden rounded-3xl bg-[#fbfaf6] shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)]" style={{ animationDuration: "6s" }}>
+          <div className="tricolore h-2" aria-hidden />
+          <div className="paper-grid relative p-6">
+            <div className="flex items-center justify-between">
+              <LogoMark size={30} />
+              <span className="font-display text-[11px] font-extrabold uppercase tracking-[0.25em] text-none">{t("onb.card.title")}</span>
+            </div>
+            <dl className="mt-5 space-y-2.5">
+              {rows.map((r) => (
+                <div key={r.label} className={cn("rounded-xl border-2 px-3 py-2 transition-all duration-300", r.active ? "border-encre bg-white shadow-[0_3px_0_var(--encre)]" : "border-transparent")}>
+                  <dt className="text-[11px] font-bold uppercase tracking-wider text-none">{r.label}</dt>
+                  <dd className="mt-0.5 min-h-6 font-display font-bold text-nuit">
+                    {r.value ? <span key={String(typeof r.value === "string" ? r.value : r.label + step)} className="anim-pop-in inline-block">{r.value}</span> : <span className="inline-block h-2.5 w-24 rounded-full bg-brume" />}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-4 flex min-h-16 flex-wrap items-center justify-center gap-4 rounded-xl border-2 border-dashed border-brume px-3 py-3" aria-hidden>
+              {stamps.map((st) => (
+                <span key={st.text} className={cn("stamp anim-stamp text-base uppercase", st.cls)}>
+                  {st.text}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+        <p className="mt-6 text-center text-sm text-white/60">{t("onb.card.note")}</p>
+      </div>
+    </aside>
   );
 }

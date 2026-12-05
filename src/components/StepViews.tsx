@@ -17,6 +17,7 @@ import { buttonVariants } from "./ui/button";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/journey/dates";
 import { glossary, findStep } from "@/lib/content";
+import { burstConfetti } from "./game/confetti";
 
 function needsTitles(ids: string[], mode: "guided" | "standard" | "expert"): string {
   return ids.map((id) => { const s = findStep(id); return s ? pickCopy(s.title, mode) : id; }).join(", ");
@@ -29,6 +30,7 @@ function useStatus(step: PlanStep) {
     const next: StepStatus = step.status === "done" ? "todo" : "done";
     setStepStatus(step.id, next);
     setJustDone(next === "done");
+    if (next === "done") burstConfetti();
   };
   return { done: step.status === "done", toggle, justDone };
 }
