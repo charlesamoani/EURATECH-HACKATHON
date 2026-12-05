@@ -363,5 +363,13 @@
   "path.status.detour": "Détour",
   "path.after": "après {step}",
   "path.collapse": "Masquer les étapes",
-  "path.expand": "Afficher les étapes"
+  "path.expand": "Afficher les étapes",
+  "err.title": "Un élément ne s'est pas chargé",
+  "err.body": "Votre plan reste enregistré sur cet appareil. Réessayez, ou revenez à Aujourd'hui.",
+  "err.retry": "Réessayer",
+  "err.home": "Retour à Aujourd'hui",
+  "nf.title": "Cette page n'existe pas",
+  "nf.body": "Le lien est peut-être ancien. Votre plan reste enregistré sur cet appareil.",
+  "nf.home": "Aller à l'accueil",
+  "step.missing": "Cette étape n'est pas dans votre plan."
 }

@@ -363,5 +363,13 @@
   "path.status.detour": "Detour",
   "path.after": "after {step}",
   "path.collapse": "Hide steps",
-  "path.expand": "Show steps"
+  "path.expand": "Show steps",
+  "err.title": "Something did not load",
+  "err.body": "Your plan is still saved on this device. Try again, or go back to Today.",
+  "err.retry": "Try again",
+  "err.home": "Back to Today",
+  "nf.title": "This page is not here",
+  "nf.body": "The link may be old. Your plan is still saved on this device.",
+  "nf.home": "Go to the home page",
+  "step.missing": "This step is not in your plan."
 }

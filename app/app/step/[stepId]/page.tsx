@@ -17,7 +17,7 @@ export default function StepPage({ params }: { params: Promise<{ stepId: string 
   if (!step)
     return (
       <div className="py-16 text-center">
-        <p className="text-lg text-graphite">This step is not in your plan.</p>
+        <p className="text-lg text-graphite">{t("step.missing")}</p>
         <Link href="/app/path" className="mt-4 inline-block font-semibold text-encre hover:underline">
           {t("nav.path")}
         </Link>
