@@ -246,13 +246,6 @@
   "move.err.wrong_passphrase": "The passphrase does not open this copy.",
   "move.err.unavailable": "Moving between devices is not set up on this server. Use Export instead.",
   "move.err.failed": "Something went wrong. Try again in a minute.",
-  "game.level": "Level {n}",
-  "game.xp": "{xp} XP",
-  "game.toNext": "{n} XP to level {level}",
-  "game.streak": "Days in a row: {n}",
-  "game.week": "This week",
-  "game.quests": "Your quests",
-  "game.quests.empty": "All caught up. The Path shows what comes next.",
   "game.toolbox": "Toolbox",
   "game.tool.check": "Pre-Flight Check",
   "game.tool.check.d": "Check your papers against the list we use",
@@ -265,8 +258,7 @@
   "game.anyway": "Look anyway",
   "game.locked": "Finish first: {steps}",
   "game.section": "Section {n}",
-  "game.reward": "+{xp} XP",
-  "game.stamp.done": "Stamp earned",
+  "game.stamp.done": "Section done",
   "game.stamp.left": "Steps left: {n}",
   "game.here": "You are here",
   "game.overdue": "Late",
@@ -376,5 +368,8 @@
   "words.aioff": "AI explanations are off in this demo.",
   "words.aioff.d": "Here are the closest words from the list we use.",
   "words.fallback": "Closest words in the list",
-  "words.closestpair": "Closest in {country}: {local}"
+  "words.closestpair": "Closest in {country}: {local}",
+  "progress.title": "Your progress",
+  "progress.next": "Next",
+  "progress.alldone": "Every step is done."
 }

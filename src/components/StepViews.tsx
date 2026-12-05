@@ -18,7 +18,6 @@ import { buttonVariants } from "./ui/button";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/journey/dates";
 import { glossary } from "@/lib/content";
-import { burstConfetti } from "./game/confetti";
 
 function useNeedsTitles(ids: string[], mode: "guided" | "standard" | "expert"): string {
   const steps = usePlan();
@@ -32,7 +31,6 @@ function useStatus(step: PlanStep) {
     const next: StepStatus = step.status === "done" ? "todo" : "done";
     setStepStatus(step.id, next);
     setJustDone(next === "done");
-    if (next === "done") burstConfetti();
   };
   return { done: step.status === "done", toggle, justDone };
 }

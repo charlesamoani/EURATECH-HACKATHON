@@ -20,7 +20,6 @@ import { StampReveal } from "@/components/StampReveal";
 import { Pictogram } from "@/components/Pictogram";
 import { useToday } from "@/store/hooks";
 import { Mascot } from "@/components/game/Mascot";
-import { burstConfetti } from "@/components/game/confetti";
 
 type Choice = "study" | "work_after" | "short" | "protection" | "work" | "family";
 type Where = "before" | "recent" | "longer";
@@ -504,10 +503,6 @@ function Reveal({ profile, today, t, onGo }: { profile: Profile; today: string; 
   const pairTerm = pair ? glossary.find((g) => g.id === pair.termId) : undefined;
   const country = countryName(profile.nationality, profile.language);
   const shortLocal = pair ? pair.local.split(" (")[0] : "";
-  useEffect(() => {
-    const id = setTimeout(() => burstConfetti(90), 500);
-    return () => clearTimeout(id);
-  }, []);
   return (
     <main className="guilloche relative grid min-h-dvh place-items-center overflow-hidden bg-nuit px-5 py-16 text-white">
       <div className="tricolore absolute inset-x-0 top-0 h-1.5" aria-hidden />

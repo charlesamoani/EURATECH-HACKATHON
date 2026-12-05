@@ -246,13 +246,6 @@
   "move.err.wrong_passphrase": "La phrase secrète n'ouvre pas cette copie.",
   "move.err.unavailable": "Le transfert entre appareils n'est pas activé sur ce serveur. Utilisez Exporter.",
   "move.err.failed": "Une erreur est survenue. Réessayez dans une minute.",
-  "game.level": "Niveau {n}",
-  "game.xp": "{xp} XP",
-  "game.toNext": "{n} XP avant le niveau {level}",
-  "game.streak": "Jours d'affilée : {n}",
-  "game.week": "Cette semaine",
-  "game.quests": "Vos quêtes",
-  "game.quests.empty": "Tout est à jour. Le Parcours montre la suite.",
   "game.toolbox": "Boîte à outils",
   "game.tool.check": "Relecture avant envoi",
   "game.tool.check.d": "Comparez vos papiers à la liste utilisée",
@@ -265,8 +258,7 @@
   "game.anyway": "Voir quand même",
   "game.locked": "D'abord : {steps}",
   "game.section": "Section {n}",
-  "game.reward": "+{xp} XP",
-  "game.stamp.done": "Tampon obtenu",
+  "game.stamp.done": "Section terminée",
   "game.stamp.left": "Étapes restantes : {n}",
   "game.here": "Vous êtes ici",
   "game.overdue": "En retard",
@@ -376,5 +368,8 @@
   "words.aioff": "Les explications par IA sont désactivées dans cette démo.",
   "words.aioff.d": "Voici les mots les plus proches dans la liste que nous utilisons.",
   "words.fallback": "Mots les plus proches dans la liste",
-  "words.closestpair": "Le plus proche en {country} : {local}"
+  "words.closestpair": "Le plus proche en {country} : {local}",
+  "progress.title": "Votre avancée",
+  "progress.next": "Ensuite",
+  "progress.alldone": "Toutes les étapes sont faites."
 }

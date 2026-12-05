@@ -369,10 +369,6 @@
   25% { transform: rotate(-6deg); }
   75% { transform: rotate(6deg); }
 }
-@keyframes confetti-fall {
-  0% { transform: translate3d(0, -20px, 0) rotate(0); opacity: 1; }
-  100% { transform: translate3d(var(--dx, 0), 110vh, 0) rotate(var(--rot, 540deg)); opacity: 0.9; }
-}
 
 .anim-float { animation: float 2.6s ease-in-out infinite; }
 .anim-pulse-ring { animation: pulse-ring 1.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
@@ -391,16 +387,6 @@
   animation: shine 2.8s ease-in-out 1s infinite;
   pointer-events: none;
 }
-.confetti {
-  position: fixed;
-  top: 0;
-  width: 10px;
-  height: 14px;
-  border-radius: 2px;
-  pointer-events: none;
-  z-index: 60;
-  animation: confetti-fall var(--dur, 1.8s) cubic-bezier(0.25, 0.6, 0.4, 1) forwards;
-}
 
 /* Soft tricolour glow behind hero areas */
 .glow-fr {
@@ -412,7 +398,6 @@
 @media (prefers-reduced-motion: reduce) {
   .anim-float, .anim-pulse-ring, .shine::after { animation: none !important; }
   .path-draw { stroke-dashoffset: 0; animation: none; }
-  .confetti { display: none; }
 }
 
 /* Mascot blink */

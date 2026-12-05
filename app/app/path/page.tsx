@@ -5,7 +5,7 @@ import { StepRow } from "@/components/StepViews";
 import { journeys } from "@/lib/content";
 import { StubView } from "@/components/StubView";
 import { Roadmap } from "@/components/game/Roadmap";
-import { LevelCard, QuestCard, StreakCard, Toolbox } from "@/components/game/Panels";
+import { ProgressCard, Toolbox } from "@/components/game/Panels";
 import { ProgressRing } from "@/components/Progress";
 import { ReportProblemCard } from "@/components/ReportProblem";
 
@@ -29,7 +29,7 @@ export default function PathPage() {
         </header>
 
         <div className="lg:hidden">
-          <LevelCard />
+          <ProgressCard />
         </div>
 
         {mode === "expert" ? (
@@ -45,11 +45,9 @@ export default function PathPage() {
 
       <aside className="space-y-5 lg:sticky lg:top-20 lg:self-start">
         <div className="hidden lg:block">
-          <LevelCard />
+          <ProgressCard />
         </div>
         <ReportProblemCard />
-        <QuestCard />
-        <StreakCard />
         <Toolbox />
       </aside>
     </div>

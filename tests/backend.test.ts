@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { formatCode, hasMagic, newCode, normaliseCode, BACKUP_MAGIC } from "@/lib/backupFormat";
-import { levelFor, streakFor, weekFor, xpFor } from "@/lib/game";
 import { guard } from "@/lib/guard";
-import type { PlanStep, Report } from "@/lib/contracts";
 
 describe("backup codes", () => {
   it("makes 12-character codes from the safe alphabet", () => {
@@ -28,30 +26,6 @@ describe("backup codes", () => {
     expect(hasMagic(good)).toBe(true);
     expect(hasMagic(new Uint8Array(64))).toBe(false);
     expect(hasMagic(new TextEncoder().encode(BACKUP_MAGIC))).toBe(false);
-  });
-});
-
-describe("progress rewards", () => {
-  const step = (status: PlanStep["status"]) => ({ status }) as PlanStep;
-  it("gives 50 per done step and 100 per clean check", () => {
-    const reports = { a: { noBlockingIssues: true } as Report, b: { noBlockingIssues: false } as Report };
-    expect(xpFor([step("done"), step("done"), step("todo")], reports)).toBe(200);
-  });
-  it("levels every 250", () => {
-    expect(levelFor(0)).toMatchObject({ level: 1, into: 0 });
-    expect(levelFor(260)).toMatchObject({ level: 2, into: 10 });
-  });
-  it("counts days in a row up to today or yesterday", () => {
-    expect(streakFor(["2026-12-03", "2026-12-04", "2026-12-05"], "2026-12-05")).toBe(3);
-    expect(streakFor(["2026-12-03", "2026-12-04"], "2026-12-05")).toBe(2);
-    expect(streakFor(["2026-12-01", "2026-12-05"], "2026-12-05")).toBe(1);
-    expect(streakFor([], "2026-12-05")).toBe(0);
-  });
-  it("lists the last seven days, oldest first", () => {
-    const w = weekFor(["2026-12-05"], "2026-12-05");
-    expect(w).toHaveLength(7);
-    expect(w[0].day).toBe("2026-11-29");
-    expect(w[6]).toMatchObject({ day: "2026-12-05", visited: true, isToday: true });
   });
 });
 

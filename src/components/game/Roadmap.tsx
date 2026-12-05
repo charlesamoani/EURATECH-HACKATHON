@@ -14,7 +14,6 @@ import { pickCopy, useMode, useT } from "@/store/hooks";
 import { nextStep, PHASES, phaseProgress } from "@/lib/journey/plan";
 import { formatDate } from "@/lib/journey/dates";
 import { cn } from "@/lib/cn";
-import { XP_PER_STEP } from "@/lib/game";
 import { Mascot } from "./Mascot";
 import { StepArt } from "./StepArt";
 
@@ -99,9 +98,9 @@ function StatusPill({ state, step, titleOf }: { state: NodeState; step: PlanStep
   const cls = "inline-block max-w-full truncate rounded-full px-2.5 py-0.5 text-[12px] font-bold";
   switch (state) {
     case "done":
-      return <span className={cn(cls, "bg-ok-bg text-ok")}>{t("path.status.done")} · +{XP_PER_STEP} XP</span>;
+      return <span className={cn(cls, "bg-ok-bg text-ok")}>{t("path.status.done")}</span>;
     case "current":
-      return <span className={cn(cls, "bg-encre text-white")}>{t("path.status.next")} · +{XP_PER_STEP} XP</span>;
+      return <span className={cn(cls, "bg-encre text-white")}>{t("path.status.next")}</span>;
     case "paused":
       return <span className={cn(cls, "border border-or bg-white text-nuit")}>{t("path.status.paused")}</span>;
     case "detour":

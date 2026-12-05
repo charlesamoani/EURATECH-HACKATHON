@@ -2,10 +2,9 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { CalendarCheck, Route, BookOpenText, UserRound, ScanSearch, Mail, Flame, Star } from "lucide-react";
+import { CalendarCheck, Route, BookOpenText, UserRound, ScanSearch, Mail } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
-import { useHydrated, useMode, useT, useToday } from "@/store/hooks";
-import { useGame } from "./game/Panels";
+import { useHydrated, useMode, useT } from "@/store/hooks";
 import { Logo } from "./Logo";
 import { Disclaimer } from "./Disclaimer";
 import { cn } from "@/lib/cn";
@@ -45,21 +44,6 @@ function ModeSwitcher() {
   );
 }
 
-function GameChips() {
-  const t = useT();
-  const g = useGame();
-  return (
-    <Link href="/app/path" className="flex items-center gap-1.5" aria-label={`${t("game.level", { n: g.level })}, ${t("game.streak", { n: g.streak })}`}>
-      <span className="inline-flex min-h-9 items-center gap-1 rounded-full border border-brume bg-white px-2.5 text-[13px] font-extrabold text-or-deep">
-        <Star size={15} fill="currentColor" aria-hidden /> {g.xp}
-      </span>
-      <span className={cn("inline-flex min-h-9 items-center gap-1 rounded-full border border-brume bg-white px-2.5 text-[13px] font-extrabold", g.streak ? "text-rouge" : "text-none")}>
-        <Flame size={15} aria-hidden /> {g.streak}
-      </span>
-    </Link>
-  );
-}
-
 function LangSwitcher() {
   const lang = useAppStore((s) => s.profile?.language ?? "en");
   const setLanguage = useAppStore((s) => s.setLanguage);
@@ -81,18 +65,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const hydrated = useHydrated();
   const profile = useAppStore((s) => s.profile);
-  const markVisit = useAppStore((s) => s.markVisit);
-  const today = useToday();
   const isActive = (href: string) => (href === "/app" ? pathname === "/app" : pathname.startsWith(href));
 
   useEffect(() => {
     if (hydrated && !profile) router.replace("/start");
   }, [hydrated, profile, router]);
-
-  // Count today toward the streak (stored on this device only).
-  useEffect(() => {
-    if (hydrated && profile) markVisit(today);
-  }, [hydrated, profile, today, markVisit]);
 
   if (!hydrated || !profile) {
     return (
@@ -163,7 +140,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
           <div className="hidden lg:block" />
           <div className="flex items-center gap-2">
-            <GameChips />
             <div className="hidden sm:block">
               <ModeSwitcher />
             </div>
