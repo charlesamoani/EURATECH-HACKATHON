@@ -12,7 +12,7 @@ import { StepRow } from "@/components/StepViews";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/journey/dates";
-import { journeys } from "@/lib/content";
+import { countryPacks, journeys } from "@/lib/content";
 import { countryName } from "@/lib/countries";
 import { StubView } from "@/components/StubView";
 import { InsightsPanel } from "@/components/Insights";
@@ -246,7 +246,7 @@ export default function TodayPage() {
             <p className="mt-3 text-graphite">—</p>
           )}
           <Link href="/app/words" className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-encre hover:underline">
-            {t("words.closest", { country })} <ArrowRight size={14} aria-hidden />
+            {countryPacks[profile.nationality] ? t("words.closest", { country }) : t("nav.words")} <ArrowRight size={14} aria-hidden />
           </Link>
         </section>
 

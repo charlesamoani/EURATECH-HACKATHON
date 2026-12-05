@@ -436,5 +436,47 @@
       "standard": "Driving licence."
     },
     "status": "draft"
+  },
+  {
+    "id": "casier-judiciaire",
+    "fr": "casier judiciaire",
+    "aliases": [
+      "extrait de casier judiciaire",
+      "criminal record",
+      "police record"
+    ],
+    "plain": {
+      "guided": "Your criminal record. A paper from the courts that lists any convictions, or says there are none.",
+      "standard": "Criminal record extract: an official paper listing convictions, or stating there are none."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "certificat-de-scolarite",
+    "fr": "certificat de scolarité",
+    "aliases": [
+      "certificat d'inscription",
+      "attestation de scolarité",
+      "proof of enrolment",
+      "enrollment certificate"
+    ],
+    "plain": {
+      "guided": "A paper from your school or university. It says you study there this year.",
+      "standard": "Proof of enrolment from a school or university for the current year."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "attestation-d-hebergement",
+    "fr": "attestation d'hébergement",
+    "aliases": [
+      "hosting letter",
+      "certificate of accommodation"
+    ],
+    "plain": {
+      "guided": "A letter from the person you live with. It says you live at their home.",
+      "standard": "A signed letter from your host stating that you live at their address."
+    },
+    "status": "draft"
   }
 ]

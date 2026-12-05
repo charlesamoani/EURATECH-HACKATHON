@@ -3,7 +3,7 @@
  * The fallback always comes from the glossary (and the country pack): never a blank panel.
  */
 import type { CountryPack, Equivalent, GlossaryTerm } from "../contracts";
-import { normaliseTerm, suggest } from "./lookup";
+import { closestTerms, isUsableEquivalent } from "./lookup";
 
 export type ExplainOutcome =
   | { kind: "ok"; text: string }
@@ -43,10 +43,7 @@ export type FallbackEntry = { term: GlossaryTerm; equivalent?: Equivalent };
 
 /** Closest glossary entries for a query: whole query, then each word, then starters. Never empty. */
 export function fallbackEntries(query: string, glossary: GlossaryTerm[], packs: Record<string, CountryPack>, country: string, max = 3): FallbackEntry[] {
-  const found: GlossaryTerm[] = [...suggest(query, glossary, max)];
-  for (const w of normaliseTerm(query).split(" ").filter((x) => x.length >= 3)) {
-    for (const t of suggest(w, glossary, max)) if (!found.includes(t)) found.push(t);
-  }
+  const found: GlossaryTerm[] = closestTerms(query, glossary, max);
   for (const id of STARTERS) {
     const t = glossary.find((x) => x.id === id);
     if (t && !found.includes(t)) found.push(t);
@@ -54,7 +51,7 @@ export function fallbackEntries(query: string, glossary: GlossaryTerm[], packs: 
   if (found.length < max) for (const t of glossary) if (!found.includes(t)) found.push(t);
   const pack = packs[country?.toUpperCase()];
   return found.slice(0, max).map((term) => {
-    const eq = pack?.entries.find((e) => e.termId === term.id && e.status !== "none");
-    return eq ? { term, equivalent: eq } : { term };
+    const eq = pack?.entries.find((e) => e.termId === term.id);
+    return eq && isUsableEquivalent(eq) ? { term, equivalent: eq } : { term };
   });
 }

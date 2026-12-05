@@ -1,16 +1,25 @@
 /**
- * Words lookup ladder:
- * 1. Curated equivalent for the user's country (with its status chip).
- * 2. Glossary only: plain line and "No equivalent known for your country."
- * 3. Unknown term: AI explanation path, labelled "AI explanation, not checked", never stored.
+ * Words lookup ladder. It always returns something a person can use:
+ * 1. A curated equivalent for the user's country that names a local thing (status sourced or draft).
+ * 2. Otherwise the glossary term in plain words, with why there is no local name:
+ *    "none" (the pack says no equivalent is known), "noentry" (the pack has no line for it yet)
+ *    or "nopack" (no pack for that country). Never an empty "Closest in ..." line.
+ * 3. A word not in the glossary: "not in the glossary yet", the AI option, and the closest glossary terms.
  */
 import type { CountryPack, Equivalent, GlossaryTerm } from "../contracts";
 import { stripAccents } from "../engine/fuzzy";
 
+export type NoEquivalentReason = "none" | "noentry" | "nopack";
+
 export type LookupResult =
   | { kind: "equivalent"; term: GlossaryTerm; equivalent: Equivalent }
-  | { kind: "glossary"; term: GlossaryTerm }
-  | { kind: "unknown"; query: string };
+  | { kind: "glossary"; term: GlossaryTerm; reason: NoEquivalentReason; note?: string }
+  | { kind: "unknown"; query: string; aiOption: true; closest: GlossaryTerm[] };
+
+/** An equivalent worth showing under "Closest in ...": it names a local thing. */
+export function isUsableEquivalent(e: Equivalent | undefined): boolean {
+  return !!e && e.status !== "none" && e.local.trim().length > 0;
+}
 
 export function normaliseTerm(s: string): string {
   return stripAccents(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -33,12 +42,25 @@ export function suggest(query: string, glossary: GlossaryTerm[], max = 6): Gloss
     .slice(0, max);
 }
 
+/** Glossary terms near a query: whole query first, then each word. Can be empty for gibberish. */
+export function closestTerms(query: string, glossary: GlossaryTerm[], max = 3): GlossaryTerm[] {
+  const found: GlossaryTerm[] = [...suggest(query, glossary, max)];
+  for (const w of normaliseTerm(query).split(" ").filter((x) => x.length >= 3)) {
+    for (const t of suggest(w, glossary, max)) if (!found.includes(t)) found.push(t);
+  }
+  return found.slice(0, max);
+}
+
 export function lookup(query: string, country: string, glossary: GlossaryTerm[], packs: Record<string, CountryPack>): LookupResult {
   const term = findTerm(query, glossary);
-  if (!term) return { kind: "unknown", query: query.trim() };
-  const eq = packs[country.toUpperCase()]?.entries.find((e) => e.termId === term.id);
-  if (eq) return { kind: "equivalent", term, equivalent: eq };
-  return { kind: "glossary", term };
+  if (!term) return { kind: "unknown", query: query.trim(), aiOption: true, closest: closestTerms(query, glossary) };
+  const pack = packs[(country ?? "").toUpperCase()];
+  if (!pack) return { kind: "glossary", term, reason: "nopack" };
+  const eq = pack.entries.find((e) => e.termId === term.id);
+  if (!eq) return { kind: "glossary", term, reason: "noentry" };
+  if (isUsableEquivalent(eq)) return { kind: "equivalent", term, equivalent: eq };
+  const note = eq.differences[0];
+  return note ? { kind: "glossary", term, reason: "none", note } : { kind: "glossary", term, reason: "none" };
 }
 
 /** Pairs allowed on the landing hero: Sourced only, never None. */

@@ -55,8 +55,9 @@ function ResultCard({ result, country, play, onPick }: { result: LookupResult; c
   }
 
   const term = result.term;
+  // lookup() only returns "equivalent" when there is a local name to show.
   const eq = result.kind === "equivalent" ? result.equivalent : undefined;
-  const hasEq = eq && eq.status !== "none";
+  const hasEq = !!eq;
 
   return (
     <article className="overflow-hidden rounded-2xl border border-brume bg-white">
@@ -90,36 +91,33 @@ function ResultCard({ result, country, play, onPick }: { result: LookupResult; c
               <p className="font-semibold text-graphite">{t("words.closest", { country: cName })}</p>
               <EqStatusChip status={eq.status} />
             </div>
-            {hasEq ? (
-              <>
-                <p className="mt-1 font-display text-2xl font-bold text-nuit">{eq.local}</p>
-                <p className="mt-1 text-sm text-none">{t("step.closest")}</p>
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <h3 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-ok">
-                      <Check size={14} strokeWidth={3} aria-hidden /> {t("words.same")}
-                    </h3>
-                    <ul className="mt-2 space-y-1.5 text-[15px] text-nuit">
-                      {eq.same.length ? eq.same.map((s) => <li key={s}>{s}</li>) : <li className="text-none">—</li>}
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-warn">
-                      <Minus size={14} strokeWidth={3} aria-hidden /> {t("words.different")}
-                    </h3>
-                    <ul className="mt-2 space-y-1.5 text-[15px] text-nuit">
-                      {eq.differences.length ? eq.differences.map((s) => <li key={s}>{s}</li>) : <li className="text-none">—</li>}
-                    </ul>
-                  </div>
-                </div>
-              </>
-            ) : (
-              <p className="mt-2 text-lg text-nuit">{t("words.noeq")}</p>
-            )}
+            <p className="mt-1 font-display text-2xl font-bold text-nuit">{eq.local}</p>
+            <p className="mt-1 text-sm text-none">{t("step.closest")}</p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div>
+                <h3 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-ok">
+                  <Check size={14} strokeWidth={3} aria-hidden /> {t("words.same")}
+                </h3>
+                <ul className="mt-2 space-y-1.5 text-[15px] text-nuit">
+                  {eq.same.length ? eq.same.map((s) => <li key={s}>{s}</li>) : <li className="text-none">—</li>}
+                </ul>
+              </div>
+              <div>
+                <h3 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-warn">
+                  <Minus size={14} strokeWidth={3} aria-hidden /> {t("words.different")}
+                </h3>
+                <ul className="mt-2 space-y-1.5 text-[15px] text-nuit">
+                  {eq.differences.length ? eq.differences.map((s) => <li key={s}>{s}</li>) : <li className="text-none">—</li>}
+                </ul>
+              </div>
+            </div>
             <p className="mt-4 text-sm text-none">{eq.reviewedBy ? t("words.checkedby", { name: eq.reviewedBy }) : t("words.notreviewed", { country: cName })}</p>
           </div>
         ) : (
-          <p className="rounded-[var(--radius-card)] bg-papier p-5 text-lg text-nuit">{t("words.noeq")}</p>
+          <div className="rounded-[var(--radius-card)] bg-papier p-5" data-testid="no-equivalent">
+            <p className="text-lg text-nuit">{t("words.noeq", { country: cName })}</p>
+            {result.kind === "glossary" && result.note && <p className="mt-2 text-[15px] text-graphite">{result.note}</p>}
+          </div>
         )}
         {term.note && term.redFlag && <p className="rounded-lg bg-bad-bg p-3 font-semibold text-bad">{term.note}</p>}
       </div>

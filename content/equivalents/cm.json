@@ -1,0 +1,114 @@
+{
+  "country": "CM",
+  "countryName": "Cameroon",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "CM",
+      "local": "Mairie / council (commune)",
+      "status": "draft",
+      "same": [
+        "Same French name in French-speaking regions",
+        "Run by an elected mayor and council",
+        "Hosts a civil registry centre"
+      ],
+      "differences": [
+        "In English-speaking regions the same office is called the council.",
+        "French civil records come only from the French mairie where the event was registered."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "CM",
+      "local": "Préfecture (département); permits for foreigners: national police (to confirm)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Represents the State in a département, headed by a préfet"
+      ],
+      "differences": [
+        "Cameroon also has sous-préfectures for each arrondissement.",
+        "In France the préfecture also handles residence permits for foreigners. In Cameroon that is the police's role (Draft)."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "CM",
+      "local": "Acte de naissance / birth certificate (centre d'état civil)",
+      "status": "draft",
+      "same": [
+        "Official record of birth, kept at the civil registry"
+      ],
+      "differences": [
+        "Documents from English-speaking regions may be in English, not French.",
+        "France often asks for a full copy (copie intégrale) that names both parents."
+      ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "CM",
+      "local": "Extrait de casier judiciaire (court registry, greffe)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the national criminal record service in France. A Cameroonian extract covers Cameroon only."
+      ]
+    },
+    {
+      "termId": "certificat-de-scolarite",
+      "country": "CM",
+      "local": "Certificat de scolarité (from your school or university)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Says you are enrolled at a school or university"
+      ],
+      "differences": [
+        "In France the certificate comes from your French school, for the current school year. One from home does not replace it."
+      ]
+    },
+    {
+      "termId": "attestation-d-hebergement",
+      "country": "CM",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No standard national form known. In France it is a signed letter from the person who hosts you (to confirm with a reviewer)."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "Commune / council (mairie)",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "Département (headed by a préfet); arrondissement below it",
+      "status": "draft"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "Préfecture for State matters; national police for permits (to confirm)",
+      "status": "draft"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "Région (headed by a gouverneur)",
+      "status": "draft"
+    }
+  ],
+  "openPoints": [
+    "Which police service issues residence permits for foreigners: a Cameroonian reviewer must confirm.",
+    "Is there a standard hosting letter (attestation d'hébergement) in Cameroon?"
+  ]
+}

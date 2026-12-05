@@ -43,7 +43,7 @@ Rehearse a date with `?today=YYYY-MM-DD` on any app page.
 | --- | --- |
 | Planner, due dates, urgency, phases | Real, deterministic (`src/lib/journey`) |
 | Rule engine and verdicts | Real, deterministic (`src/lib/engine`) |
-| Words lookup and Ghana pack | Real content, marked draft until a person from Ghana reviews it |
+| Words lookup and country packs (Ghana, Senegal, Côte d'Ivoire, Cameroon) | Real content, marked draft until a person from each country reviews it |
 | Red-flag scan on letters | Real, keyword rules (`src/lib/safety/redflags.ts`) |
 | Rerouting after a problem | Real, deterministic (`src/lib/replan.ts`, `content/playbooks.json`). The problem is read by Gemini on the paid tier with consent, otherwise by keyword rules on the device (`src/lib/situation.ts`) |
 | Country rules for civil documents | Research draft, marked to check (`content/countries/documents.json`) |
@@ -160,6 +160,8 @@ Choices made where the brief left room. The simpler option was taken each time.
 
 - Facts marked `toVerify` need a person to check the source and fill the value.
 - The Ghana pack and the glossary are drafts: they need review by a person from Ghana and a French admin specialist.
+- The Senegal, Côte d'Ivoire and Cameroon packs (`content/equivalents/sn.json`, `ci.json`, `cm.json`) cover the six common admin terms (acte de naissance, casier judiciaire, certificat de scolarité, attestation d'hébergement, mairie, préfecture). Every line is `draft` with no figures, because no reviewer from those countries has checked them; the name of the office that issues residence permits is left as "to confirm". The schema's field is `status`, so "confidence draft" became `status: "draft"`. No standard local equivalent of the attestation d'hébergement is known, so it is `none` in all three. Casier judiciaire, certificat de scolarité and attestation d'hébergement were added to the glossary so the packs point at real terms.
+- Words lookup always returns something to show: a local equivalent only when it names something (status sourced or draft, non-empty name); otherwise the glossary term with the reason ("no equivalent known", no line in the pack yet, or no pack for the country); otherwise "not in the glossary yet" with the AI option and the closest glossary terms. A `none` entry is no longer returned as an equivalent, so the UI never shows a "Closest in ..." heading over an empty value. The Today page link reads "Words" instead of "Closest in ..." for countries without a pack.
 - Real-upload flow (paid tier) is wired but not tested against live Gemini in this branch.
 - French content translation of journey steps.
 - Country document rules need review by a person who knows each country's civil registry.

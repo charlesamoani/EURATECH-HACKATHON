@@ -2,6 +2,9 @@
 import factsJson from "@content/facts.json";
 import glossaryJson from "@content/glossary.json";
 import ghanaJson from "@content/equivalents/ghana.json";
+import senegalJson from "@content/equivalents/sn.json";
+import coteIvoireJson from "@content/equivalents/ci.json";
+import cameroonJson from "@content/equivalents/cm.json";
 import studentArrival from "@content/journeys/student-arrival.json";
 import studentToWork from "@content/journeys/student-to-work.json";
 import shortToLong from "@content/journeys/short-to-long.json";
@@ -25,7 +28,12 @@ import {
 
 export const facts = FactsFile.parse(factsJson);
 export const glossary = GlossaryFile.parse(glossaryJson);
-export const countryPacks: Record<string, CountryPack> = { GH: CountryPack.parse(ghanaJson) };
+export const countryPacks: Record<string, CountryPack> = Object.fromEntries(
+  [ghanaJson, senegalJson, coteIvoireJson, cameroonJson].map((j) => {
+    const pack = CountryPack.parse(j);
+    return [pack.country, pack];
+  }),
+);
 export const journeys: Record<JourneyId, Journey> = Object.fromEntries(
   [studentArrival, studentToWork, shortToLong, refugee, worker, family].map((j) => {
     const parsed = Journey.parse(j);

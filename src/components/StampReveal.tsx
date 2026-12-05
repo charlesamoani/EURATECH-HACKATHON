@@ -23,11 +23,16 @@ export function StampReveal({
   className?: string;
 }) {
   const text = { md: "text-3xl sm:text-4xl", lg: "text-4xl sm:text-5xl", xl: "text-5xl sm:text-7xl" }[size];
+  // Long words (casier judiciaire, attestation d'hébergement) shrink to fit the card instead of
+  // breaking mid-word: the longest word, plus the stamp's padding, must fit the container width.
+  const longest = Math.max(1, ...french.split(/\s+/).map((w) => w.length));
+  const fit = `min(1em, calc((100cqw - 40px) / ${(longest * 0.72 + 1.2).toFixed(2)}))`;
   return (
-    <div className={cn("flex flex-col items-center text-center", className)}>
-      <div className="relative">
+    <div className={cn("@container flex w-full flex-col items-center text-center", className)}>
+      <div className={cn("relative max-w-full", text)}>
         <span
-          className={cn("stamp uppercase", text, dark ? "text-encre-clair" : "text-encre", play && "anim-stamp")}
+          className={cn("stamp uppercase", dark ? "text-encre-clair" : "text-encre", play && "anim-stamp")}
+          style={{ fontSize: fit }}
           aria-label={french}
         >
           {french}
