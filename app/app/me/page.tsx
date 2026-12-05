@@ -118,6 +118,7 @@ export default function MePage() {
             accept="application/json"
             className="sr-only"
             tabIndex={-1}
+            aria-hidden="true"
             onChange={async (e) => {
               const f = e.target.files?.[0];
               if (!f) return;

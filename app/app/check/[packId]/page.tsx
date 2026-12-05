@@ -299,6 +299,7 @@ function CheckInner({ packId }: { packId: string }) {
                     accept="image/*,application/pdf"
                     className="sr-only"
                     tabIndex={-1}
+                    aria-hidden="true"
                     onChange={(e) => {
                       const f = e.target.files?.[0];
                       if (f) upload(slot, f);

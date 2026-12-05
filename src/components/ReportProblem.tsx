@@ -43,8 +43,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
   return (
     <button
       type="button"
-      role="radio"
-      aria-checked={on}
+      aria-pressed={on}
       onClick={onClick}
       className={cn(
         "min-h-9 rounded-full border-2 px-3 text-[14px] font-semibold transition-colors",
@@ -200,7 +199,7 @@ export function ReportProblemSheet({ onClose, presetStepId }: { onClose: () => v
 
             <fieldset>
               <legend className="mb-2 text-[13px] font-bold uppercase tracking-wide text-graphite">{t("report.kind")}</legend>
-              <div role="radiogroup" className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2">
                 {IssueKind.options.map((k) => (
                   <Chip key={k} on={reading.kind === k} onClick={() => set({ kind: k })}>
                     {t(`kind.${k}` as I18nKey)}
@@ -213,7 +212,7 @@ export function ReportProblemSheet({ onClose, presetStepId }: { onClose: () => v
               <>
                 <fieldset>
                   <legend className="mb-2 text-[13px] font-bold uppercase tracking-wide text-graphite">{t("report.doc")}</legend>
-                  <div role="radiogroup" className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2">
                     {IssueDoc.options.map((d) => (
                       <Chip key={d} on={reading.doc === d} onClick={() => set({ doc: d })}>
                         {t(`doc.${d}` as I18nKey)}
@@ -223,7 +222,7 @@ export function ReportProblemSheet({ onClose, presetStepId }: { onClose: () => v
                 </fieldset>
                 <fieldset>
                   <legend className="mb-2 text-[13px] font-bold uppercase tracking-wide text-graphite">{t("report.reason")}</legend>
-                  <div role="radiogroup" className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2">
                     {IssueReason.options.map((r) => (
                       <Chip key={r} on={reading.reason === r} onClick={() => set({ reason: r })}>
                         {t(`reason.${r}` as I18nKey)}
