@@ -371,5 +371,7 @@
   "words.closestpair": "Closest in {country}: {local}",
   "progress.title": "Your progress",
   "progress.next": "Next",
-  "progress.alldone": "Every step is done."
+  "progress.alldone": "Every step is done.",
+  "path.hidden.translate": "Why there is no translation step: birth certificates from {country} usually come in French. If yours is not, use “{cta}”",
+  "path.hidden.toverify": "(rule still to be checked)"
 }

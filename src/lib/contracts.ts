@@ -455,6 +455,8 @@ export const CountryDocRule = z.object({
   civilDocLanguages: z.array(z.string()).min(1),
   frenchVersion: FrenchVersion,
   note: z.string().optional(),
+  /** Overrides the file-level confidence once a person has checked this country. */
+  confidence: Confidence.optional(),
 });
 export const CountryDocsFile = z.object({
   about: z.string(),

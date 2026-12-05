@@ -371,5 +371,7 @@
   "words.closestpair": "Le plus proche en {country} : {local}",
   "progress.title": "Votre avancée",
   "progress.next": "Ensuite",
-  "progress.alldone": "Toutes les étapes sont faites."
+  "progress.alldone": "Toutes les étapes sont faites.",
+  "path.hidden.translate": "Pourquoi pas d'étape de traduction : les actes de naissance de ce pays ({country}) sont en général en français. Sinon, utilisez « {cta} »",
+  "path.hidden.toverify": "(règle encore à vérifier)"
 }

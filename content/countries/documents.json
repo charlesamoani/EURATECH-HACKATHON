@@ -24,6 +24,15 @@
       ],
       "frenchVersion": "no"
     },
+    "BE": {
+      "civilDocLanguages": [
+        "fr",
+        "nl",
+        "de"
+      ],
+      "frenchVersion": "depends",
+      "note": "Depends on the language area of the commune that holds the record."
+    },
     "BF": {
       "civilDocLanguages": [
         "fr"
@@ -75,6 +84,15 @@
       ],
       "frenchVersion": "usual"
     },
+    "CH": {
+      "civilDocLanguages": [
+        "fr",
+        "de",
+        "it"
+      ],
+      "frenchVersion": "depends",
+      "note": "Depends on the canton that holds the record."
+    },
     "CI": {
       "civilDocLanguages": [
         "fr"
@@ -93,7 +111,8 @@
         "en"
       ],
       "frenchVersion": "depends",
-      "note": "Depends on the region or registry that issued the certificate."
+      "note": "Depends on the region or registry that issued the certificate: French in most regions, English in the North-West and South-West.",
+      "confidence": "toVerify"
     },
     "CN": {
       "civilDocLanguages": [
@@ -230,6 +249,12 @@
       ],
       "frenchVersion": "no"
     },
+    "LU": {
+      "civilDocLanguages": [
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
     "LY": {
       "civilDocLanguages": [
         "ar"
@@ -239,6 +264,12 @@
     "MA": {
       "civilDocLanguages": [
         "ar",
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "MC": {
+      "civilDocLanguages": [
         "fr"
       ],
       "frenchVersion": "usual"
@@ -262,6 +293,14 @@
         "fr"
       ],
       "frenchVersion": "usual"
+    },
+    "MU": {
+      "civilDocLanguages": [
+        "en",
+        "fr"
+      ],
+      "frenchVersion": "depends",
+      "note": "Depends on the registry that issued the certificate."
     },
     "MX": {
       "civilDocLanguages": [
@@ -326,6 +365,15 @@
         "ar"
       ],
       "frenchVersion": "no"
+    },
+    "SC": {
+      "civilDocLanguages": [
+        "en",
+        "fr",
+        "crs"
+      ],
+      "frenchVersion": "depends",
+      "note": "Depends on the registry that issued the certificate."
     },
     "SD": {
       "civilDocLanguages": [

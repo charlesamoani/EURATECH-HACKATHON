@@ -8,6 +8,9 @@ import { Roadmap } from "@/components/game/Roadmap";
 import { ProgressCard, Toolbox } from "@/components/game/Panels";
 import { ProgressRing } from "@/components/Progress";
 import { ReportProblemCard } from "@/components/ReportProblem";
+import { Info } from "lucide-react";
+import { translationHidden } from "@/lib/countryDocs";
+import { countryName } from "@/lib/countries";
 
 export default function PathPage() {
   const t = useT();
@@ -16,6 +19,7 @@ export default function PathPage() {
   const steps = usePlan();
   if (journeys[profile.journey].depth === "stub") return <StubView />;
   const done = steps.filter((s) => s.status === "done").length;
+  const noTranslation = translationHidden(profile, journeys[profile.journey]);
 
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -27,6 +31,16 @@ export default function PathPage() {
             <p className="mt-1 text-graphite">{t("path.progress", { done, total: steps.length })}</p>
           </div>
         </header>
+
+        {noTranslation && (
+          <p className="flex items-start gap-2 text-[15px] text-graphite" data-testid="hidden-translate">
+            <Info size={18} className="mt-0.5 shrink-0 text-encre" aria-hidden />
+            <span>
+              {t("path.hidden.translate", { country: countryName(noTranslation.country, profile.language), cta: t("report.cta") })}
+              {noTranslation.confidence === "toVerify" && <> {t("path.hidden.toverify")}</>}
+            </span>
+          </p>
+        )}
 
         <div className="lg:hidden">
           <ProgressCard />

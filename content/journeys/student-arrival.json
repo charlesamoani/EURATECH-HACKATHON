@@ -184,9 +184,9 @@
         "expert": "Sworn translation (traducteur agréé)"
       },
       "why": {
-        "guided": "Your certificate is not in French. Ameli needs a sworn translation.",
-        "standard": "Certificates from your country are usually not in French. Ameli and other offices ask for a translation by a sworn translator (traducteur agréé).",
-        "expert": "Non-French civil status document: sworn translation needed for Ameli."
+        "guided": "Ameli needs your birth certificate in French. If yours is not in French, get a sworn translation.",
+        "standard": "Ameli and other offices ask for a certificate in French. If yours is in another language, they ask for a translation by a sworn translator (traducteur agréé).",
+        "expert": "Civil status document not in French: sworn translation for Ameli."
       },
       "how": {
         "guided": [
@@ -211,8 +211,10 @@
         }
       ],
       "appliesIf": {
-        "field": "civilDocsInFrench",
-        "eq": false
+        "not": {
+          "field": "civilDocsInFrench",
+          "eq": true
+        }
       },
       "dependsOn": [
         "s03-birth"
