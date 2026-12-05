@@ -1066,9 +1066,9 @@
         "expert": "Student work limits"
       },
       "why": {
-        "guided": "You can work some hours. There is a yearly limit.",
-        "standard": "A student permit allows some paid work during studies, up to a yearly limit. Check the official page for the exact limit.",
-        "expert": "Yearly hour cap applies. Figure: check the official page."
+        "guided": "You can work beside your studies. The limit is {{fact:work.during-studies}}.",
+        "standard": "A student card allows paid work as a side activity, up to {{fact:work.during-studies}}. The yearly hour figure is set by regulation: check it before you sign.",
+        "expert": "Side activity capped at {{fact:work.during-studies}}. Hour figure: regulatory, check."
       },
       "how": {
         "guided": [
@@ -1093,7 +1093,8 @@
         "offsetMonths": 1
       },
       "facts": [
-        "work.during-studies"
+        "work.during-studies",
+        "work.during-studies.hours"
       ],
       "words": [],
       "minutes": 10,

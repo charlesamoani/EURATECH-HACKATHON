@@ -121,6 +121,8 @@ tests/               Vitest
 
 Choices made where the brief left room. The simpler option was taken each time.
 
+- CESEDA facts were read on Légifrance on 2026-12-05 (code version in force that day) and link to each article page. `rece.fee` is now the reduced first-issue tax of L. 436-1 I for cards under L. 422-10 to L. 422-12 (in force since 1 May 2026); the old figure and the "lower with a valid permit" line are gone. These facts are marked `official` because the article text itself was read, with `checkedBy` saying it was not reviewed by a lawyer. Anything an article leaves to a decree (the yearly student hour figure, the RECE salary threshold, the L. 433-4 conditions) stays `toVerify` or shows no figure.
+- `npm run facts:check` and the tests now also require `checkedBy`, an https source and a known confidence on every fact; refuse a figure in the statement of a `toVerify` fact (statements are shown on step cards); and require every `{{fact:id}}` token in step and recovery-step copy to be listed in that step's `facts`.
 - `cacheComponents` is off in `next.config.ts`. The app is client-state heavy and does not need it.
 - The plan is derived from the profile and step statuses on every render, not stored.
 - Content is written in English. The UI chrome is in English and French.

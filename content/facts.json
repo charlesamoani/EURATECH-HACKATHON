@@ -22,7 +22,7 @@
     "checkedOn": "2026-12-05",
     "checkedBy": "research pass, unreviewed",
     "confidence": "official",
-    "note": "Other sites quote other amounts. PSL notice: 50 to 100 EUR from 1 May 2026."
+    "note": "Consistent with CESEDA art. L. 436-1: IV (a visa that counts as a permit pays the tax of that permit) and I (reduced first-issue rate for student cards). Other sites quote older amounts."
   },
   {
     "id": "vlsts.platform",
@@ -58,25 +58,36 @@
   },
   {
     "id": "permit.multiyear",
-    "statement": "After one year, a multi-year student permit can be issued. Its length matches the study years left.",
-    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2231",
-    "sourceLabel": "service-public.gouv.fr F2231",
-    "sourceDate": "2026-12-01",
+    "statement": "A multi-year student card lasts for the time left in the study cycle you are enrolled in, if your studies are real and serious. Repeating one year in a cycle does not by itself put that in doubt.",
+    "sourceUrl": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051562069",
+    "sourceLabel": "CESEDA art. L. 411-4, 8° (Légifrance)",
+    "sourceDate": "2025-05-03",
     "checkedOn": "2026-12-05",
-    "checkedBy": "research pass, unreviewed",
-    "confidence": "toVerify",
-    "note": "Fee sources disagree. Show no fee."
+    "checkedBy": "Article text read on Légifrance; not reviewed by a lawyer",
+    "confidence": "official",
+    "note": "Covers cards under L. 422-1, L. 422-2 and L. 422-5. When a first multi-year card can be issued is set elsewhere (L. 433-4) and was not read."
   },
   {
     "id": "work.during-studies",
-    "statement": "A student permit allows some paid work during studies, up to a yearly limit.",
-    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319",
-    "sourceLabel": "service-public.gouv.fr",
-    "sourceDate": "2026-12-01",
+    "statement": "A student card allows paid work as a secondary activity, within a share of the annual working time.",
+    "value": "60% of annual working time",
+    "sourceUrl": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042776689",
+    "sourceLabel": "CESEDA art. L. 422-1 (Légifrance)",
+    "sourceDate": "2021-05-01",
+    "checkedOn": "2026-12-05",
+    "checkedBy": "Article text read on Légifrance; not reviewed by a lawyer",
+    "confidence": "official",
+    "note": "The yearly hour figure comes from regulations, not this article: see work.during-studies.hours."
+  },
+  {
+    "id": "work.during-studies.hours",
+    "statement": "The yearly number of hours that matches the student work limit is set by regulation.",
+    "sourceUrl": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042776689",
+    "sourceLabel": "CESEDA art. L. 422-1 (Légifrance); hour figure is in the regulatory part",
     "checkedOn": "2026-12-05",
     "checkedBy": "research pass, unreviewed",
     "confidence": "toVerify",
-    "note": "The dedicated page was not read. Confirm the hours before showing a figure."
+    "note": "The regulatory article with the hour figure was not read. Show no hour figure until it is."
   },
   {
     "id": "rece.eligibility",
@@ -99,29 +110,31 @@
     "sourceDate": "2026-12-01",
     "checkedOn": "2026-12-05",
     "checkedBy": "research pass, unreviewed",
-    "confidence": "official"
+    "confidence": "official",
+    "note": "Also in CESEDA art. L. 422-10 (one year) and L. 422-9 (not renewable)."
   },
   {
     "id": "rece.fee",
-    "statement": "RECE fee in France, paid in tax stamps. Lower if you already hold a valid permit.",
-    "value": "150 EUR first issue; 100 EUR with a valid permit",
-    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319",
-    "sourceLabel": "service-public.gouv.fr F17319",
-    "sourceDate": "2026-12-01",
+    "statement": "Tax for the first issue of the RECE card (job search or business creation), paid in tax stamps. It is the reduced first-issue rate that applies to cards under L. 422-10 to L. 422-12.",
+    "value": "100 EUR",
+    "sourceUrl": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053547093",
+    "sourceLabel": "CESEDA art. L. 436-1, I (Légifrance)",
+    "sourceDate": "2026-05-01",
     "checkedOn": "2026-12-05",
-    "checkedBy": "research pass, unreviewed",
-    "confidence": "official"
+    "checkedBy": "Article text read on Légifrance; not reviewed by a lawyer",
+    "confidence": "official",
+    "note": "In force since 1 May 2026 (loi n° 2026-103, art. 128). The earlier figure was the pre-May 2026 amount. Any other stamp duty set by the tax code is not included here and was not checked."
   },
   {
     "id": "rece.work",
-    "statement": "RECE holders may work as employees without a separate work authorisation if the job relates to their studies and pays above a salary threshold.",
-    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319",
-    "sourceLabel": "service-public.gouv.fr F17319",
-    "sourceDate": "2026-12-01",
+    "statement": "The RECE card lets you work as an employee until your job contract is signed or your company is registered. On the job-search route you may look for and take a job related to your studies or research, paid above a threshold set by decree.",
+    "sourceUrl": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051562091",
+    "sourceLabel": "CESEDA art. L. 422-8 and L. 422-11 (Légifrance)",
+    "sourceDate": "2025-05-03",
     "checkedOn": "2026-12-05",
-    "checkedBy": "research pass, unreviewed",
-    "confidence": "toVerify",
-    "note": "Read the exact threshold on the page before showing any number."
+    "checkedBy": "Article text read on Légifrance; not reviewed by a lawyer",
+    "confidence": "official",
+    "note": "L. 422-8 (work until contract or registration), L. 422-11 (job linked to studies, pay above a decree threshold), L. 422-12 (business route), L. 422-13 (family of former researchers). The pay threshold is in a decree that was not read: show no figure."
   },
   {
     "id": "rece.docs",
@@ -236,7 +249,7 @@
   },
   {
     "id": "ilevia.fare",
-    "statement": "Ilevia has a monthly plan for young people. Fares changed in August 2026.",
+    "statement": "Ilevia has a monthly plan for young people. Fares changed recently: check the current price on ilevia.fr.",
     "sourceUrl": "https://www.ilevia.fr",
     "sourceLabel": "ilevia.fr",
     "sourceDate": "2026-07-09",
@@ -378,5 +391,126 @@
     "checkedBy": "research pass, unreviewed",
     "confidence": "toVerify",
     "note": "Confirm the exact service-public page and whether Ameli accepts some bilingual or international (CIEC) extracts without translation."
+  },
+  {
+    "id": "fee.permit.first",
+    "statement": "Tax for the first issue of a residence permit, general rate.",
+    "value": "300 EUR",
+    "sourceUrl": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053547093",
+    "sourceLabel": "CESEDA art. L. 436-1, I (Légifrance)",
+    "sourceDate": "2026-05-01",
+    "checkedOn": "2026-12-05",
+    "checkedBy": "Article text read on Légifrance; not reviewed by a lawyer",
+    "confidence": "official",
+    "note": "Some cards are exempt or pay the reduced rate: see fee.permit.first-reduced."
+  },
+  {
+    "id": "fee.permit.first-reduced",
+    "statement": "Reduced tax for the first issue of some cards, including student cards (L. 422-1 to L. 422-6) and the RECE card (L. 422-10 to L. 422-12).",
+    "value": "100 EUR",
+    "sourceUrl": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053547093",
+    "sourceLabel": "CESEDA art. L. 436-1, I (Légifrance)",
+    "sourceDate": "2026-05-01",
+    "checkedOn": "2026-12-05",
+    "checkedBy": "Article text read on Légifrance; not reviewed by a lawyer",
+    "confidence": "official"
+  },
+  {
+    "id": "fee.permit.renewal",
+    "statement": "Tax for renewing a residence permit, general rate.",
+    "value": "200 EUR",
+    "sourceUrl": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053547093",
+    "sourceLabel": "CESEDA art. L. 436-1, II (Légifrance)",
+    "sourceDate": "2026-05-01",
+    "checkedOn": "2026-12-05",
+    "checkedBy": "Article text read on Légifrance; not reviewed by a lawyer",
+    "confidence": "official"
+  },
+  {
+    "id": "fee.permit.renewal-reduced",
+    "statement": "Reduced tax for renewing the cards that pay the reduced first-issue rate, including student cards.",
+    "value": "50 EUR",
+    "sourceUrl": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053547093",
+    "sourceLabel": "CESEDA art. L. 436-1, II (Légifrance)",
+    "sourceDate": "2026-05-01",
+    "checkedOn": "2026-12-05",
+    "checkedBy": "Article text read on Légifrance; not reviewed by a lawyer",
+    "confidence": "official"
+  },
+  {
+    "id": "cir.student-exempt",
+    "statement": "Holders of a student card (L. 422-1 or L. 422-2) or a student mobility card (L. 422-5) do not sign the republican integration contract (CIR).",
+    "sourceUrl": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051562103",
+    "sourceLabel": "CESEDA art. L. 413-5 (Légifrance)",
+    "sourceDate": "2025-05-03",
+    "checkedOn": "2026-12-05",
+    "checkedBy": "Article text read on Légifrance; not reviewed by a lawyer",
+    "confidence": "official"
+  },
+  {
+    "id": "integration.info-abroad",
+    "statement": "Before you settle, the State offers information on life in France and on your rights and duties, in a language you understand.",
+    "sourceUrl": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042776867",
+    "sourceLabel": "CESEDA art. L. 413-1 (Légifrance)",
+    "sourceDate": "2021-05-01",
+    "checkedOn": "2026-12-05",
+    "checkedBy": "Article text read on Légifrance; not reviewed by a lawyer",
+    "confidence": "official"
+  },
+  {
+    "id": "visa.first-card",
+    "statement": "A first temporary or multi-year card needs the long-stay visa, unless an international agreement or a legal exception applies.",
+    "sourceUrl": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042776891",
+    "sourceLabel": "CESEDA art. L. 412-1 (Légifrance)",
+    "sourceDate": "2021-05-01",
+    "checkedOn": "2026-12-05",
+    "checkedBy": "Article text read on Légifrance; not reviewed by a lawyer",
+    "confidence": "official",
+    "note": "Exceptions are in L. 412-2 and L. 412-3. Changing status does not need a new visa: see status.change."
+  },
+  {
+    "id": "status.change",
+    "statement": "If you ask for a card on another ground (for example from student to employee), you get it when the conditions for the new card are met, without a new long-stay visa. A first multi-year card asked this way has extra conditions.",
+    "sourceUrl": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049052357",
+    "sourceLabel": "CESEDA art. L. 433-6 (Légifrance)",
+    "sourceDate": "2026-01-01",
+    "checkedOn": "2026-12-05",
+    "checkedBy": "Article text read on Légifrance; not reviewed by a lawyer",
+    "confidence": "official",
+    "note": "The extra conditions are those of L. 433-4, 1° and 2°, which were not read."
+  },
+  {
+    "id": "renewal.limit",
+    "statement": "A temporary card with the same purpose can be renewed no more than three times in a row. This limit does not apply to holders exempt from the integration contract, which includes student cards.",
+    "value": "3 consecutive renewals",
+    "sourceUrl": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049043678",
+    "sourceLabel": "CESEDA art. L. 433-1-1 (Légifrance)",
+    "sourceDate": "2024-01-28",
+    "checkedOn": "2026-12-05",
+    "checkedBy": "Article text read on Légifrance; not reviewed by a lawyer",
+    "confidence": "official"
+  },
+  {
+    "id": "renewal.expired-card",
+    "statement": "If you hold a four-year multi-year card or a resident card and ask to renew it, the expired card shows you are in France legally until the decision, for up to three months after it expires. You keep your social rights and your right to work in that time.",
+    "value": "3 months after expiry",
+    "sourceUrl": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042776360",
+    "sourceLabel": "CESEDA art. L. 433-3 (Légifrance)",
+    "sourceDate": "2021-05-01",
+    "checkedOn": "2026-12-05",
+    "checkedBy": "Article text read on Légifrance; not reviewed by a lawyer",
+    "confidence": "official",
+    "note": "Does not cover student cards. The paragraph on other cards in some departments stopped applying (Conseil d'État, 26 June 2025, n° 499244)."
+  },
+  {
+    "id": "receipt.work",
+    "statement": "A provisional document given for a permit request (receipt or temporary authorisation) lets you stay while the request is decided. Unless a law or regulation says otherwise, it does not allow you to work.",
+    "sourceUrl": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042776412",
+    "sourceLabel": "CESEDA art. L. 431-3 (Légifrance)",
+    "sourceDate": "2021-05-01",
+    "checkedOn": "2026-12-05",
+    "checkedBy": "Article text read on Légifrance; not reviewed by a lawyer",
+    "confidence": "official",
+    "note": "Other rules may allow work for some receipts: read the mention printed on yours."
   }
 ]
