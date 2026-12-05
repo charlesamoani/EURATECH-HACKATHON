@@ -368,5 +368,15 @@
     "checkedOn": "2026-12-05",
     "checkedBy": "research pass, unreviewed",
     "confidence": "toVerify"
+  },
+  {
+    "id": "translation.sworn",
+    "statement": "A civil status document that is not in French usually has to be translated by a sworn translator (traducteur agréé près une cour d'appel) before a French office accepts it.",
+    "sourceUrl": "https://www.service-public.gouv.fr",
+    "sourceLabel": "service-public.gouv.fr (exact page to confirm)",
+    "checkedOn": "2026-12-05",
+    "checkedBy": "research pass, unreviewed",
+    "confidence": "toVerify",
+    "note": "Confirm the exact service-public page and whether Ameli accepts some bilingual or international (CIEC) extracts without translation."
   }
 ]

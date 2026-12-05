@@ -8,7 +8,8 @@ import { useState } from "react";
 import { ArrowRight, Check, ChevronDown, Clock, ExternalLink, MapPin, RotateCcw, ScanSearch, Undo2, Info, Lock } from "lucide-react";
 import type { PlanStep, StepStatus } from "@/lib/contracts";
 import { useAppStore } from "@/store/useAppStore";
-import { pickCopy, pickList, useT } from "@/store/hooks";
+import { pickCopy, pickList, usePlan, useT } from "@/store/hooks";
+import { DetourNote } from "./DetourNote";
 import { Pictogram } from "./Pictogram";
 import { DueChip, SourceChip, StampChip } from "./Chips";
 import { WordChip } from "./Words";
@@ -16,11 +17,12 @@ import { ReadAloudButton } from "./ReadAloudButton";
 import { buttonVariants } from "./ui/button";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/journey/dates";
-import { glossary, findStep } from "@/lib/content";
+import { glossary } from "@/lib/content";
 import { burstConfetti } from "./game/confetti";
 
-function needsTitles(ids: string[], mode: "guided" | "standard" | "expert"): string {
-  return ids.map((id) => { const s = findStep(id); return s ? pickCopy(s.title, mode) : id; }).join(", ");
+function useNeedsTitles(ids: string[], mode: "guided" | "standard" | "expert"): string {
+  const steps = usePlan();
+  return ids.map((id) => { const s = steps.find((x) => x.id === id); return s ? pickCopy(s.title, mode) : id; }).join(", ");
 }
 
 function useStatus(step: PlanStep) {
@@ -123,6 +125,7 @@ export function StepScreen({ step, index, total }: { step: PlanStep; index: numb
   const [more, setMore] = useState(false);
   const { done, toggle, justDone } = useStatus(step);
   const speech = [title, why, ...how.map((h, i) => `${i + 1}. ${h}`)].join(". ");
+  const needs = useNeedsTitles(step.needsFirst, mode);
 
   return (
     <article className="mx-auto max-w-xl">
@@ -152,6 +155,7 @@ export function StepScreen({ step, index, total }: { step: PlanStep; index: numb
         <div className="p-6 sm:p-8">
           <h1 className="font-display text-[1.9rem] font-extrabold leading-tight sm:text-4xl">{title}</h1>
           <p className="mt-3 text-xl leading-relaxed text-graphite">{why}</p>
+          <DetourNote step={step} />
           {step.words.length > 0 && (
             <div className="mt-4 flex flex-wrap items-center gap-1">
               {step.words.map((w) => (
@@ -161,7 +165,7 @@ export function StepScreen({ step, index, total }: { step: PlanStep; index: numb
           )}
           {step.needsFirst.length > 0 && (
             <p className="mt-4 flex items-center gap-2 rounded-lg bg-papier px-3 py-2 text-[15px] text-graphite">
-              <Lock size={16} className="text-encre" aria-hidden /> {t("path.needs")} {needsTitles(step.needsFirst, mode)}
+              <Lock size={16} className="text-encre" aria-hidden /> {t("path.needs")} {needs}
             </p>
           )}
 
@@ -262,6 +266,7 @@ export function StepCard({ step, headingLevel = 1 }: { step: PlanStep; headingLe
           </div>
           <H className="mt-3 font-display text-2xl font-extrabold leading-tight sm:text-3xl">{pickCopy(step.title, mode)}</H>
           <p className="mt-2 text-[17px] leading-relaxed text-graphite">{pickCopy(step.why, mode)}</p>
+          <DetourNote step={step} />
           {step.dueDate && step.windowEnd && (
             <p className="mt-2 text-[15px] font-semibold text-nuit">
               {formatDate(step.dueDate)} → {formatDate(step.windowEnd)}

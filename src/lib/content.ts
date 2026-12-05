@@ -11,12 +11,14 @@ import family from "@content/journeys/family.json";
 import renewalPack from "@content/packs/student_permit_renewal_lille.json";
 import vlstsPack from "@content/packs/vlsts_validation.json";
 import messagesEn from "@content/messages/en.json";
+import playbooksJson from "@content/playbooks.json";
 import {
   CountryPack,
   FactsFile,
   GlossaryFile,
   Journey,
   Pack,
+  PlaybooksFile,
   RuleMessages,
   type JourneyId,
 } from "./contracts";
@@ -44,3 +46,5 @@ export function allSteps() {
 export function findStep(id: string) {
   return allSteps().find((s) => s.id === id);
 }
+
+export const playbooks = PlaybooksFile.parse(playbooksJson).playbooks;

@@ -5,6 +5,7 @@ import { useMode, usePlan, useT } from "@/store/hooks";
 import { StepCard, StepRow, StepScreen } from "@/components/StepViews";
 import { WorkPlannerCard } from "@/components/WorkPlannerCard";
 import { ShortStayCard } from "@/components/ShortStayCard";
+import { ReportProblemCard } from "@/components/ReportProblem";
 
 export default function StepPage({ params }: { params: Promise<{ stepId: string }> }) {
   const { stepId } = use(params);
@@ -40,6 +41,11 @@ export default function StepPage({ params }: { params: Promise<{ stepId: string 
         </ul>
       )}
       {extra}
+      {step.origin !== "recovery" && step.status !== "done" && !step.infoOnly && (
+        <div className="mx-auto max-w-xl">
+          <ReportProblemCard presetStepId={step.id} />
+        </div>
+      )}
       <nav aria-label="Steps" className="mx-auto flex max-w-xl justify-between gap-3 text-sm font-semibold">
         {prev ? (
           <Link href={`/app/step/${prev.id}`} className="inline-flex min-h-11 items-center text-encre hover:underline">

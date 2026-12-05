@@ -7,6 +7,7 @@ import { StubView } from "@/components/StubView";
 import { Roadmap } from "@/components/game/Roadmap";
 import { LevelCard, QuestCard, StreakCard, Toolbox } from "@/components/game/Panels";
 import { ProgressRing } from "@/components/Progress";
+import { ReportProblemCard } from "@/components/ReportProblem";
 
 export default function PathPage() {
   const t = useT();
@@ -46,6 +47,7 @@ export default function PathPage() {
         <div className="hidden lg:block">
           <LevelCard />
         </div>
+        <ReportProblemCard />
         <QuestCard />
         <StreakCard />
         <Toolbox />

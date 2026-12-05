@@ -228,7 +228,11 @@ export type PlanStep = Step & {
   urgency: Urgency;
   needsFirst: string[];
   factsToShow: ShownFact[];
-  origin?: "journey" | "letter" | "user";
+  origin?: "journey" | "letter" | "user" | "recovery";
+  /** For recovery steps: the step they unblock and the issue that created them. */
+  recoveryFor?: { stepId: string; issueId: string };
+  /** For a step paused by a reported problem. */
+  pausedBy?: string;
 };
 
 /* ---------- Words ---------- */
@@ -442,3 +446,71 @@ export type ExtractRequest = z.infer<typeof ExtractRequest>;
 
 export const ExplainResult = z.object({ term: z.string(), plain: z.string(), label: z.literal("AI explanation, not checked") });
 export type ExplainResult = z.infer<typeof ExplainResult>;
+
+
+/* ---------- Country document rules ---------- */
+
+export const FrenchVersion = z.enum(["usual", "on_request", "no", "depends"]);
+export const CountryDocRule = z.object({
+  civilDocLanguages: z.array(z.string()).min(1),
+  frenchVersion: FrenchVersion,
+  note: z.string().optional(),
+});
+export const CountryDocsFile = z.object({
+  about: z.string(),
+  sourceUrl: z.string().url(),
+  checkedOn: ISODate,
+  checkedBy: z.string(),
+  confidence: Confidence,
+  countries: z.record(z.string(), CountryDocRule),
+});
+export type CountryDocsFile = z.infer<typeof CountryDocsFile>;
+
+/* ---------- Reported problems and recovery playbooks ---------- */
+
+export const IssueKind = z.enum(["doc_rejected", "no_reply", "asked_more_docs", "appointment_missed", "other"]);
+export type IssueKind = z.infer<typeof IssueKind>;
+export const IssueDoc = z.enum(["birth_certificate", "passport", "residence_document", "address_proof", "bank_details", "photo", "enrolment", "other"]);
+export type IssueDoc = z.infer<typeof IssueDoc>;
+export const IssueReason = z.enum(["not_translated", "missing_parents", "too_old", "unreadable", "not_original", "wrong_name", "unknown"]);
+export type IssueReason = z.infer<typeof IssueReason>;
+
+export const Issue = z.object({
+  id: z.string(),
+  stepId: z.string(),
+  kind: IssueKind,
+  doc: IssueDoc.optional(),
+  reason: IssueReason,
+  /** The person's own words. Stays on the device. */
+  note: z.string().max(2000).optional(),
+  createdOn: ISODate,
+  source: z.enum(["local", "ai"]),
+});
+export type Issue = z.infer<typeof Issue>;
+
+export const PlaybookStep = z.object({
+  key: z.string(),
+  icon: PictogramName,
+  when: Condition.optional(),
+  /** "stalled": reuse the paused step's own place (website, office). */
+  where: z.union([z.literal("stalled"), z.object({ label: z.string(), url: z.string().url().optional(), kind: z.enum(["online", "in_person", "post", "phone"]) })]),
+  title: Copy,
+  why: Copy,
+  how: z.object({ guided: z.array(z.string()).min(1).max(3), standard: z.array(z.string()).min(1) }),
+  words: z.array(z.string()).default([]),
+  facts: z.array(z.string()).default([]),
+});
+export const Playbook = z.object({ id: z.string(), kind: IssueKind, steps: z.array(PlaybookStep).min(1) });
+export type Playbook = z.infer<typeof Playbook>;
+export const PlaybooksFile = z.object({ playbooks: z.array(Playbook) });
+
+/** What the AI (or the local reader) understood from the person's words. Code decides what happens next. */
+export const SituationReading = z.object({
+  stepId: z.string().nullable(),
+  kind: IssueKind,
+  doc: IssueDoc.nullable(),
+  reason: IssueReason,
+  legalDecision: z.boolean(),
+  confidence: z.number().min(0).max(1),
+});
+export type SituationReading = z.infer<typeof SituationReading>;

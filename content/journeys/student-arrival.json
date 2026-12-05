@@ -12,28 +12,67 @@
       "journey": "student-arrival",
       "phase": "before_flight",
       "icon": "folder",
-      "title": { "guided": "Put your papers in one folder", "standard": "Gather your papers in one folder", "expert": "Assemble document folder" },
+      "title": {
+        "guided": "Put your papers in one folder",
+        "standard": "Gather your papers in one folder",
+        "expert": "Assemble document folder"
+      },
       "why": {
         "guided": "Offices ask for the same papers again and again. Keep them together.",
         "standard": "French offices ask for the same documents many times. One folder, paper and digital, saves hours.",
         "expert": "Same set requested by school, bank, ANEF and Ameli."
       },
       "how": {
-        "guided": ["Take a folder", "Put each paper in it", "Take a photo of each one"],
-        "standard": ["Collect the originals listed below", "Scan or photograph each page", "Keep a copy in a cloud folder you control"],
-        "expert": ["Originals + scans", "Proof of resources: no fixed figure shown, check the official page"]
+        "guided": [
+          "Take a folder",
+          "Put each paper in it",
+          "Take a photo of each one"
+        ],
+        "standard": [
+          "Collect the originals listed below",
+          "Scan or photograph each page",
+          "Keep a copy in a cloud folder you control"
+        ],
+        "expert": [
+          "Originals + scans",
+          "Proof of resources: no fixed figure shown, check the official page"
+        ]
       },
-      "where": { "label": "At home", "kind": "in_person" },
+      "where": {
+        "label": "At home",
+        "kind": "in_person"
+      },
       "bring": [
-        { "label": "Passport", "docType": "passport" },
-        { "label": "Visa", "docType": "vlsts_visa" },
-        { "label": "Admission letter" },
-        { "label": "Proof of housing", "docType": "proof_of_address" },
-        { "label": "Proof of resources", "docType": "bank_certificate" }
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "Visa",
+          "docType": "vlsts_visa"
+        },
+        {
+          "label": "Admission letter"
+        },
+        {
+          "label": "Proof of housing",
+          "docType": "proof_of_address"
+        },
+        {
+          "label": "Proof of resources",
+          "docType": "bank_certificate"
+        }
       ],
-      "due": { "from": "arrivalDate", "offsetDays": -14 },
-      "facts": ["student.resources"],
-      "words": ["titre-de-sejour"],
+      "due": {
+        "from": "arrivalDate",
+        "offsetDays": -14
+      },
+      "facts": [
+        "student.resources"
+      ],
+      "words": [
+        "titre-de-sejour"
+      ],
       "minutes": 45
     },
     {
@@ -41,21 +80,49 @@
       "journey": "student-arrival",
       "phase": "before_flight",
       "icon": "euro",
-      "title": { "guided": "Pay the student contribution (CVEC)", "standard": "Pay the CVEC student contribution", "expert": "CVEC" },
+      "title": {
+        "guided": "Pay the student contribution (CVEC)",
+        "standard": "Pay the CVEC student contribution",
+        "expert": "CVEC"
+      },
       "why": {
         "guided": "Your school needs this paper before you enrol. Even if you pay nothing.",
         "standard": "You need the CVEC attestation to enrol. Exempt students still download the attestation. Amount: {{fact:cvec.amount}}.",
         "expert": "Attestation required for enrolment. {{fact:cvec.amount}}."
       },
       "how": {
-        "guided": ["Open the CVEC site", "Pay or ask for the exemption", "Download the attestation"],
-        "standard": ["Log in on cvec.etudiant.gouv.fr", "Pay, or declare your exemption", "Download and keep the attestation PDF"]
+        "guided": [
+          "Open the CVEC site",
+          "Pay or ask for the exemption",
+          "Download the attestation"
+        ],
+        "standard": [
+          "Log in on cvec.etudiant.gouv.fr",
+          "Pay, or declare your exemption",
+          "Download and keep the attestation PDF"
+        ]
       },
-      "where": { "label": "cvec.etudiant.gouv.fr", "url": "https://cvec.etudiant.gouv.fr", "kind": "online" },
-      "bring": [{ "label": "School login or ID" }],
-      "due": { "from": "arrivalDate", "offsetDays": -7 },
-      "facts": ["cvec.amount"],
-      "words": ["cvec", "attestation"],
+      "where": {
+        "label": "cvec.etudiant.gouv.fr",
+        "url": "https://cvec.etudiant.gouv.fr",
+        "kind": "online"
+      },
+      "bring": [
+        {
+          "label": "School login or ID"
+        }
+      ],
+      "due": {
+        "from": "arrivalDate",
+        "offsetDays": -7
+      },
+      "facts": [
+        "cvec.amount"
+      ],
+      "words": [
+        "cvec",
+        "attestation"
+      ],
       "minutes": 15
     },
     {
@@ -63,48 +130,156 @@
       "journey": "student-arrival",
       "phase": "before_flight",
       "icon": "document",
-      "title": { "guided": "Get a birth certificate with your parents' names", "standard": "Get a full birth certificate", "expert": "Birth certificate with parentage" },
+      "title": {
+        "guided": "Get a birth certificate with your parents' names",
+        "standard": "Get a full birth certificate",
+        "expert": "Birth certificate with parentage"
+      },
       "why": {
         "guided": "French health insurance asks for it. It must name your parents.",
         "standard": "Ameli asks for a birth certificate that shows your parents' names. Getting it from home is much easier before you leave.",
         "expert": "Needed for Ameli affiliation. Must show parentage."
       },
       "how": {
-        "guided": ["Go to the birth registry at home", "Ask for a full copy", "Keep it in your folder"],
-        "standard": ["Request a full copy that names both parents", "Ask if an official translation is available", "Add it to your folder"]
+        "guided": [
+          "Go to the birth registry at home",
+          "Ask for a full copy",
+          "Keep it in your folder"
+        ],
+        "standard": [
+          "Request a full copy that names both parents",
+          "Ask whether a French-language version exists",
+          "Add it to your folder"
+        ]
       },
-      "where": { "label": "Births and Deaths Registry (Ghana) or your country's civil registry", "kind": "in_person" },
-      "bring": [{ "label": "ID" }],
-      "due": { "from": "arrivalDate", "offsetDays": -30 },
-      "facts": ["ameli.steps"],
-      "words": ["acte-de-naissance"],
+      "where": {
+        "label": "Births and Deaths Registry (Ghana) or your country's civil registry",
+        "kind": "in_person"
+      },
+      "bring": [
+        {
+          "label": "ID"
+        }
+      ],
+      "due": {
+        "from": "arrivalDate",
+        "offsetDays": -30
+      },
+      "facts": [
+        "ameli.steps"
+      ],
+      "words": [
+        "acte-de-naissance"
+      ],
       "minutes": 60
+    },
+    {
+      "id": "s03t-translate",
+      "journey": "student-arrival",
+      "phase": "before_flight",
+      "icon": "document",
+      "title": {
+        "guided": "Get your birth certificate translated",
+        "standard": "Get a sworn translation of your birth certificate",
+        "expert": "Sworn translation (traducteur agréé)"
+      },
+      "why": {
+        "guided": "Your certificate is not in French. Ameli needs a sworn translation.",
+        "standard": "Certificates from your country are usually not in French. Ameli and other offices ask for a translation by a sworn translator (traducteur agréé).",
+        "expert": "Non-French civil status document: sworn translation needed for Ameli."
+      },
+      "how": {
+        "guided": [
+          "Find a sworn translator",
+          "Send a clear copy",
+          "Keep the stamped translation"
+        ],
+        "standard": [
+          "Find a sworn translator on a cour d'appel list",
+          "Ask for a quote and the delay before you pay",
+          "Keep the original, the stamped translation and a scan of both"
+        ]
+      },
+      "where": {
+        "label": "A sworn translator (traducteur agréé près une cour d'appel)",
+        "url": "https://www.cours-appel.justice.fr",
+        "kind": "online"
+      },
+      "bring": [
+        {
+          "label": "Full birth certificate"
+        }
+      ],
+      "appliesIf": {
+        "field": "civilDocsInFrench",
+        "eq": false
+      },
+      "dependsOn": [
+        "s03-birth"
+      ],
+      "facts": [
+        "translation.sworn"
+      ],
+      "words": [
+        "acte-de-naissance"
+      ],
+      "minutes": 30
     },
     {
       "id": "s04-enrol",
       "journey": "student-arrival",
       "phase": "first_week",
       "icon": "school",
-      "title": { "guided": "Enrol at your school", "standard": "Complete your enrolment", "expert": "Enrolment" },
+      "title": {
+        "guided": "Enrol at your school",
+        "standard": "Complete your enrolment",
+        "expert": "Enrolment"
+      },
       "why": {
         "guided": "Enrolment gives you your student card. Many other steps need it.",
         "standard": "Your enrolment certificate and student card unlock the bank, transport and permit steps.",
         "expert": "Enrolment certificate is a prerequisite for most later steps."
       },
       "how": {
-        "guided": ["Go to your school office", "Show your CVEC paper", "Get your student card"],
-        "standard": ["Book or attend the enrolment session", "Bring the CVEC attestation and passport", "Ask for an enrolment certificate PDF too"]
+        "guided": [
+          "Go to your school office",
+          "Show your CVEC paper",
+          "Get your student card"
+        ],
+        "standard": [
+          "Book or attend the enrolment session",
+          "Bring the CVEC attestation and passport",
+          "Ask for an enrolment certificate PDF too"
+        ]
       },
-      "where": { "label": "Your school's international office", "kind": "in_person" },
+      "where": {
+        "label": "Your school's international office",
+        "kind": "in_person"
+      },
       "bring": [
-        { "label": "CVEC attestation" },
-        { "label": "Passport", "docType": "passport" },
-        { "label": "Visa", "docType": "vlsts_visa" }
+        {
+          "label": "CVEC attestation"
+        },
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "Visa",
+          "docType": "vlsts_visa"
+        }
       ],
-      "due": { "from": "arrivalDate", "offsetDays": 7 },
-      "dependsOn": ["s02-cvec"],
+      "due": {
+        "from": "arrivalDate",
+        "offsetDays": 7
+      },
+      "dependsOn": [
+        "s02-cvec"
+      ],
       "facts": [],
-      "words": ["attestation"],
+      "words": [
+        "attestation"
+      ],
       "minutes": 60
     },
     {
@@ -112,19 +287,42 @@
       "journey": "student-arrival",
       "phase": "first_week",
       "icon": "phone",
-      "title": { "guided": "Get a French phone number", "standard": "Get a French phone number", "expert": "French SIM" },
+      "title": {
+        "guided": "Get a French phone number",
+        "standard": "Get a French phone number",
+        "expert": "French SIM"
+      },
       "why": {
         "guided": "Banks and offices send codes by text. You need a French number.",
         "standard": "Banks, Ameli and ANEF send codes by text message. A French number makes every other step easier.",
         "expert": "Needed for two-step codes."
       },
       "how": {
-        "guided": ["Go to a phone shop", "Show your passport", "Choose a plan without a long contract"],
-        "standard": ["Compare plans without a long commitment", "Buy a SIM in a shop or online", "Save the number in your folder"]
+        "guided": [
+          "Go to a phone shop",
+          "Show your passport",
+          "Choose a plan without a long contract"
+        ],
+        "standard": [
+          "Compare plans without a long commitment",
+          "Buy a SIM in a shop or online",
+          "Save the number in your folder"
+        ]
       },
-      "where": { "label": "Any phone operator", "kind": "in_person" },
-      "bring": [{ "label": "Passport", "docType": "passport" }],
-      "due": { "from": "arrivalDate", "offsetDays": 7 },
+      "where": {
+        "label": "Any phone operator",
+        "kind": "in_person"
+      },
+      "bring": [
+        {
+          "label": "Passport",
+          "docType": "passport"
+        }
+      ],
+      "due": {
+        "from": "arrivalDate",
+        "offsetDays": 7
+      },
       "facts": [],
       "words": [],
       "minutes": 30
@@ -134,29 +332,78 @@
       "journey": "student-arrival",
       "phase": "first_week",
       "icon": "stamp",
-      "title": { "guided": "Confirm your visa online (VLS-TS)", "standard": "Confirm your VLS-TS visa online", "expert": "Validate VLS-TS (ANEF)" },
+      "title": {
+        "guided": "Confirm your visa online (VLS-TS)",
+        "standard": "Confirm your VLS-TS visa online",
+        "expert": "Validate VLS-TS (ANEF)"
+      },
       "why": {
         "guided": "Your visa works as a permit only after this. Do it before the deadline.",
         "standard": "Your VLS-TS works as a residence permit only once you confirm it on ANEF. The deadline is {{fact:vlsts.deadline}}.",
         "expert": "Hard deadline: {{fact:vlsts.deadline}}. Tax: {{fact:vlsts.tax.student}}."
       },
       "how": {
-        "guided": ["Open the ANEF site", "Type your visa number", "Pay the tax"],
-        "standard": ["Open the ANEF website and choose to confirm a long-stay visa", "Enter your visa number, arrival date and address", "Pay the tax online and download the confirmation"],
-        "expert": ["ANEF > validate VLS-TS", "Visa no., entry date, address", "Pay tax ({{fact:vlsts.tax.student}}), keep the receipt"]
+        "guided": [
+          "Open the ANEF site",
+          "Type your visa number",
+          "Pay the tax"
+        ],
+        "standard": [
+          "Open the ANEF website and choose to confirm a long-stay visa",
+          "Enter your visa number, arrival date and address",
+          "Pay the tax online and download the confirmation"
+        ],
+        "expert": [
+          "ANEF > validate VLS-TS",
+          "Visa no., entry date, address",
+          "Pay tax ({{fact:vlsts.tax.student}}), keep the receipt"
+        ]
       },
-      "where": { "label": "ANEF website", "url": "https://administration-etrangers-en-france.interieur.gouv.fr", "kind": "online" },
+      "where": {
+        "label": "ANEF website",
+        "url": "https://administration-etrangers-en-france.interieur.gouv.fr",
+        "kind": "online"
+      },
       "bring": [
-        { "label": "Passport", "docType": "passport" },
-        { "label": "Visa number", "docType": "vlsts_visa" },
-        { "label": "Arrival date" },
-        { "label": "Bank card for the tax" }
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "Visa number",
+          "docType": "vlsts_visa"
+        },
+        {
+          "label": "Arrival date"
+        },
+        {
+          "label": "Bank card for the tax"
+        }
       ],
-      "due": { "from": "arrivalDate", "offsetMonths": 3, "hard": true },
-      "appliesIf": { "field": "permitNow", "in": ["vlsts_student", "not_sure", "not_applicable"] },
-      "facts": ["vlsts.deadline", "vlsts.tax.student", "vlsts.platform"],
+      "due": {
+        "from": "arrivalDate",
+        "offsetMonths": 3,
+        "hard": true
+      },
+      "appliesIf": {
+        "field": "permitNow",
+        "in": [
+          "vlsts_student",
+          "not_sure",
+          "not_applicable"
+        ]
+      },
+      "facts": [
+        "vlsts.deadline",
+        "vlsts.tax.student",
+        "vlsts.platform"
+      ],
       "packId": "vlsts_validation",
-      "words": ["vls-ts", "anef", "timbre-fiscal"],
+      "words": [
+        "vls-ts",
+        "anef",
+        "timbre-fiscal"
+      ],
       "minutes": 20
     },
     {
@@ -164,26 +411,62 @@
       "journey": "student-arrival",
       "phase": "first_week",
       "icon": "bank",
-      "title": { "guided": "Open a French bank account", "standard": "Open a French bank account", "expert": "Bank account + RIB" },
+      "title": {
+        "guided": "Open a French bank account",
+        "standard": "Open a French bank account",
+        "expert": "Bank account + RIB"
+      },
       "why": {
         "guided": "You need a French account for rent, Ameli and transport.",
         "standard": "Rent, health insurance refunds and transport plans need a French account and its RIB. If a bank says no, you still have a right to an account.",
         "expert": "RIB needed for Ameli, rent, Pass Pass. Refusal: droit au compte."
       },
       "how": {
-        "guided": ["Book a meeting with a bank", "Bring your papers", "Ask for your RIB"],
-        "standard": ["Book an appointment with a bank or open an account online", "Bring the documents listed below; your bank may ask for more", "If refused, ask for a refusal letter and contact Banque de France"]
+        "guided": [
+          "Book a meeting with a bank",
+          "Bring your papers",
+          "Ask for your RIB"
+        ],
+        "standard": [
+          "Book an appointment with a bank or open an account online",
+          "Bring the documents listed below; your bank may ask for more",
+          "If refused, ask for a refusal letter and contact Banque de France"
+        ]
       },
-      "where": { "label": "A bank of your choice", "kind": "in_person" },
+      "where": {
+        "label": "A bank of your choice",
+        "kind": "in_person"
+      },
       "bring": [
-        { "label": "Passport", "docType": "passport" },
-        { "label": "Visa", "docType": "vlsts_visa" },
-        { "label": "Proof of address", "docType": "proof_of_address" },
-        { "label": "Student proof", "docType": "enrolment_certificate" }
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "Visa",
+          "docType": "vlsts_visa"
+        },
+        {
+          "label": "Proof of address",
+          "docType": "proof_of_address"
+        },
+        {
+          "label": "Student proof",
+          "docType": "enrolment_certificate"
+        }
       ],
-      "due": { "from": "arrivalDate", "offsetDays": 14 },
-      "facts": ["bank.open", "bank.droit-au-compte"],
-      "words": ["rib", "droit-au-compte"],
+      "due": {
+        "from": "arrivalDate",
+        "offsetDays": 14
+      },
+      "facts": [
+        "bank.open",
+        "bank.droit-au-compte"
+      ],
+      "words": [
+        "rib",
+        "droit-au-compte"
+      ],
       "minutes": 60
     },
     {
@@ -191,27 +474,66 @@
       "journey": "student-arrival",
       "phase": "first_month",
       "icon": "heart-health",
-      "title": { "guided": "Join French health insurance (Ameli)", "standard": "Register with Ameli health insurance", "expert": "Ameli affiliation" },
+      "title": {
+        "guided": "Join French health insurance (Ameli)",
+        "standard": "Register with Ameli health insurance",
+        "expert": "Ameli affiliation"
+      },
       "why": {
         "guided": "It is free for students. It pays back most doctor costs.",
         "standard": "Foreign students join French social security for free. It refunds most of your health costs and leads to your Carte Vitale.",
         "expert": "Free affiliation on etudiant-etranger.ameli.fr, then Carte Vitale."
       },
       "how": {
-        "guided": ["Open the Ameli student site", "Upload your papers", "Wait for your number"],
-        "standard": ["Register on etudiant-etranger.ameli.fr", "Upload your ID, residence document and birth certificate", "Once you have your number, open an ameli account and ask for the Carte Vitale"]
+        "guided": [
+          "Open the Ameli student site",
+          "Upload your papers",
+          "Wait for your number"
+        ],
+        "standard": [
+          "Register on etudiant-etranger.ameli.fr",
+          "Upload your ID, residence document and birth certificate",
+          "Once you have your number, open an ameli account and ask for the Carte Vitale"
+        ]
       },
-      "where": { "label": "etudiant-etranger.ameli.fr", "url": "https://etudiant-etranger.ameli.fr", "kind": "online" },
+      "where": {
+        "label": "etudiant-etranger.ameli.fr",
+        "url": "https://etudiant-etranger.ameli.fr",
+        "kind": "online"
+      },
       "bring": [
-        { "label": "Passport", "docType": "passport" },
-        { "label": "Visa", "docType": "vlsts_visa" },
-        { "label": "Birth certificate with parents' names" },
-        { "label": "RIB (later)" }
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "Visa",
+          "docType": "vlsts_visa"
+        },
+        {
+          "label": "Birth certificate with parents' names"
+        },
+        {
+          "label": "RIB (later)"
+        }
       ],
-      "due": { "from": "arrivalDate", "offsetMonths": 1 },
-      "dependsOn": ["s03-birth"],
-      "facts": ["ameli.student", "ameli.steps"],
-      "words": ["ameli", "carte-vitale", "nir"],
+      "due": {
+        "from": "arrivalDate",
+        "offsetMonths": 1
+      },
+      "dependsOn": [
+        "s03-birth",
+        "s03t-translate"
+      ],
+      "facts": [
+        "ameli.student",
+        "ameli.steps"
+      ],
+      "words": [
+        "ameli",
+        "carte-vitale",
+        "nir"
+      ],
       "minutes": 30
     },
     {
@@ -219,27 +541,67 @@
       "journey": "student-arrival",
       "phase": "first_month",
       "icon": "bus",
-      "title": { "guided": "Get your Pass Pass travel card", "standard": "Get your Pass Pass and student transport plan", "expert": "Pass Pass (Ilevia) + TER" },
+      "title": {
+        "guided": "Get your Pass Pass travel card",
+        "standard": "Get your Pass Pass and student transport plan",
+        "expert": "Pass Pass (Ilevia) + TER"
+      },
       "why": {
         "guided": "It is the bus and metro card in Lille. Students pay less.",
         "standard": "The Pass Pass card carries your Ilevia plan for Lille and, if you need it, a TER student plan for the region.",
         "expert": "Ilevia youth plan; TER student plan on the same card."
       },
       "how": {
-        "guided": ["Open the Ilevia site", "Add your photo and address", "Pay by card"],
-        "standard": ["Subscribe online at ilevia.fr", "Upload an ID photo, ID and proof of address", "Ask about the social fare if your income is low"]
+        "guided": [
+          "Open the Ilevia site",
+          "Add your photo and address",
+          "Pay by card"
+        ],
+        "standard": [
+          "Subscribe online at ilevia.fr",
+          "Upload an ID photo, ID and proof of address",
+          "Ask about the social fare if your income is low"
+        ]
       },
-      "where": { "label": "ilevia.fr", "url": "https://www.ilevia.fr", "kind": "online" },
+      "where": {
+        "label": "ilevia.fr",
+        "url": "https://www.ilevia.fr",
+        "kind": "online"
+      },
       "bring": [
-        { "label": "ID", "docType": "passport" },
-        { "label": "ID photo" },
-        { "label": "Proof of address", "docType": "proof_of_address" },
-        { "label": "Bank card or debit mandate" }
+        {
+          "label": "ID",
+          "docType": "passport"
+        },
+        {
+          "label": "ID photo"
+        },
+        {
+          "label": "Proof of address",
+          "docType": "proof_of_address"
+        },
+        {
+          "label": "Bank card or debit mandate"
+        }
       ],
-      "due": { "from": "arrivalDate", "offsetMonths": 1 },
-      "appliesIf": { "field": "region", "eq": "lille" },
-      "facts": ["ilevia.docs", "ilevia.fare", "ter.student", "ilevia.social"],
-      "words": ["pass-pass", "ter"],
+      "due": {
+        "from": "arrivalDate",
+        "offsetMonths": 1
+      },
+      "appliesIf": {
+        "field": "region",
+        "eq": "lille"
+      },
+      "facts": [
+        "ilevia.docs",
+        "ilevia.fare",
+        "ter.student",
+        "ilevia.social"
+      ],
+      "words": [
+        "pass-pass",
+        "ter"
+      ],
       "minutes": 20
     },
     {
@@ -247,24 +609,53 @@
       "journey": "student-arrival",
       "phase": "first_month",
       "icon": "bus",
-      "title": { "guided": "Get your local transport pass", "standard": "Get your local transport pass", "expert": "Local transport pass" },
+      "title": {
+        "guided": "Get your local transport pass",
+        "standard": "Get your local transport pass",
+        "expert": "Local transport pass"
+      },
       "why": {
         "guided": "Most cities have a cheaper plan for young people.",
         "standard": "Most French cities offer a reduced plan for students. Check your local operator's website.",
         "expert": "Check the local operator for youth fares."
       },
       "how": {
-        "guided": ["Find your city's bus company", "Ask for the student plan", "Bring a photo and ID"],
-        "standard": ["Find your local transport operator", "Look for a youth or student plan", "Prepare an ID photo and proof of address"]
+        "guided": [
+          "Find your city's bus company",
+          "Ask for the student plan",
+          "Bring a photo and ID"
+        ],
+        "standard": [
+          "Find your local transport operator",
+          "Look for a youth or student plan",
+          "Prepare an ID photo and proof of address"
+        ]
       },
-      "where": { "label": "Your local transport operator", "kind": "online" },
+      "where": {
+        "label": "Your local transport operator",
+        "kind": "online"
+      },
       "bring": [
-        { "label": "ID", "docType": "passport" },
-        { "label": "ID photo" },
-        { "label": "Proof of address", "docType": "proof_of_address" }
+        {
+          "label": "ID",
+          "docType": "passport"
+        },
+        {
+          "label": "ID photo"
+        },
+        {
+          "label": "Proof of address",
+          "docType": "proof_of_address"
+        }
       ],
-      "due": { "from": "arrivalDate", "offsetMonths": 1 },
-      "appliesIf": { "field": "region", "eq": "other" },
+      "due": {
+        "from": "arrivalDate",
+        "offsetMonths": 1
+      },
+      "appliesIf": {
+        "field": "region",
+        "eq": "other"
+      },
       "facts": [],
       "words": [],
       "minutes": 20
@@ -274,22 +665,59 @@
       "journey": "student-arrival",
       "phase": "first_month",
       "icon": "house",
-      "title": { "guided": "Housing aid: what changed this year", "standard": "Housing aid (APL): what changed", "expert": "APL: rule change" },
+      "title": {
+        "guided": "Housing aid: what changed this year",
+        "standard": "Housing aid (APL): what changed",
+        "expert": "APL: rule change"
+      },
       "why": {
         "guided": "Most non-EU students can no longer get APL. A means-tested grant changes this.",
         "standard": "Since {{fact:apl.change}}, students from outside the EU, EEA and Switzerland cannot receive APL unless they hold a means-tested scholarship. Plan your budget without it.",
         "expert": "From {{fact:apl.change}}: no APL for non-EEA students without a means-tested scholarship."
       },
       "how": {
-        "guided": ["Read the CAF news page", "Plan your rent without APL", "Ask your school about grants"],
-        "standard": ["Read the official notice on service-public.gouv.fr", "Use the CAF simulator if your situation changes", "Ask about Visale if you need a rent guarantor"]
+        "guided": [
+          "Read the CAF news page",
+          "Plan your rent without APL",
+          "Ask your school about grants"
+        ],
+        "standard": [
+          "Read the official notice on service-public.gouv.fr",
+          "Use the CAF simulator if your situation changes",
+          "Ask about Visale if you need a rent guarantor"
+        ]
       },
-      "where": { "label": "caf.fr simulator", "url": "https://www.caf.fr/allocataires/mes-services-en-ligne/faire-une-simulation", "kind": "online" },
+      "where": {
+        "label": "caf.fr simulator",
+        "url": "https://www.caf.fr/allocataires/mes-services-en-ligne/faire-une-simulation",
+        "kind": "online"
+      },
       "bring": [],
-      "due": { "from": "arrivalDate", "offsetMonths": 1 },
-      "appliesIf": { "all": [{ "field": "euEeaCh", "eq": false }, { "field": "isMeansTestedScholar", "neq": true }] },
-      "facts": ["apl.change", "visale"],
-      "words": ["caf", "apl", "visale"],
+      "due": {
+        "from": "arrivalDate",
+        "offsetMonths": 1
+      },
+      "appliesIf": {
+        "all": [
+          {
+            "field": "euEeaCh",
+            "eq": false
+          },
+          {
+            "field": "isMeansTestedScholar",
+            "neq": true
+          }
+        ]
+      },
+      "facts": [
+        "apl.change",
+        "visale"
+      ],
+      "words": [
+        "caf",
+        "apl",
+        "visale"
+      ],
       "minutes": 10,
       "infoOnly": true
     },
@@ -298,22 +726,65 @@
       "journey": "student-arrival",
       "phase": "first_month",
       "icon": "house",
-      "title": { "guided": "Apply to CAF for housing aid", "standard": "Apply to CAF for housing aid", "expert": "CAF: APL claim" },
+      "title": {
+        "guided": "Apply to CAF for housing aid",
+        "standard": "Apply to CAF for housing aid",
+        "expert": "CAF: APL claim"
+      },
       "why": {
         "guided": "You may get help with your rent. CAF decides.",
         "standard": "You may be able to receive housing aid. The CAF decides; this app does not check eligibility.",
         "expert": "Eligibility decided by CAF only."
       },
       "how": {
-        "guided": ["Open the CAF site", "Try the simulator", "Apply online"],
-        "standard": ["Run the CAF simulator", "Create your CAF account", "Send your claim online"]
+        "guided": [
+          "Open the CAF site",
+          "Try the simulator",
+          "Apply online"
+        ],
+        "standard": [
+          "Run the CAF simulator",
+          "Create your CAF account",
+          "Send your claim online"
+        ]
       },
-      "where": { "label": "caf.fr", "url": "https://www.caf.fr", "kind": "online" },
-      "bring": [{ "label": "Rental contract", "docType": "rental_contract" }, { "label": "RIB" }],
-      "due": { "from": "arrivalDate", "offsetMonths": 1 },
-      "appliesIf": { "any": [{ "field": "euEeaCh", "eq": true }, { "field": "isMeansTestedScholar", "eq": true }] },
-      "facts": ["apl.change"],
-      "words": ["caf", "apl"],
+      "where": {
+        "label": "caf.fr",
+        "url": "https://www.caf.fr",
+        "kind": "online"
+      },
+      "bring": [
+        {
+          "label": "Rental contract",
+          "docType": "rental_contract"
+        },
+        {
+          "label": "RIB"
+        }
+      ],
+      "due": {
+        "from": "arrivalDate",
+        "offsetMonths": 1
+      },
+      "appliesIf": {
+        "any": [
+          {
+            "field": "euEeaCh",
+            "eq": true
+          },
+          {
+            "field": "isMeansTestedScholar",
+            "eq": true
+          }
+        ]
+      },
+      "facts": [
+        "apl.change"
+      ],
+      "words": [
+        "caf",
+        "apl"
+      ],
       "minutes": 30
     },
     {
@@ -321,20 +792,44 @@
       "journey": "student-arrival",
       "phase": "first_month",
       "icon": "mail",
-      "title": { "guided": "If OFII writes, do not ignore it", "standard": "Answer any OFII letter", "expert": "OFII convocation" },
+      "title": {
+        "guided": "If OFII writes, do not ignore it",
+        "standard": "Answer any OFII letter",
+        "expert": "OFII convocation"
+      },
       "why": {
         "guided": "OFII letters are important. Read them the day they arrive.",
         "standard": "Some students receive an OFII convocation after confirming their visa. Treat it as important and scan it in the Letter Scanner.",
         "expert": "Treat any OFII convocation as priority."
       },
       "how": {
-        "guided": ["Open the letter", "Scan it in the app", "Go to the meeting"],
-        "standard": ["Read the date and place on the letter", "Use the Letter Scanner for a plain explanation", "Bring the documents it lists"]
+        "guided": [
+          "Open the letter",
+          "Scan it in the app",
+          "Go to the meeting"
+        ],
+        "standard": [
+          "Read the date and place on the letter",
+          "Use the Letter Scanner for a plain explanation",
+          "Bring the documents it lists"
+        ]
       },
-      "where": { "label": "The letter", "kind": "post" },
-      "bring": [{ "label": "The letter" }],
-      "facts": ["vlsts.ofii"],
-      "words": ["ofii", "convocation"],
+      "where": {
+        "label": "The letter",
+        "kind": "post"
+      },
+      "bring": [
+        {
+          "label": "The letter"
+        }
+      ],
+      "facts": [
+        "vlsts.ofii"
+      ],
+      "words": [
+        "ofii",
+        "convocation"
+      ],
       "onlyOnRequest": true
     },
     {
@@ -342,22 +837,52 @@
       "journey": "student-arrival",
       "phase": "first_month",
       "icon": "shield",
-      "title": { "guided": "Insure your home if you rent", "standard": "Get home insurance if you rent", "expert": "Assurance habitation" },
+      "title": {
+        "guided": "Insure your home if you rent",
+        "standard": "Get home insurance if you rent",
+        "expert": "Assurance habitation"
+      },
       "why": {
         "guided": "Tenants must insure their home. Your landlord will ask.",
         "standard": "Tenants must insure their home. Landlords usually ask for the certificate when you move in.",
         "expert": "Tenant obligation; certificate requested by landlord."
       },
       "how": {
-        "guided": ["Compare a few insurers", "Choose a plan", "Send the paper to your landlord"],
-        "standard": ["Compare insurers or your bank's offer", "Buy a plan that covers your flat", "Send the certificate to your landlord"]
+        "guided": [
+          "Compare a few insurers",
+          "Choose a plan",
+          "Send the paper to your landlord"
+        ],
+        "standard": [
+          "Compare insurers or your bank's offer",
+          "Buy a plan that covers your flat",
+          "Send the certificate to your landlord"
+        ]
       },
-      "where": { "label": "Any insurer", "kind": "online" },
-      "bring": [{ "label": "Lease", "docType": "rental_contract" }],
-      "due": { "from": "arrivalDate", "offsetMonths": 1 },
-      "hiddenIf": { "field": "housing", "eq": "hosted" },
-      "facts": ["tenant.insurance"],
-      "words": ["assurance-habitation"],
+      "where": {
+        "label": "Any insurer",
+        "kind": "online"
+      },
+      "bring": [
+        {
+          "label": "Lease",
+          "docType": "rental_contract"
+        }
+      ],
+      "due": {
+        "from": "arrivalDate",
+        "offsetMonths": 1
+      },
+      "hiddenIf": {
+        "field": "housing",
+        "eq": "hosted"
+      },
+      "facts": [
+        "tenant.insurance"
+      ],
+      "words": [
+        "assurance-habitation"
+      ],
       "minutes": 30
     },
     {
@@ -365,20 +890,44 @@
       "journey": "student-arrival",
       "phase": "settling_in",
       "icon": "calendar",
-      "title": { "guided": "Your first tax return", "standard": "File your first tax return", "expert": "Impots: first return" },
+      "title": {
+        "guided": "Your first tax return",
+        "standard": "File your first tax return",
+        "expert": "Impots: first return"
+      },
       "why": {
         "guided": "You may need to declare your income in spring.",
         "standard": "Many residents file a yearly income return in spring, even with low income. Check impots.gouv.fr.",
         "expert": "Check obligation on impots.gouv.fr."
       },
       "how": {
-        "guided": ["Open the tax site", "Read who must declare", "Ask your school if unsure"],
-        "standard": ["Read the first-return guidance on impots.gouv.fr", "Note the spring dates when they are published", "Keep your payslips and grant letters"]
+        "guided": [
+          "Open the tax site",
+          "Read who must declare",
+          "Ask your school if unsure"
+        ],
+        "standard": [
+          "Read the first-return guidance on impots.gouv.fr",
+          "Note the spring dates when they are published",
+          "Keep your payslips and grant letters"
+        ]
       },
-      "where": { "label": "impots.gouv.fr", "url": "https://www.impots.gouv.fr", "kind": "online" },
-      "bring": [{ "label": "Tax notice, if you have one" }],
-      "facts": ["tax.first-return"],
-      "words": ["impots"],
+      "where": {
+        "label": "impots.gouv.fr",
+        "url": "https://www.impots.gouv.fr",
+        "kind": "online"
+      },
+      "bring": [
+        {
+          "label": "Tax notice, if you have one"
+        }
+      ],
+      "facts": [
+        "tax.first-return"
+      ],
+      "words": [
+        "impots"
+      ],
       "minutes": 30
     },
     {
@@ -386,21 +935,48 @@
       "journey": "student-arrival",
       "phase": "settling_in",
       "icon": "card",
-      "title": { "guided": "Driving with a foreign licence", "standard": "Driving with a foreign licence", "expert": "Licence exchange" },
+      "title": {
+        "guided": "Driving with a foreign licence",
+        "standard": "Driving with a foreign licence",
+        "expert": "Licence exchange"
+      },
       "why": {
         "guided": "Your licence may or may not work here. It depends on your country.",
         "standard": "Whether France recognises your licence depends on the country that issued it. Check the national licence portal.",
         "expert": "Country-dependent. See ANTS portal."
       },
       "how": {
-        "guided": ["Open the licence site", "Find your country", "Follow the steps"],
-        "standard": ["Open permisdeconduire.ants.gouv.fr", "Check the rules for your country", "Apply online if an exchange is needed"]
+        "guided": [
+          "Open the licence site",
+          "Find your country",
+          "Follow the steps"
+        ],
+        "standard": [
+          "Open permisdeconduire.ants.gouv.fr",
+          "Check the rules for your country",
+          "Apply online if an exchange is needed"
+        ]
       },
-      "where": { "label": "permisdeconduire.ants.gouv.fr", "url": "https://permisdeconduire.ants.gouv.fr", "kind": "online" },
-      "bring": [{ "label": "Driving licence" }],
-      "due": { "from": "arrivalDate", "offsetMonths": 3 },
-      "facts": ["driving.licence"],
-      "words": ["permis-de-conduire"],
+      "where": {
+        "label": "permisdeconduire.ants.gouv.fr",
+        "url": "https://permisdeconduire.ants.gouv.fr",
+        "kind": "online"
+      },
+      "bring": [
+        {
+          "label": "Driving licence"
+        }
+      ],
+      "due": {
+        "from": "arrivalDate",
+        "offsetMonths": 3
+      },
+      "facts": [
+        "driving.licence"
+      ],
+      "words": [
+        "permis-de-conduire"
+      ],
       "minutes": 20
     },
     {
@@ -408,29 +984,73 @@
       "journey": "student-arrival",
       "phase": "settling_in",
       "icon": "id-card",
-      "title": { "guided": "Renew your student permit", "standard": "Renew your student residence permit", "expert": "Permit renewal (ANEF)" },
+      "title": {
+        "guided": "Renew your student permit",
+        "standard": "Renew your student residence permit",
+        "expert": "Permit renewal (ANEF)"
+      },
       "why": {
         "guided": "Your permit has an end date. Ask early, inside the window.",
         "standard": "Ask for renewal {{fact:permit.window}}. Aim for the early side of the window.",
         "expert": "Window: {{fact:permit.window}}. Multi-year permit possible."
       },
       "how": {
-        "guided": ["Check your papers in the app", "Open the ANEF site", "Send your request"],
-        "standard": ["Check your documents with the Pre-Flight Check", "Open ANEF and start a renewal request", "Upload the documents and keep the receipt"]
+        "guided": [
+          "Check your papers in the app",
+          "Open the ANEF site",
+          "Send your request"
+        ],
+        "standard": [
+          "Check your documents with the Pre-Flight Check",
+          "Open ANEF and start a renewal request",
+          "Upload the documents and keep the receipt"
+        ]
       },
-      "where": { "label": "ANEF website", "url": "https://administration-etrangers-en-france.interieur.gouv.fr", "kind": "online" },
+      "where": {
+        "label": "ANEF website",
+        "url": "https://administration-etrangers-en-france.interieur.gouv.fr",
+        "kind": "online"
+      },
       "bring": [
-        { "label": "Passport", "docType": "passport" },
-        { "label": "Residence document", "docType": "residence_permit" },
-        { "label": "Enrolment certificate for the new year", "docType": "enrolment_certificate" },
-        { "label": "Proof of address", "docType": "proof_of_address" },
-        { "label": "Proof of resources", "docType": "bank_certificate" },
-        { "label": "Health insurance proof" }
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "Residence document",
+          "docType": "residence_permit"
+        },
+        {
+          "label": "Enrolment certificate for the new year",
+          "docType": "enrolment_certificate"
+        },
+        {
+          "label": "Proof of address",
+          "docType": "proof_of_address"
+        },
+        {
+          "label": "Proof of resources",
+          "docType": "bank_certificate"
+        },
+        {
+          "label": "Health insurance proof"
+        }
       ],
-      "due": { "from": "permitExpiry", "offsetMonths": -4, "windowEndMonths": -2, "hard": true },
-      "facts": ["permit.window", "permit.multiyear"],
+      "due": {
+        "from": "permitExpiry",
+        "offsetMonths": -4,
+        "windowEndMonths": -2,
+        "hard": true
+      },
+      "facts": [
+        "permit.window",
+        "permit.multiyear"
+      ],
       "packId": "student_permit_renewal_lille",
-      "words": ["titre-de-sejour", "justificatif-de-domicile"],
+      "words": [
+        "titre-de-sejour",
+        "justificatif-de-domicile"
+      ],
       "minutes": 60
     },
     {
@@ -438,20 +1058,41 @@
       "journey": "student-arrival",
       "phase": "settling_in",
       "icon": "laptop",
-      "title": { "guided": "Working while you study", "standard": "Working while you study", "expert": "Student work limits" },
+      "title": {
+        "guided": "Working while you study",
+        "standard": "Working while you study",
+        "expert": "Student work limits"
+      },
       "why": {
         "guided": "You can work some hours. There is a yearly limit.",
         "standard": "A student permit allows some paid work during studies, up to a yearly limit. Check the official page for the exact limit.",
         "expert": "Yearly hour cap applies. Figure: check the official page."
       },
       "how": {
-        "guided": ["Read the official page", "Ask your school", "Keep your payslips"],
-        "standard": ["Read the official page on student work", "Ask your school about internships", "Keep every payslip"]
+        "guided": [
+          "Read the official page",
+          "Ask your school",
+          "Keep your payslips"
+        ],
+        "standard": [
+          "Read the official page on student work",
+          "Ask your school about internships",
+          "Keep every payslip"
+        ]
       },
-      "where": { "label": "service-public.gouv.fr", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319", "kind": "online" },
+      "where": {
+        "label": "service-public.gouv.fr",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319",
+        "kind": "online"
+      },
       "bring": [],
-      "due": { "from": "arrivalDate", "offsetMonths": 1 },
-      "facts": ["work.during-studies"],
+      "due": {
+        "from": "arrivalDate",
+        "offsetMonths": 1
+      },
+      "facts": [
+        "work.during-studies"
+      ],
       "words": [],
       "minutes": 10,
       "infoOnly": true
@@ -461,21 +1102,44 @@
       "journey": "student-arrival",
       "phase": "settling_in",
       "icon": "plane",
-      "title": { "guided": "Want to work after your degree?", "standard": "Planning to work after your degree?", "expert": "Post-study: RECE" },
+      "title": {
+        "guided": "Want to work after your degree?",
+        "standard": "Planning to work after your degree?",
+        "expert": "Post-study: RECE"
+      },
       "why": {
         "guided": "There is a permit to look for a job. Plan it early.",
         "standard": "Graduates can ask for a one-year job-search permit (RECE). Plan before your student permit ends.",
         "expert": "RECE / APS. Start before student permit expiry."
       },
       "how": {
-        "guided": ["Open the work plan", "Answer four questions", "See your dates"],
-        "standard": ["Open the student-to-work plan", "Check the conditions and dates", "Talk to a person if you are unsure"]
+        "guided": [
+          "Open the work plan",
+          "Answer four questions",
+          "See your dates"
+        ],
+        "standard": [
+          "Open the student-to-work plan",
+          "Check the conditions and dates",
+          "Talk to a person if you are unsure"
+        ]
       },
-      "where": { "label": "Student-to-work plan in this app", "kind": "online" },
+      "where": {
+        "label": "Student-to-work plan in this app",
+        "kind": "online"
+      },
       "bring": [],
-      "due": { "from": "permitExpiry", "offsetMonths": -12 },
-      "facts": ["rece.eligibility"],
-      "words": ["rece", "aps"],
+      "due": {
+        "from": "permitExpiry",
+        "offsetMonths": -12
+      },
+      "facts": [
+        "rece.eligibility"
+      ],
+      "words": [
+        "rece",
+        "aps"
+      ],
       "minutes": 10,
       "linkJourney": "student-to-work"
     }

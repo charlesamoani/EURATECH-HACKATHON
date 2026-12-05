@@ -8,6 +8,7 @@ import { persist, createJSONStorage } from "zustand/middleware";
 import { z } from "zod";
 import {
   Extraction,
+  Issue,
   LetterResult,
   Profile,
   Report,
@@ -40,6 +41,8 @@ const Persisted = z.object({
   profilingDismissed: z.boolean(),
   /** Days (YYYY-MM-DD) the app was opened, for the streak. Last 60 only. */
   visitDays: z.array(z.string()).default([]),
+  /** Problems the person reported. They reroute the plan. Device only. */
+  issues: z.array(Issue).default([]),
 });
 type Persisted = z.infer<typeof Persisted>;
 
@@ -55,6 +58,8 @@ type Actions = {
   addRecentWord: (w: string) => void;
   dismissProfiling: () => void;
   markVisit: (day: string) => void;
+  addIssue: (i: Issue) => void;
+  removeIssue: (id: string) => void;
   exportJson: () => string;
   importJson: (json: string) => boolean;
   eraseAll: () => void;
@@ -76,6 +81,7 @@ const empty: Persisted = {
   recentWords: [],
   profilingDismissed: false,
   visitDays: [],
+  issues: [],
 };
 
 const pick = (s: AppState): Persisted => ({
@@ -89,6 +95,7 @@ const pick = (s: AppState): Persisted => ({
   recentWords: s.recentWords,
   profilingDismissed: s.profilingDismissed,
   visitDays: s.visitDays,
+  issues: s.issues,
 });
 
 export const useAppStore = create<AppState>()(
@@ -123,6 +130,11 @@ export const useAppStore = create<AppState>()(
         const cur = get().visitDays ?? [];
         if (cur.includes(day)) return;
         set({ visitDays: [...cur, day].sort().slice(-60) });
+      },
+      addIssue: (i) => set({ issues: [...(get().issues ?? []).filter((x) => x.id !== i.id), i] }),
+      removeIssue: (id) => {
+        const statuses = Object.fromEntries(Object.entries(get().statuses).filter(([k]) => !k.startsWith(`fix-${id}-`)));
+        set({ issues: (get().issues ?? []).filter((x) => x.id !== id), statuses });
       },
       exportJson: () => JSON.stringify({ app: "cachet", ...pick(get()) }, null, 2),
       importJson: (json) => {

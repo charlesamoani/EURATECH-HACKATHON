@@ -4,6 +4,7 @@
  */
 import type { Fact, Journey, JourneyId, Phase, PlanStep, Profile, Step, StepStatus } from "../contracts";
 import { evalCondition } from "../condition";
+import { withDerived } from "../countryDocs";
 import { toShown } from "../facts";
 import { addDays, addMonths, daysBetween } from "./dates";
 
@@ -49,10 +50,11 @@ export function plan(
   const statuses = opts.statuses ?? {};
   const requested = new Set(opts.requested ?? []);
 
+  const ctx = withDerived(profile);
   const kept = journey.steps.filter((s) => {
     if (s.onlyOnRequest && !requested.has(s.id)) return false;
-    if (!evalCondition(s.appliesIf, profile)) return false;
-    if (s.hiddenIf && evalCondition(s.hiddenIf, profile)) return false;
+    if (!evalCondition(s.appliesIf, ctx)) return false;
+    if (s.hiddenIf && evalCondition(s.hiddenIf, ctx)) return false;
     return true;
   });
   const keptIds = new Set(kept.map((s) => s.id));
@@ -91,12 +93,16 @@ const URGENCY_RANK: Record<PlanStep["urgency"], number> = { overdue: 0, hard_soo
 
 /** The most urgent step that is not finished. Ready steps (no needsFirst) win ties. */
 export function nextStep(steps: PlanStep[]): PlanStep | undefined {
-  const open = steps.filter((s) => s.status !== "done" && s.status !== "checked");
+  // A paused step waits for its detour; the detour steps carry its urgency.
+  const open = steps.filter((s) => s.status !== "done" && s.status !== "checked" && !s.pausedBy);
   return [...open].sort((a, b) => {
     const u = URGENCY_RANK[a.urgency] - URGENCY_RANK[b.urgency];
     if (u !== 0) return u;
     const r = (a.needsFirst.length ? 1 : 0) - (b.needsFirst.length ? 1 : 0);
     if (r !== 0) return r;
+    // A ready detour step goes before other steps of the same urgency: it unblocks one.
+    const d = (a.origin === "recovery" ? 0 : 1) - (b.origin === "recovery" ? 0 : 1);
+    if (d !== 0) return d;
     if (a.dueDate && b.dueDate && a.dueDate !== b.dueDate) return a.dueDate < b.dueDate ? -1 : 1;
     if (a.dueDate && !b.dueDate) return -1;
     if (!a.dueDate && b.dueDate) return 1;

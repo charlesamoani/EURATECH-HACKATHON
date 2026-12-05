@@ -15,6 +15,7 @@ import { formatDate } from "@/lib/journey/dates";
 import { journeys } from "@/lib/content";
 import { countryName } from "@/lib/countries";
 import { StubView } from "@/components/StubView";
+import { InsightsPanel } from "@/components/Insights";
 
 function Pill({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
   return (
@@ -159,6 +160,8 @@ export default function TodayPage() {
       ) : (
         <p className="rounded-[var(--radius-card)] border border-brume bg-white p-6 text-lg text-graphite">{t("today.empty")}</p>
       )}
+
+      <InsightsPanel />
 
       <ProfilingCard />
 

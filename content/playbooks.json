@@ -1,0 +1,678 @@
+{
+  "playbooks": [
+    {
+      "id": "doc-rejected",
+      "kind": "doc_rejected",
+      "steps": [
+        {
+          "key": "reason",
+          "icon": "question",
+          "when": {
+            "field": "reason",
+            "eq": "unknown"
+          },
+          "where": "stalled",
+          "title": {
+            "guided": "Find out the exact reason",
+            "standard": "Find out the exact reason for the rejection"
+          },
+          "why": {
+            "guided": "The fix depends on the reason. Look for it first.",
+            "standard": "The right fix depends on why it was rejected. Offices usually say why in your online account or in a letter."
+          },
+          "how": {
+            "guided": [
+              "Open your online account messages",
+              "Or scan their letter",
+              "Note the reason in one line"
+            ],
+            "standard": [
+              "Read the messages in your online account for this service",
+              "If you got a letter, use the Letter Scanner to read it",
+              "Come back and update the reason here"
+            ]
+          },
+          "words": [],
+          "facts": []
+        },
+        {
+          "key": "french-version",
+          "icon": "document",
+          "when": {
+            "all": [
+              {
+                "field": "doc",
+                "eq": "birth_certificate"
+              },
+              {
+                "field": "reason",
+                "in": [
+                  "not_translated",
+                  "unknown"
+                ]
+              },
+              {
+                "field": "civilDocsInFrench",
+                "eq": true
+              }
+            ]
+          },
+          "where": {
+            "label": "Your home civil registry, or your consulate in France",
+            "kind": "in_person"
+          },
+          "title": {
+            "guided": "Ask for the French version",
+            "standard": "Ask your registry for the French-language version"
+          },
+          "why": {
+            "guided": "Your country usually issues it in French. Then no translation is needed.",
+            "standard": "Civil registries in your country usually issue certificates in French, or in French and another language. A French version usually needs no sworn translation."
+          },
+          "how": {
+            "guided": [
+              "Contact your birth registry",
+              "Ask for the French-language copy",
+              "Keep the original safe"
+            ],
+            "standard": [
+              "Contact the civil registry that holds your birth record",
+              "Ask for the French-language (or bilingual) full copy that names both parents",
+              "Keep the original; send a clear scan"
+            ]
+          },
+          "words": [
+            "acte-de-naissance"
+          ],
+          "facts": []
+        },
+        {
+          "key": "translate",
+          "icon": "document",
+          "when": {
+            "all": [
+              {
+                "field": "reason",
+                "in": [
+                  "not_translated",
+                  "unknown"
+                ]
+              },
+              {
+                "not": {
+                  "field": "civilDocsInFrench",
+                  "eq": true
+                }
+              }
+            ]
+          },
+          "where": {
+            "label": "A sworn translator (traducteur agréé près une cour d'appel)",
+            "url": "https://www.cours-appel.justice.fr",
+            "kind": "online"
+          },
+          "title": {
+            "guided": "Get a sworn translation",
+            "standard": "Get a sworn translation of the document"
+          },
+          "why": {
+            "guided": "French offices need a translation by a sworn translator.",
+            "standard": "French offices usually accept a document that is not in French only with a translation by a sworn translator (traducteur agréé)."
+          },
+          "how": {
+            "guided": [
+              "Find a sworn translator",
+              "Send them a clear copy",
+              "Keep the stamped translation"
+            ],
+            "standard": [
+              "Find a sworn translator on your cour d'appel's list",
+              "Ask for a quote and the delay before you pay",
+              "Keep the original, the stamped translation and a scan of both"
+            ]
+          },
+          "words": [],
+          "facts": [
+            "translation.sworn"
+          ]
+        },
+        {
+          "key": "full-copy",
+          "icon": "document",
+          "when": {
+            "field": "reason",
+            "eq": "missing_parents"
+          },
+          "where": {
+            "label": "Your home civil registry, or your consulate in France",
+            "kind": "in_person"
+          },
+          "title": {
+            "guided": "Ask for a full copy",
+            "standard": "Ask for a full copy that names both parents"
+          },
+          "why": {
+            "guided": "They need your parents' names on it.",
+            "standard": "Some offices refuse a short extract. A full copy (copie intégrale) shows both parents' names."
+          },
+          "how": {
+            "guided": [
+              "Contact your birth registry",
+              "Ask for a full copy",
+              "Check both parents are named"
+            ],
+            "standard": [
+              "Contact the civil registry that holds your birth record",
+              "Ask for a full copy (copie intégrale) with parentage",
+              "Check that both parents' names appear before you send it"
+            ]
+          },
+          "words": [
+            "acte-de-naissance"
+          ],
+          "facts": []
+        },
+        {
+          "key": "recent-copy",
+          "icon": "calendar",
+          "when": {
+            "field": "reason",
+            "eq": "too_old"
+          },
+          "where": {
+            "label": "The office that issued the document",
+            "kind": "in_person"
+          },
+          "title": {
+            "guided": "Ask for a recent copy",
+            "standard": "Ask for a recently issued copy"
+          },
+          "why": {
+            "guided": "They may want a copy issued recently.",
+            "standard": "Some offices only accept copies issued recently. Read their message for how recent."
+          },
+          "how": {
+            "guided": [
+              "Contact the office that issued it",
+              "Ask for a new copy",
+              "Check the issue date"
+            ],
+            "standard": [
+              "Read how recent the copy must be in their message",
+              "Ask the issuing office for a new copy",
+              "Check the issue date before you send it"
+            ]
+          },
+          "words": [],
+          "facts": []
+        },
+        {
+          "key": "rescan",
+          "icon": "document",
+          "when": {
+            "field": "reason",
+            "eq": "unreadable"
+          },
+          "where": {
+            "label": "Your phone or a scanner",
+            "kind": "online"
+          },
+          "title": {
+            "guided": "Scan it again, clearly",
+            "standard": "Make a clear, complete scan"
+          },
+          "why": {
+            "guided": "They could not read it. A clear scan fixes this.",
+            "standard": "The office could not read your file. A sharp colour scan of every page usually fixes it."
+          },
+          "how": {
+            "guided": [
+              "Use good light or a scanner",
+              "Include every page",
+              "Save it as one PDF"
+            ],
+            "standard": [
+              "Scan in colour, flat, with good light",
+              "Include every page and both sides if printed on both",
+              "Save as one PDF under the size limit"
+            ]
+          },
+          "words": [],
+          "facts": []
+        },
+        {
+          "key": "original",
+          "icon": "stamp",
+          "when": {
+            "field": "reason",
+            "eq": "not_original"
+          },
+          "where": {
+            "label": "The office that issued the document",
+            "kind": "in_person"
+          },
+          "title": {
+            "guided": "Get an official copy",
+            "standard": "Get an official copy, not a photocopy"
+          },
+          "why": {
+            "guided": "They want an official copy, not a photocopy.",
+            "standard": "The office wants a copy issued by the authority, not a photocopy of one."
+          },
+          "how": {
+            "guided": [
+              "Contact the office that issued it",
+              "Ask for an official copy",
+              "Keep it flat and clean"
+            ],
+            "standard": [
+              "Ask the issuing office for an official copy",
+              "Do not send a photocopy of a copy",
+              "Keep the original safe and send what they ask for"
+            ]
+          },
+          "words": [],
+          "facts": []
+        },
+        {
+          "key": "names",
+          "icon": "id-card",
+          "when": {
+            "field": "reason",
+            "eq": "wrong_name"
+          },
+          "where": {
+            "label": "Your school's international office",
+            "kind": "in_person"
+          },
+          "title": {
+            "guided": "Make the names match",
+            "standard": "Make your name match on every document"
+          },
+          "why": {
+            "guided": "Your name must be the same everywhere.",
+            "standard": "Offices compare names across documents. A different spelling or order can block a file."
+          },
+          "how": {
+            "guided": [
+              "Compare your name on each paper",
+              "Note any difference",
+              "Ask a person how to fix it"
+            ],
+            "standard": [
+              "Compare the spelling and order of your names on each document",
+              "Note each difference",
+              "Ask your school's international office how to fix it"
+            ]
+          },
+          "words": [],
+          "facts": []
+        },
+        {
+          "key": "precheck",
+          "icon": "stamp",
+          "when": {
+            "field": "hasPack",
+            "eq": true
+          },
+          "where": {
+            "label": "Cachet Pre-Flight Check",
+            "kind": "online"
+          },
+          "title": {
+            "guided": "Check your papers first",
+            "standard": "Run the Pre-Flight Check before you send"
+          },
+          "why": {
+            "guided": "Catch other problems before you send again.",
+            "standard": "Check the whole set against the list we use before you send it again."
+          },
+          "how": {
+            "guided": [
+              "Open the Pre-Flight Check",
+              "Add your documents",
+              "Fix what it shows"
+            ],
+            "standard": [
+              "Open the Pre-Flight Check for this step",
+              "Add your documents",
+              "Fix every item it flags, then send"
+            ]
+          },
+          "words": [],
+          "facts": []
+        },
+        {
+          "key": "resend",
+          "icon": "mail",
+          "where": "stalled",
+          "title": {
+            "guided": "Send it again",
+            "standard": "Send the new document"
+          },
+          "why": {
+            "guided": "Then the paused step can move again.",
+            "standard": "Send the corrected document through the same channel. The paused step then moves again."
+          },
+          "how": {
+            "guided": [
+              "Open the same website or office",
+              "Send the new document",
+              "Keep proof you sent it"
+            ],
+            "standard": [
+              "Use the same website, address or office as before",
+              "Send the corrected document",
+              "Keep a screenshot or receipt as proof"
+            ]
+          },
+          "words": [],
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "no-reply",
+      "kind": "no_reply",
+      "steps": [
+        {
+          "key": "inbox",
+          "icon": "mail",
+          "where": "stalled",
+          "title": {
+            "guided": "Check your messages",
+            "standard": "Check your account messages and spam"
+          },
+          "why": {
+            "guided": "The answer may already be waiting.",
+            "standard": "Offices often answer inside your online account, not by email. Look there and in your spam folder."
+          },
+          "how": {
+            "guided": [
+              "Open your online account",
+              "Look at messages",
+              "Check your spam folder"
+            ],
+            "standard": [
+              "Open your online account for this service",
+              "Read the messages and the file status",
+              "Check your email spam folder"
+            ]
+          },
+          "words": [],
+          "facts": []
+        },
+        {
+          "key": "ask",
+          "icon": "phone",
+          "where": "stalled",
+          "title": {
+            "guided": "Ask them where it is",
+            "standard": "Ask through the official contact channel"
+          },
+          "why": {
+            "guided": "A short message can unblock a file.",
+            "standard": "Use the official contact form or phone line and give your file number."
+          },
+          "how": {
+            "guided": [
+              "Find the official contact page",
+              "Give your file number",
+              "Ask what is missing"
+            ],
+            "standard": [
+              "Use the contact form or phone number on the official site",
+              "Give your file or application number",
+              "Ask what is missing and note the answer"
+            ]
+          },
+          "words": [],
+          "facts": []
+        },
+        {
+          "key": "school",
+          "icon": "people",
+          "where": {
+            "label": "Your school's international office",
+            "kind": "in_person"
+          },
+          "title": {
+            "guided": "Ask your school for help",
+            "standard": "Ask your school's international office"
+          },
+          "why": {
+            "guided": "They know the usual delays and contacts.",
+            "standard": "International offices often have a direct contact for stuck files."
+          },
+          "how": {
+            "guided": [
+              "Visit the international office",
+              "Explain what is stuck",
+              "Ask who to contact"
+            ],
+            "standard": [
+              "Visit or email your school's international office",
+              "Explain which step is stuck and since when",
+              "Ask whether they have a direct contact"
+            ]
+          },
+          "words": [],
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "more-docs",
+      "kind": "asked_more_docs",
+      "steps": [
+        {
+          "key": "read",
+          "icon": "mail",
+          "where": {
+            "label": "Cachet Letter Scanner",
+            "kind": "online"
+          },
+          "title": {
+            "guided": "Read what they ask for",
+            "standard": "Read exactly what they ask for"
+          },
+          "why": {
+            "guided": "Know the list before you gather papers.",
+            "standard": "Make a list of each document they ask for before you start."
+          },
+          "how": {
+            "guided": [
+              "Open their message or letter",
+              "Use the Letter Scanner",
+              "Write the list down"
+            ],
+            "standard": [
+              "Open their message or letter",
+              "Use the Letter Scanner for a plain summary",
+              "Write down each document they ask for"
+            ]
+          },
+          "words": [],
+          "facts": []
+        },
+        {
+          "key": "gather",
+          "icon": "folder",
+          "where": "stalled",
+          "title": {
+            "guided": "Gather the documents",
+            "standard": "Gather each document on the list"
+          },
+          "why": {
+            "guided": "One folder makes sending easier.",
+            "standard": "Put each requested document in one folder, scanned clearly."
+          },
+          "how": {
+            "guided": [
+              "Find each document",
+              "Scan each one clearly",
+              "Put them in one folder"
+            ],
+            "standard": [
+              "Find or request each document on the list",
+              "Scan each one clearly",
+              "Keep them together in one folder"
+            ]
+          },
+          "words": [],
+          "facts": []
+        },
+        {
+          "key": "resend",
+          "icon": "mail",
+          "where": "stalled",
+          "title": {
+            "guided": "Send it again",
+            "standard": "Send the new document"
+          },
+          "why": {
+            "guided": "Then the paused step can move again.",
+            "standard": "Send the corrected document through the same channel. The paused step then moves again."
+          },
+          "how": {
+            "guided": [
+              "Open the same website or office",
+              "Send the new document",
+              "Keep proof you sent it"
+            ],
+            "standard": [
+              "Use the same website, address or office as before",
+              "Send the corrected document",
+              "Keep a screenshot or receipt as proof"
+            ]
+          },
+          "words": [],
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "missed",
+      "kind": "appointment_missed",
+      "steps": [
+        {
+          "key": "rebook",
+          "icon": "calendar",
+          "where": "stalled",
+          "title": {
+            "guided": "Book a new appointment",
+            "standard": "Book a new appointment"
+          },
+          "why": {
+            "guided": "A missed slot can usually be booked again.",
+            "standard": "Most offices let you book again online. Do it soon."
+          },
+          "how": {
+            "guided": [
+              "Open the booking page",
+              "Pick the first free slot",
+              "Save the confirmation"
+            ],
+            "standard": [
+              "Open the same booking page",
+              "Take the first slot that works",
+              "Save the confirmation email or screenshot"
+            ]
+          },
+          "words": [],
+          "facts": []
+        },
+        {
+          "key": "proof",
+          "icon": "folder",
+          "where": "stalled",
+          "title": {
+            "guided": "Keep proof of the new date",
+            "standard": "Keep proof of the new date"
+          },
+          "why": {
+            "guided": "Proof helps if someone asks later.",
+            "standard": "Keep the confirmation with your papers."
+          },
+          "how": {
+            "guided": [
+              "Save the confirmation",
+              "Add it to your folder",
+              "Set a reminder"
+            ],
+            "standard": [
+              "Save the confirmation",
+              "Add it to your paper folder",
+              "Set a reminder the day before"
+            ]
+          },
+          "words": [],
+          "facts": []
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "kind": "other",
+      "steps": [
+        {
+          "key": "note",
+          "icon": "question",
+          "where": "stalled",
+          "title": {
+            "guided": "Write down what happened",
+            "standard": "Write down what happened"
+          },
+          "why": {
+            "guided": "A clear note helps a person help you.",
+            "standard": "Write the date, the office and what they said. It helps anyone who helps you."
+          },
+          "how": {
+            "guided": [
+              "Write the date",
+              "Write what they said",
+              "Keep any letter"
+            ],
+            "standard": [
+              "Write the date and the office",
+              "Write what they said or wrote",
+              "Keep any letter or message"
+            ]
+          },
+          "words": [],
+          "facts": []
+        },
+        {
+          "key": "person",
+          "icon": "hand-off",
+          "where": {
+            "label": "Your school's international office",
+            "kind": "in_person"
+          },
+          "title": {
+            "guided": "Ask a person for help",
+            "standard": "Ask a person for help"
+          },
+          "why": {
+            "guided": "Some problems need a person.",
+            "standard": "Your school's international office can look at your situation."
+          },
+          "how": {
+            "guided": [
+              "Visit the international office",
+              "Bring your note",
+              "Bring your papers"
+            ],
+            "standard": [
+              "Visit your school's international office",
+              "Bring your note and the documents",
+              "Ask what to do next"
+            ]
+          },
+          "words": [],
+          "facts": []
+        }
+      ]
+    }
+  ]
+}

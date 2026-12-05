@@ -1,0 +1,446 @@
+{
+  "about": "Language of birth and civil status certificates by country, used to decide whether a sworn translation step is shown. Values are a first research pass and must be re-checked country by country.",
+  "sourceUrl": "https://www.service-public.gouv.fr",
+  "checkedOn": "2026-12-05",
+  "checkedBy": "research pass, unreviewed",
+  "confidence": "toVerify",
+  "countries": {
+    "AF": {
+      "civilDocLanguages": [
+        "ps",
+        "fa"
+      ],
+      "frenchVersion": "no"
+    },
+    "AR": {
+      "civilDocLanguages": [
+        "es"
+      ],
+      "frenchVersion": "no"
+    },
+    "BD": {
+      "civilDocLanguages": [
+        "bn"
+      ],
+      "frenchVersion": "no"
+    },
+    "BF": {
+      "civilDocLanguages": [
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "BI": {
+      "civilDocLanguages": [
+        "fr",
+        "rn"
+      ],
+      "frenchVersion": "usual"
+    },
+    "BJ": {
+      "civilDocLanguages": [
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "BR": {
+      "civilDocLanguages": [
+        "pt"
+      ],
+      "frenchVersion": "no"
+    },
+    "CA": {
+      "civilDocLanguages": [
+        "en",
+        "fr"
+      ],
+      "frenchVersion": "depends",
+      "note": "Quebec issues certificates in French; other provinces usually in English."
+    },
+    "CD": {
+      "civilDocLanguages": [
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "CF": {
+      "civilDocLanguages": [
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "CG": {
+      "civilDocLanguages": [
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "CI": {
+      "civilDocLanguages": [
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "CL": {
+      "civilDocLanguages": [
+        "es"
+      ],
+      "frenchVersion": "no"
+    },
+    "CM": {
+      "civilDocLanguages": [
+        "fr",
+        "en"
+      ],
+      "frenchVersion": "depends",
+      "note": "Depends on the region or registry that issued the certificate."
+    },
+    "CN": {
+      "civilDocLanguages": [
+        "zh"
+      ],
+      "frenchVersion": "no"
+    },
+    "CO": {
+      "civilDocLanguages": [
+        "es"
+      ],
+      "frenchVersion": "no"
+    },
+    "DJ": {
+      "civilDocLanguages": [
+        "fr",
+        "ar"
+      ],
+      "frenchVersion": "usual"
+    },
+    "DZ": {
+      "civilDocLanguages": [
+        "ar",
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "EG": {
+      "civilDocLanguages": [
+        "ar"
+      ],
+      "frenchVersion": "no"
+    },
+    "ET": {
+      "civilDocLanguages": [
+        "am"
+      ],
+      "frenchVersion": "no"
+    },
+    "GA": {
+      "civilDocLanguages": [
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "GH": {
+      "civilDocLanguages": [
+        "en"
+      ],
+      "frenchVersion": "no"
+    },
+    "GN": {
+      "civilDocLanguages": [
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "HT": {
+      "civilDocLanguages": [
+        "fr",
+        "ht"
+      ],
+      "frenchVersion": "usual"
+    },
+    "ID": {
+      "civilDocLanguages": [
+        "id"
+      ],
+      "frenchVersion": "no"
+    },
+    "IN": {
+      "civilDocLanguages": [
+        "en",
+        "hi"
+      ],
+      "frenchVersion": "no"
+    },
+    "IQ": {
+      "civilDocLanguages": [
+        "ar"
+      ],
+      "frenchVersion": "no"
+    },
+    "IR": {
+      "civilDocLanguages": [
+        "fa"
+      ],
+      "frenchVersion": "no"
+    },
+    "JO": {
+      "civilDocLanguages": [
+        "ar"
+      ],
+      "frenchVersion": "no"
+    },
+    "JP": {
+      "civilDocLanguages": [
+        "ja"
+      ],
+      "frenchVersion": "no"
+    },
+    "KE": {
+      "civilDocLanguages": [
+        "en"
+      ],
+      "frenchVersion": "no"
+    },
+    "KM": {
+      "civilDocLanguages": [
+        "fr",
+        "ar"
+      ],
+      "frenchVersion": "usual"
+    },
+    "KR": {
+      "civilDocLanguages": [
+        "ko"
+      ],
+      "frenchVersion": "no"
+    },
+    "LB": {
+      "civilDocLanguages": [
+        "ar",
+        "fr"
+      ],
+      "frenchVersion": "on_request",
+      "note": "A French-language version is usually available on request at the civil registry."
+    },
+    "LK": {
+      "civilDocLanguages": [
+        "si",
+        "ta",
+        "en"
+      ],
+      "frenchVersion": "no"
+    },
+    "LY": {
+      "civilDocLanguages": [
+        "ar"
+      ],
+      "frenchVersion": "no"
+    },
+    "MA": {
+      "civilDocLanguages": [
+        "ar",
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "MG": {
+      "civilDocLanguages": [
+        "mg",
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "ML": {
+      "civilDocLanguages": [
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "MR": {
+      "civilDocLanguages": [
+        "ar",
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "MX": {
+      "civilDocLanguages": [
+        "es"
+      ],
+      "frenchVersion": "no"
+    },
+    "NE": {
+      "civilDocLanguages": [
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "NG": {
+      "civilDocLanguages": [
+        "en"
+      ],
+      "frenchVersion": "no"
+    },
+    "NP": {
+      "civilDocLanguages": [
+        "ne"
+      ],
+      "frenchVersion": "no"
+    },
+    "PE": {
+      "civilDocLanguages": [
+        "es"
+      ],
+      "frenchVersion": "no"
+    },
+    "PH": {
+      "civilDocLanguages": [
+        "en"
+      ],
+      "frenchVersion": "no"
+    },
+    "PK": {
+      "civilDocLanguages": [
+        "en",
+        "ur"
+      ],
+      "frenchVersion": "no"
+    },
+    "RU": {
+      "civilDocLanguages": [
+        "ru"
+      ],
+      "frenchVersion": "no"
+    },
+    "RW": {
+      "civilDocLanguages": [
+        "rw",
+        "fr",
+        "en"
+      ],
+      "frenchVersion": "depends",
+      "note": "Depends on the region or registry that issued the certificate."
+    },
+    "SA": {
+      "civilDocLanguages": [
+        "ar"
+      ],
+      "frenchVersion": "no"
+    },
+    "SD": {
+      "civilDocLanguages": [
+        "ar"
+      ],
+      "frenchVersion": "no"
+    },
+    "SN": {
+      "civilDocLanguages": [
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "SY": {
+      "civilDocLanguages": [
+        "ar"
+      ],
+      "frenchVersion": "no"
+    },
+    "TD": {
+      "civilDocLanguages": [
+        "fr",
+        "ar"
+      ],
+      "frenchVersion": "usual"
+    },
+    "TG": {
+      "civilDocLanguages": [
+        "fr"
+      ],
+      "frenchVersion": "usual"
+    },
+    "TH": {
+      "civilDocLanguages": [
+        "th"
+      ],
+      "frenchVersion": "no"
+    },
+    "TN": {
+      "civilDocLanguages": [
+        "ar",
+        "fr"
+      ],
+      "frenchVersion": "on_request",
+      "note": "A French-language version is usually available on request at the civil registry."
+    },
+    "TR": {
+      "civilDocLanguages": [
+        "tr"
+      ],
+      "frenchVersion": "no"
+    },
+    "TZ": {
+      "civilDocLanguages": [
+        "sw",
+        "en"
+      ],
+      "frenchVersion": "no"
+    },
+    "UA": {
+      "civilDocLanguages": [
+        "uk"
+      ],
+      "frenchVersion": "no"
+    },
+    "UG": {
+      "civilDocLanguages": [
+        "en"
+      ],
+      "frenchVersion": "no"
+    },
+    "US": {
+      "civilDocLanguages": [
+        "en"
+      ],
+      "frenchVersion": "no"
+    },
+    "VE": {
+      "civilDocLanguages": [
+        "es"
+      ],
+      "frenchVersion": "no"
+    },
+    "VN": {
+      "civilDocLanguages": [
+        "vi"
+      ],
+      "frenchVersion": "no"
+    },
+    "VU": {
+      "civilDocLanguages": [
+        "bi",
+        "fr",
+        "en"
+      ],
+      "frenchVersion": "depends",
+      "note": "Depends on the region or registry that issued the certificate."
+    },
+    "ZA": {
+      "civilDocLanguages": [
+        "en"
+      ],
+      "frenchVersion": "no"
+    },
+    "ZM": {
+      "civilDocLanguages": [
+        "en"
+      ],
+      "frenchVersion": "no"
+    },
+    "ZW": {
+      "civilDocLanguages": [
+        "en"
+      ],
+      "frenchVersion": "no"
+    }
+  }
+}

@@ -45,6 +45,9 @@ Rehearse a date with `?today=YYYY-MM-DD` on any app page.
 | Rule engine and verdicts | Real, deterministic (`src/lib/engine`) |
 | Words lookup and Ghana pack | Real content, marked draft until a person from Ghana reviews it |
 | Red-flag scan on letters | Real, keyword rules (`src/lib/safety/redflags.ts`) |
+| Rerouting after a problem | Real, deterministic (`src/lib/replan.ts`, `content/playbooks.json`). The problem is read by Gemini on the paid tier with consent, otherwise by keyword rules on the device (`src/lib/situation.ts`) |
+| Country rules for civil documents | Research draft, marked to check (`content/countries/documents.json`) |
+| Recommendations | Real, deterministic (`src/lib/insights.ts`) |
 | Document and letter reading | Gemini, server-side only. In `DEMO_MODE` the 13 fictional samples are served from `content/cache/demo.json` by SHA-256 hash |
 | Real uploads | Off on the free tier (`AI_TIER=free`): samples only. `AI_TIER=paid` plus a consent sheet enables real files |
 | Facts (amounts, deadlines) | `content/facts.json`, each with source, date and confidence. Facts marked `toVerify` show no figure |
@@ -120,7 +123,14 @@ Choices made where the brief left room. The simpler option was taken each time.
 - Rate counters fail open to in-memory counters if the database is unreachable, so a database outage does not take the app down.
 - The visual theme moved to bleu, blanc, rouge. Cachet is not a government service, so it never uses the Marianne block, the "République française" mark or official logos.
 - Points (XP), levels and the daily streak are a UI device only, derived on the device: 50 per done step, 100 per check with no blocking issue, a level every 250. They never stand for an official status.
-- The Path is a Duolingo-style trail: a step with unmet dependencies shows a lock but can still be opened.
+- The Path follows a lesson-map layout: phase sections with a centred title and a fold button, nodes alternating around the centre with a card on the outer side, dashed curves between them. On a phone the nodes zigzag on the left and the cards line up on the right. A step with unmet dependencies shows a lock but can still be opened.
+- Step images are original SVG scenes (`StepArt`), not photos: photos would need licences and loading from a third party, which rule 4 forbids. A self-hosted image per step can replace them later.
+- Country document rules (`content/countries/documents.json`) say whether a country's civil certificates usually exist in French. They come from a research pass and are marked `toVerify`; the UI says so. Only `usual` and `on_request` count as "in French"; `depends` counts as unknown, so no step is removed for it.
+- The sworn-translation step (`s03t-translate`) appears only when the country rules say certificates are not in French. Unknown countries keep the birth-certificate step as it was and see no translation step; the rejection detour covers them if a translation is asked for.
+- Reported problems ("Something went wrong?") become Issues stored on the device. The AI, or the on-device keyword reader, only fills fixed fields (step, what happened, document, reason). Recovery steps come from `content/playbooks.json`, chosen by fixed conditions. The person can change every field before the plan changes.
+- The AI reads a problem description only on the paid tier, after the person accepted the upload consent. Otherwise, and in demo mode, the on-device reader runs. A red-flag word stops the flow and hands off to a person, whichever reader ran; the AI can add a stop, never remove one.
+- Detour steps take the urgency of the step they unblock but get no date of their own. A ready detour step comes before other steps of the same urgency.
+- Recommendations ("Cachet noticed") are fixed rules over the plan and the profile. Each shows why it appears. They never show an amount or a date that is not already on a step.
 
 ## Open items
 
@@ -128,3 +138,5 @@ Choices made where the brief left room. The simpler option was taken each time.
 - The Ghana pack and the glossary are drafts: they need review by a person from Ghana and a French admin specialist.
 - Real-upload flow (paid tier) is wired but not tested against live Gemini in this branch.
 - French content translation of journey steps.
+- Country document rules need review by a person who knows each country's civil registry.
+- Playbook steps are drafts: an advisor should review them.
