@@ -26,9 +26,23 @@ export function checkOrigin(headers: Headers, env: Env): GuardError | null {
   const referer = headers.get("referer") ?? "";
   const allowed = (env.ALLOWED_ORIGIN ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   const isLocal = (u: string) => /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/.test(u);
-  const ok = (u: string) => !!u && (allowed.some((a) => u === a || u.startsWith(a + "/")) || (env.NODE_ENV !== "production" && isLocal(u)));
+  // Same origin as the request itself (covers preview deployments, whose
+  // addresses change). A page on another site cannot set this host.
+  const host = headers.get("x-forwarded-host") ?? headers.get("host") ?? "";
+  const sameHost = (u: string) => {
+    if (!host) return false;
+    try {
+      const url = new URL(u);
+      return url.host === host && (url.protocol === "https:" || env.NODE_ENV !== "production");
+    } catch {
+      return false;
+    }
+  };
+  const ok = (u: string) => !!u && (allowed.some((a) => u === a || u.startsWith(a + "/")) || sameHost(u) || (env.NODE_ENV !== "production" && isLocal(u)));
   if (ok(origin) && (!referer || ok(referer))) return null;
   if (!origin && ok(referer)) return null;
+  // Browsers mark their own same-origin GETs; another site cannot set this header.
+  if (!origin && !referer && headers.get("sec-fetch-site") === "same-origin") return null;
   return { status: 403, code: "FORBIDDEN_ORIGIN", message: "This request did not come from this site." };
 }
 

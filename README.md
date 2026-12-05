@@ -75,6 +75,24 @@ npm run db:migrate     # applies prisma/migrations
 
 Migrations use the direct (non-pooled) URL; `prisma.config.ts` derives it from `DATABASE_URL` by dropping `-pooler`, or reads `DIRECT_URL`. All credentials are read on the server only.
 
+## Deploy on Vercel
+
+The live demo is the Vercel project `cachet-demo`. It builds with the default Next.js settings (`npm run build` runs `prisma generate` first; no database is needed to build).
+
+| Variable | Needed | Value for the public demo |
+| --- | --- | --- |
+| `DEMO_MODE` | yes | `true`: the fictional samples are served from the cache, no AI key needed |
+| `AI_TIER` | yes | `free`: samples only. `paid` plus `GEMINI_API_KEY` and `AI_MODEL` enables real uploads after consent |
+| `DAILY_REQUEST_CAP` | no | `300` |
+| `ALLOWED_ORIGIN` | no | Extra origins allowed to call the API, comma-separated. The site's own address is always allowed, so preview deployments work without it |
+| `DATABASE_URL`, `COUNTER_SALT` | no | Shared rate counters in Neon. Without them, counters are kept in memory per instance |
+| `AWS_*` | no | Neon Object Storage for Move to another device. Without them that section says it is not available |
+| `HEALTH_TOKEN` | no | Lets `/api/health` answer in production |
+
+Steps: import the repository in Vercel (or run `vercel deploy --prod` from this folder), set the variables above, deploy. `.vercelignore` keeps local env files out of uploads.
+
+What the deployment sends: a Content Security Policy that allows only this site's own scripts, styles, fonts, images and connections; no framing; no referrer to other sites; `no-store` on every API answer.
+
 ## Privacy
 
 No accounts, no analytics, no third-party scripts, no cookies. Everything you enter stays in `localStorage` on your device (key `cachet`), with export, import and erase on the Me page. The server database holds only request counters (keyed by a salted hash of the IP, deleted after two days) and, if someone uses Move to another device, a pointer to a backup their browser encrypted with their passphrase. The server never sees the passphrase. Backups expire after 30 days and can be deleted at once. Fonts are self-hosted at build time. Uploaded files are only sent to the AI service when a real upload is enabled and you consent; the server does not log request bodies.
@@ -130,6 +148,12 @@ Choices made where the brief left room. The simpler option was taken each time.
 - Reported problems ("Something went wrong?") become Issues stored on the device. The AI, or the on-device keyword reader, only fills fixed fields (step, what happened, document, reason). Recovery steps come from `content/playbooks.json`, chosen by fixed conditions. The person can change every field before the plan changes.
 - The AI reads a problem description only on the paid tier, after the person accepted the upload consent. Otherwise, and in demo mode, the on-device reader runs. A red-flag word stops the flow and hands off to a person, whichever reader ran; the AI can add a stop, never remove one.
 - Detour steps take the urgency of the step they unblock but get no date of their own. A ready detour step comes before other steps of the same urgency.
+- MVP hardening pass: the brief for it named a goal and checks but its list of steps did not come through, so the pass chose its own: error and 404 screens, security headers, an accessibility scan, content integrity tests, deploy fixes.
+- Error screens never show the error text, which could contain personal data. They say the plan is still saved and offer to try again.
+- The Content Security Policy has no nonces, so static pages stay static; inline scripts are allowed and everything else is same-origin only (the "Without nonces" option in the Next.js guide).
+- The API accepts a request whose origin is the site's own host, so Vercel preview deployments work without listing each address. Same-origin GETs, which carry no Origin header, are accepted on the browser's `Sec-Fetch-Site: same-origin`.
+- `Referrer-Policy: same-origin`: official sites linked from Cachet receive no referrer.
+- `/app/` and `/api/` are excluded from search engines; the app holds nothing to index.
 - Recommendations ("Cachet noticed") are fixed rules over the plan and the profile. Each shows why it appears. They never show an amount or a date that is not already on a step.
 
 ## Open items
