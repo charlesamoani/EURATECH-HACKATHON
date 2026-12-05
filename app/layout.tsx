@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque } from "next/font/google";
 import { brand } from "@/config/brand";
 import { HtmlSettings } from "@/components/HtmlSettings";
+import { DemoProvider } from "@/components/Demo";
 import "./globals.css";
 
 // Downloaded at build time and self-hosted by next/font: no runtime font requests.
@@ -27,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" dir="ltr" className={`${display.variable} ${body.variable}`}>
       <body className="min-h-dvh">
         <HtmlSettings />
-        {children}
+        <DemoProvider demo={process.env.DEMO_MODE === "true"}>{children}</DemoProvider>
       </body>
     </html>
   );
