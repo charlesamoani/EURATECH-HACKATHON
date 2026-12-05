@@ -5,9 +5,9 @@ import { Logo } from "./Logo";
 
 export function Disclaimer({ dark = false }: { dark?: boolean }) {
   const t = useT();
-  const link = dark ? "text-encre-clair hover:text-white" : "text-encre hover:underline";
+  const link = dark ? "text-on-dark-soft hover:text-white" : "text-encre hover:underline";
   return (
-    <footer className={dark ? "bg-nuit text-white/80" : "border-t border-brume bg-white text-graphite"}>
+    <footer className={dark ? "bg-ink text-white/80" : "border-t border-rule bg-white text-ink-soft"}>
       <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-8 sm:px-8">
         <p className="max-w-3xl text-[15px] leading-relaxed">{t("footer.disclaimer")}</p>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">

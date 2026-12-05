@@ -99,7 +99,7 @@ export function TermLink({ termId, text }: { termId: string; text: string }) {
         aria-label={t("words.explainterm", { term: text })}
         data-testid="term-link"
         data-term={termId}
-        className="inline rounded-sm px-0.5 font-[inherit] text-[inherit] underline decoration-encre decoration-dotted decoration-2 underline-offset-4 hover:bg-brume/70 focus-visible:outline-2 focus-visible:outline-encre"
+        className="inline rounded-sm px-0.5 font-[inherit] text-[inherit] underline decoration-encre decoration-dotted decoration-2 underline-offset-4 hover:bg-grid-line/70 focus-visible:outline-2 focus-visible:outline-encre"
       >
         {text}
       </button>
@@ -113,7 +113,7 @@ export function TermLink({ termId, text }: { termId: string; text: string }) {
             aria-label={term.fr}
             data-testid="term-popover"
             style={{ position: "fixed", top: pos.top, bottom: pos.bottom, left: pos.left, width: pos.width }}
-            className="anim-rise z-50 rounded-[var(--radius-card)] border border-brume bg-white p-4 text-left text-graphite shadow-[0_16px_40px_-16px_rgba(14,16,51,.45)]"
+            className="anim-rise z-50 rounded-[var(--radius-card)] border border-rule bg-white p-4 text-left text-ink-soft shadow-[0_16px_40px_-16px_rgba(14,16,51,.45)]"
           >
             <TermCard termId={termId} onClose={() => setOpen(false)} />
           </div>,
@@ -134,13 +134,13 @@ function TermCard({ termId, onClose }: { termId: string; onClose: () => void }) 
     <>
       <div className="flex items-start justify-between gap-3">
         <StampChip className="text-lg">{term.fr}</StampChip>
-        <button type="button" onClick={onClose} className="-m-2 grid size-9 shrink-0 place-items-center rounded-full hover:bg-papier" aria-label={t("words.close")}>
+        <button type="button" onClick={onClose} className="-m-2 grid size-9 shrink-0 place-items-center rounded-sm hover:bg-paper" aria-label={t("words.close")}>
           <X size={16} aria-hidden />
         </button>
       </div>
-      <p className="mt-3 text-[15px] text-nuit">{pickCopy(term.plain, mode)}</p>
+      <p className="mt-3 text-[15px] text-ink">{pickCopy(term.plain, mode)}</p>
       <TermExample term={term} className="mt-3 text-[14px]" />
-      <p className={cn("mt-3 text-[14px]", res.kind === "equivalent" ? "text-nuit" : "text-graphite")} data-testid="term-country">
+      <p className={cn("mt-3 text-[14px]", res.kind === "equivalent" ? "text-ink" : "text-ink-soft")} data-testid="term-country">
         {res.kind === "equivalent" ? (
           <>
             {t("words.closest", { country: countryName(country, lang) })}:{" "}
@@ -163,12 +163,12 @@ function TermCard({ termId, onClose }: { termId: string; onClose: () => void }) 
 export function TermExample({ term, className }: { term: GlossaryTerm; className?: string }) {
   const t = useT();
   return (
-    <div className={cn("rounded-lg bg-papier px-3 py-2", className)} data-testid="term-example">
-      <p className="text-[12px] font-bold uppercase tracking-wide text-none">{t("words.example")}</p>
-      <p lang="fr" className="mt-0.5 italic text-nuit">
+    <div className={cn("rounded-lg bg-paper px-3 py-2", className)} data-testid="term-example">
+      <p className="text-[12px] font-bold text-ink-mute">{t("words.example")}</p>
+      <p lang="fr" className="mt-0.5 italic text-ink">
         {term.example.fr}
       </p>
-      <p className="mt-0.5 text-graphite">{term.example.en}</p>
+      <p className="mt-0.5 text-ink-soft">{term.example.en}</p>
     </div>
   );
 }

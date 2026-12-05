@@ -5,8 +5,8 @@ export function CountryBadge({ code, className, dark }: { code: string; classNam
   return (
     <span
       className={cn(
-        "inline-grid h-7 min-w-9 place-items-center rounded-md px-1 font-display text-[13px] font-extrabold tracking-wider",
-        dark ? "bg-white/10 text-encre-clair" : "bg-brume text-nuit",
+        "inline-grid h-7 min-w-9 place-items-center rounded-md px-1 font-display text-[13px] font-extrabold",
+        dark ? "bg-white/10 text-on-dark-soft" : "bg-grid-line text-ink",
         className,
       )}
       aria-hidden

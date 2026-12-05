@@ -24,7 +24,7 @@ function Pill({ on, label, onClick }: { on: boolean; label: string; onClick: () 
       type="button"
       onClick={onClick}
       aria-pressed={on}
-      className={cn("min-h-11 rounded-full border-2 px-4 text-[15px] font-semibold", on ? "border-encre bg-encre text-white" : "border-brume bg-white text-nuit hover:border-encre-clair")}
+      className={cn("min-h-11 rounded-sm border-2 px-4 text-[15px] font-semibold", on ? "border-encre bg-encre text-white" : "border-rule bg-white text-ink hover:border-field-line")}
     >
       {label}
     </button>
@@ -41,18 +41,18 @@ function ProfilingCard() {
   if (profile.housing && profile.isMeansTestedScholar !== undefined && profile.resources && profile.frenchLevel) return null;
 
   return (
-    <section aria-labelledby="pp" className="anim-rise rounded-[var(--radius-card)] border border-brume bg-white p-5">
+    <section aria-labelledby="pp" className="anim-rise rounded-[var(--radius-card)] border border-rule bg-white p-5">
       <div className="flex items-start justify-between gap-3">
         <h2 id="pp" className="font-display text-xl font-bold">
           {t("today.profile.title")}
         </h2>
-        <button type="button" onClick={dismiss} className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-none hover:text-nuit">
+        <button type="button" onClick={dismiss} className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-ink-mute hover:text-ink">
           <X size={16} aria-hidden /> {t("today.profile.dismiss")}
         </button>
       </div>
       <div className="mt-4 space-y-4">
         <div>
-          <p className="font-semibold text-nuit">{t("today.housing")}</p>
+          <p className="font-semibold text-ink">{t("today.housing")}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {(["tenant", "crous", "hosted"] as const).map((h) => (
               <Pill key={h} on={profile.housing === h} label={t(`today.housing.${h}`)} onClick={() => patch({ housing: h })} />
@@ -60,7 +60,7 @@ function ProfilingCard() {
           </div>
         </div>
         <div>
-          <p className="font-semibold text-nuit">{t("today.scholar")}</p>
+          <p className="font-semibold text-ink">{t("today.scholar")}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             <Pill on={profile.isMeansTestedScholar === true} label={t("today.yes")} onClick={() => patch({ isMeansTestedScholar: true })} />
             <Pill on={profile.isMeansTestedScholar === false} label={t("today.no")} onClick={() => patch({ isMeansTestedScholar: false })} />
@@ -68,7 +68,7 @@ function ProfilingCard() {
           </div>
         </div>
         <div>
-          <p className="font-semibold text-nuit">{t("today.french")}</p>
+          <p className="font-semibold text-ink">{t("today.french")}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {(["beginner", "intermediate", "fluent"] as const).map((f) => (
               <Pill key={f} on={profile.frenchLevel === f} label={t(`today.french.${f}`)} onClick={() => patch({ frenchLevel: f })} />
@@ -76,7 +76,7 @@ function ProfilingCard() {
           </div>
         </div>
         <div>
-          <p className="font-semibold text-nuit">{t("today.resources")}</p>
+          <p className="font-semibold text-ink">{t("today.resources")}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {(["scholarship", "job", "sponsor", "own_funds"] as const).map((r) => (
               <Pill key={r} on={profile.resources === r} label={t(`today.res.${r}`)} onClick={() => patch({ resources: r })} />
@@ -108,11 +108,11 @@ export default function TodayPage() {
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="font-display text-3xl font-extrabold">{t("today.title")}</h1>
-            <p className="mt-1 text-graphite">{t("path.progress", { done: doneCount, total: steps.length })}</p>
+            <p className="mt-1 text-ink-soft">{t("path.progress", { done: doneCount, total: steps.length })}</p>
           </div>
           <ProgressRing value={doneCount} total={steps.length} size={56} stroke={6} />
         </header>
-        <ul className="overflow-hidden rounded-[var(--radius-card)] border border-brume bg-white">
+        <ul className="overflow-hidden rounded-[var(--radius-card)] border border-rule bg-white">
           {steps.map((s) => (
             <StepRow key={s.id} step={s} defaultOpen={s.id === next?.id} />
           ))}
@@ -129,25 +129,25 @@ export default function TodayPage() {
           <h1 className="mt-1 font-display text-3xl font-extrabold sm:text-4xl">{t("today.title")}</h1>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-right text-sm text-graphite">{t("path.progress", { done: doneCount, total: steps.length })}</span>
+          <span className="text-right text-sm text-ink-soft">{t("path.progress", { done: doneCount, total: steps.length })}</span>
           <ProgressRing value={doneCount} total={steps.length} size={56} stroke={6} />
         </div>
       </header>
 
       {/* Next step: the one large element */}
       {next ? (
-        <section aria-labelledby="next-title" className="guilloche relative overflow-hidden rounded-2xl bg-nuit text-white shadow-[0_30px_60px_-30px_rgba(14,16,51,.7)]">
+        <section aria-labelledby="next-title" className="relative overflow-hidden rounded-2xl bg-ink text-white shadow-[0_30px_60px_-30px_rgba(14,16,51,.7)]">
           <div className="grid grid-cols-1 gap-6 p-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-8">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-encre-clair">{t("today.next")}</span>
+                <span className="rounded-sm bg-white/10 px-3 py-1 text-xs font-bold text-on-dark-soft">{t("today.next")}</span>
                 <DueChip dueDate={next.dueDate} urgency={next.urgency} />
               </div>
               <h2 id="next-title" className="mt-4 font-display text-3xl font-extrabold leading-tight text-white sm:text-[2.6rem]">
                 {pickCopy(next.title, mode)}
               </h2>
               <p className="mt-3 max-w-xl text-lg text-white/80">{pickCopy(next.why, mode)}</p>
-              {next.dueDate && <p className="mt-3 text-sm font-semibold text-encre-clair">{formatDate(next.dueDate)}</p>}
+              {next.dueDate && <p className="mt-3 text-sm font-semibold text-on-dark-soft">{formatDate(next.dueDate)}</p>}
               <div className="mt-6 flex flex-wrap gap-2">
                 <Link href={`/app/step/${next.id}`} className={buttonVariants({ variant: "dark", size: "lg" })}>
                   {t("today.start")} <ArrowRight size={18} aria-hidden />
@@ -160,14 +160,14 @@ export default function TodayPage() {
               </div>
             </div>
             <div className="hidden place-items-center sm:grid">
-              <div className="grid size-40 place-items-center rounded-full bg-white shadow-[0_0_0_10px_rgba(169,174,255,.15)]">
+              <div className="grid size-40 place-items-center rounded-sm bg-white shadow-[0_0_0_10px_rgba(169,174,255,.15)]">
                 <Pictogram name={next.icon} size={96} />
               </div>
             </div>
           </div>
         </section>
       ) : (
-        <p className="rounded-[var(--radius-card)] border border-brume bg-white p-6 text-lg text-graphite">{t("today.empty")}</p>
+        <p className="rounded-[var(--radius-card)] border border-rule bg-white p-6 text-lg text-ink-soft">{t("today.empty")}</p>
       )}
 
       <PathInThreeLines />
@@ -178,19 +178,19 @@ export default function TodayPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         {/* Deadlines */}
-        <section aria-labelledby="dl" className="rounded-[var(--radius-card)] border border-brume bg-white p-5 lg:col-span-3">
+        <section aria-labelledby="dl" className="rounded-[var(--radius-card)] border border-rule bg-white p-5 lg:col-span-3">
           <h2 id="dl" className="font-display text-xl font-bold">
             {t("today.deadlines")}
           </h2>
           {deadlines.length ? (
-            <ul className="mt-3 divide-y divide-brume">
+            <ul className="mt-3 divide-y divide-rule">
               {deadlines.map((d) => (
                 <li key={d.id}>
-                  <Link href={`/app/step/${d.id}`} className="-mx-2 flex min-h-14 items-center gap-3 rounded-lg px-2 py-2 hover:bg-papier">
+                  <Link href={`/app/step/${d.id}`} className="-mx-2 flex min-h-14 items-center gap-3 rounded-lg px-2 py-2 hover:bg-paper">
                     <Pictogram name={d.icon} size={32} className="shrink-0" />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-semibold text-nuit">{pickCopy(d.title, mode)}</span>
-                      <span className="text-sm text-graphite">{formatDate(d.dueDate!)}</span>
+                      <span className="block truncate font-semibold text-ink">{pickCopy(d.title, mode)}</span>
+                      <span className="text-sm text-ink-soft">{formatDate(d.dueDate!)}</span>
                     </span>
                     <DueChip dueDate={d.dueDate} urgency={d.urgency} />
                   </Link>
@@ -198,20 +198,20 @@ export default function TodayPage() {
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-graphite">{t("today.empty")}</p>
+            <p className="mt-3 text-ink-soft">{t("today.empty")}</p>
           )}
         </section>
 
         {/* Bring this */}
-        <section aria-labelledby="bring" className="rounded-[var(--radius-card)] border border-brume bg-white p-5 lg:col-span-2">
+        <section aria-labelledby="bring" className="rounded-[var(--radius-card)] border border-rule bg-white p-5 lg:col-span-2">
           <h2 id="bring" className="font-display text-xl font-bold">
             {t("today.bring")}
           </h2>
           {next?.bring.length ? (
             <ul className="mt-3 space-y-2">
               {next.bring.map((b) => (
-                <li key={b.label} className="flex items-center gap-3 text-nuit">
-                  <span className="grid size-6 place-items-center rounded-md bg-papier text-encre">
+                <li key={b.label} className="flex items-center gap-3 text-ink">
+                  <span className="grid size-6 place-items-center rounded-md bg-paper text-encre">
                     <Check size={14} strokeWidth={3} aria-hidden />
                   </span>
                   {b.label}
@@ -219,13 +219,13 @@ export default function TodayPage() {
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-graphite">—</p>
+            <p className="mt-3 text-ink-soft">—</p>
           )}
         </section>
       </div>
 
       {/* Stamps */}
-      <section aria-labelledby="stamps" className="rounded-[var(--radius-card)] border border-brume bg-white p-5">
+      <section aria-labelledby="stamps" className="rounded-[var(--radius-card)] border border-rule bg-white p-5">
         <div className="flex items-center justify-between">
           <h2 id="stamps" className="font-display text-xl font-bold">
             {t("today.stamps")}
@@ -243,7 +243,7 @@ export default function TodayPage() {
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {/* Words for this step */}
-        <section aria-labelledby="w" className="rounded-[var(--radius-card)] border border-brume bg-white p-5">
+        <section aria-labelledby="w" className="rounded-[var(--radius-card)] border border-rule bg-white p-5">
           <h2 id="w" className="font-display text-xl font-bold">
             {t("today.words")}
           </h2>
@@ -254,7 +254,7 @@ export default function TodayPage() {
               ))}
             </div>
           ) : (
-            <p className="mt-3 text-graphite">—</p>
+            <p className="mt-3 text-ink-soft">—</p>
           )}
           <Link href="/app/words" className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-encre hover:underline">
             {countryPacks[profile.nationality] ? t("words.closest", { country }) : t("nav.words")} <ArrowRight size={14} aria-hidden />
@@ -266,19 +266,19 @@ export default function TodayPage() {
             <h2 id="tools" className="sr-only">
               Tools
             </h2>
-            <Link href="/app/check/student_permit_renewal_lille" className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-brume bg-white p-5 hover:border-encre-clair">
+            <Link href="/app/check/student_permit_renewal_lille" className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-rule bg-white p-5 hover:border-field-line">
               <Pictogram name="folder" size={44} />
               <span className="flex-1">
-                <span className="block font-display text-lg font-bold text-nuit">{t("check.title")}</span>
-                <span className="text-sm text-graphite">{t("landing.row3.d")}</span>
+                <span className="block font-display text-lg font-bold text-ink">{t("check.title")}</span>
+                <span className="text-sm text-ink-soft">{t("landing.row3.d")}</span>
               </span>
               <ArrowRight size={18} className="text-encre transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
-            <Link href="/app/letter" className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-brume bg-white p-5 hover:border-encre-clair">
+            <Link href="/app/letter" className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-rule bg-white p-5 hover:border-field-line">
               <Pictogram name="mail" size={44} />
               <span className="flex-1">
-                <span className="block font-display text-lg font-bold text-nuit">{t("letter.title")}</span>
-                <span className="text-sm text-graphite">{t("letter.sub")}</span>
+                <span className="block font-display text-lg font-bold text-ink">{t("letter.title")}</span>
+                <span className="text-sm text-ink-soft">{t("letter.sub")}</span>
               </span>
               <Mail size={18} className="hidden" aria-hidden />
               <ArrowRight size={18} className="text-encre transition-transform group-hover:translate-x-1" aria-hidden />

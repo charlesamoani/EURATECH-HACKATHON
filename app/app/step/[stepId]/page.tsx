@@ -17,7 +17,7 @@ export default function StepPage({ params }: { params: Promise<{ stepId: string 
   if (!step)
     return (
       <div className="py-16 text-center">
-        <p className="text-lg text-graphite">{t("step.missing")}</p>
+        <p className="text-lg text-ink-soft">{t("step.missing")}</p>
         <Link href="/app/path" className="mt-4 inline-block font-semibold text-encre hover:underline">
           {t("nav.path")}
         </Link>
@@ -36,7 +36,7 @@ export default function StepPage({ params }: { params: Promise<{ stepId: string 
       ) : mode === "standard" ? (
         <StepCard step={step} />
       ) : (
-        <ul className="overflow-hidden rounded-[var(--radius-card)] border border-brume bg-white">
+        <ul className="overflow-hidden rounded-[var(--radius-card)] border border-rule bg-white">
           <StepRow step={step} defaultOpen />
         </ul>
       )}

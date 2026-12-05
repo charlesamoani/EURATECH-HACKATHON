@@ -6,7 +6,7 @@ import { Disclaimer } from "@/components/Disclaimer";
 
 export default function NotCovered() {
   return (
-    <div className="min-h-dvh bg-papier">
+    <div className="min-h-dvh bg-paper">
       <header className="mx-auto max-w-5xl px-5 py-5">
         <Link href="/">
           <Logo />

@@ -18,17 +18,17 @@ export function ConsentSheet({ onAccept, onSamples, onClose }: { onAccept: () =>
       ref={ref}
       onClose={onClose}
       aria-labelledby="consent-title"
-      className="m-0 mt-auto w-full max-w-none rounded-t-2xl bg-white p-0 backdrop:bg-nuit/60 sm:m-auto sm:max-w-lg sm:rounded-2xl"
+      className="m-0 mt-auto w-full max-w-none rounded-t-2xl bg-white p-0 backdrop:bg-ink/60 sm:m-auto sm:max-w-lg sm:rounded-2xl"
     >
       <div className="p-6 sm:p-8">
         <Pictogram name="shield" size={56} />
         <h2 id="consent-title" className="mt-3 font-display text-2xl font-extrabold">
           {t("consent.title")}
         </h2>
-        <ul className="mt-4 space-y-3 text-[16px] text-graphite">
+        <ul className="mt-4 space-y-3 text-[16px] text-ink-soft">
           {(["consent.what", "consent.who", "consent.keep", "consent.wrong"] as const).map((k) => (
             <li key={k} className="flex gap-3">
-              <span className="mt-2 size-2 shrink-0 rounded-full bg-encre" aria-hidden />
+              <span className="mt-2 size-2 shrink-0 rounded-sm bg-encre" aria-hidden />
               {t(k)}
             </li>
           ))}

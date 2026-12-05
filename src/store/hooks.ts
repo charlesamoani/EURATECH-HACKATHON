@@ -34,7 +34,7 @@ export function useToday(): string {
 }
 
 export function useLang(): Language {
-  return useAppStore((s) => s.profile?.language ?? "en");
+  return useAppStore((s) => s.profile?.language ?? s.uiLanguage ?? "en");
 }
 
 export function useT() {

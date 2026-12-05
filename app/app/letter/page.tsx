@@ -42,7 +42,7 @@ export default function LetterPage() {
   if (profile.journey === "refugee-first-steps")
     return (
       <div className="py-10">
-        <p className="mb-6 text-center text-lg text-graphite">{t("letter.refugee")}</p>
+        <p className="mb-6 text-center text-lg text-ink-soft">{t("letter.refugee")}</p>
         <HandOffBlock />
       </div>
     );
@@ -96,7 +96,7 @@ export default function LetterPage() {
     <div className="space-y-6">
       <header>
         <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{t("letter.title")}</h1>
-        <p className="mt-2 max-w-2xl text-lg text-graphite">{t("letter.sub")}</p>
+        <p className="mt-2 max-w-2xl text-lg text-ink-soft">{t("letter.sub")}</p>
       </header>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -107,22 +107,22 @@ export default function LetterPage() {
             onClick={() => runSample(s.file)}
             className={cn(
               "flex items-center gap-3 rounded-[var(--radius-card)] border-2 bg-white p-3 text-left transition hover:-translate-y-0.5",
-              file === s.file ? "border-encre" : "border-brume hover:border-encre-clair",
+              file === s.file ? "border-encre" : "border-rule hover:border-field-line",
             )}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/samples/${s.file}`} alt="" className="h-16 w-12 shrink-0 rounded border border-brume object-cover object-top" />
-            <span className="font-semibold text-nuit">{t(s.key)}</span>
+            <img src={`/samples/${s.file}`} alt="" className="h-16 w-12 shrink-0 rounded border border-rule object-cover object-top" />
+            <span className="font-semibold text-ink">{t(s.key)}</span>
           </button>
         ))}
         <button
           type="button"
           disabled={tier === "free"}
           onClick={() => (profile.consentedToUploadsOn ? inputRef.current?.click() : setConsent(true))}
-          className="flex items-center gap-3 rounded-[var(--radius-card)] border-2 border-dashed border-brume bg-white p-3 text-left font-semibold text-nuit disabled:opacity-50"
+          className="flex items-center gap-3 rounded-[var(--radius-card)] border-2 border-dashed border-rule bg-white p-3 text-left font-semibold text-ink disabled:opacity-50"
           title={tier === "free" ? t("check.testmode") : undefined}
         >
-          <span className="grid h-16 w-12 place-items-center rounded bg-papier">
+          <span className="grid h-16 w-12 place-items-center rounded bg-paper">
             <Upload size={20} className="text-encre" aria-hidden />
           </span>
           {t("check.upload")}
@@ -144,11 +144,11 @@ export default function LetterPage() {
       {tier === "free" && <p className="text-sm font-semibold text-warn">{t("check.testmode")}</p>}
 
       {busy && (
-        <div className="flex items-center gap-3 rounded-[var(--radius-card)] border border-brume bg-white p-6 text-graphite" aria-live="polite">
+        <div className="flex items-center gap-3 rounded-[var(--radius-card)] border border-rule bg-white p-6 text-ink-soft" aria-live="polite">
           <Loader2 className="animate-spin text-encre" aria-hidden /> {t("check.reading")}
         </div>
       )}
-      {error && <p className="rounded-[var(--radius-card)] bg-none-bg p-4 text-nuit">{error}</p>}
+      {error && <p className="rounded-[var(--radius-card)] bg-paper p-4 text-ink">{error}</p>}
 
       {result && a && (
         <div className="space-y-5" aria-live="polite">
@@ -162,30 +162,30 @@ export default function LetterPage() {
             </div>
           )}
 
-          <article className="anim-rise overflow-hidden rounded-2xl border border-brume bg-white">
-            <div className="grid gap-px bg-brume sm:grid-cols-2">
+          <article className="anim-rise overflow-hidden rounded-2xl border border-rule bg-white">
+            <div className="grid gap-px bg-grid-line sm:grid-cols-2">
               <div className="bg-white p-5">
-                <p className="text-sm font-semibold text-none">{t("letter.sender")}</p>
-                <p className="mt-1 font-display text-xl font-bold text-nuit">{a.sender}</p>
+                <p className="text-sm font-semibold text-ink-mute">{t("letter.sender")}</p>
+                <p className="mt-1 font-display text-xl font-bold text-ink">{a.sender}</p>
               </div>
               <div className="bg-white p-5">
-                <p className="text-sm font-semibold text-none">{t("letter.type")}</p>
-                <p className="mt-1 font-display text-xl font-bold text-nuit">{a.letterType}</p>
+                <p className="text-sm font-semibold text-ink-mute">{t("letter.type")}</p>
+                <p className="mt-1 font-display text-xl font-bold text-ink">{a.letterType}</p>
               </div>
             </div>
-            <div className="space-y-5 border-t border-brume p-5 sm:p-6">
+            <div className="space-y-5 border-t border-rule p-5 sm:p-6">
               <section>
-                <h2 className="text-sm font-bold uppercase tracking-wide text-none">{t("letter.summary")}</h2>
-                <p className="mt-2 text-xl leading-relaxed text-nuit">{a.summary}</p>
+                <h2 className="text-sm font-bold text-ink-mute">{t("letter.summary")}</h2>
+                <p className="mt-2 text-xl leading-relaxed text-ink">{a.summary}</p>
               </section>
               {a.actions.length > 0 && (
                 <section>
-                  <h2 className="text-sm font-bold uppercase tracking-wide text-none">{t("letter.actions")}</h2>
+                  <h2 className="text-sm font-bold text-ink-mute">{t("letter.actions")}</h2>
                   <ol className="mt-2 space-y-2">
                     {a.actions.map((x, i) => (
                       <li key={x} className="flex gap-3">
-                        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brume text-[13px] font-bold text-encre">{i + 1}</span>
-                        <span className="text-nuit">{x}</span>
+                        <span className="grid size-6 shrink-0 place-items-center rounded-sm bg-grid-line text-[13px] font-bold text-encre">{i + 1}</span>
+                        <span className="text-ink">{x}</span>
                       </li>
                     ))}
                   </ol>
@@ -193,14 +193,14 @@ export default function LetterPage() {
               )}
               {a.dates.length > 0 && (
                 <section>
-                  <h2 className="text-sm font-bold uppercase tracking-wide text-none">{t("letter.dates")}</h2>
+                  <h2 className="text-sm font-bold text-ink-mute">{t("letter.dates")}</h2>
                   <ul className="mt-2 space-y-2">
                     {a.dates.map((d) => (
-                      <li key={d.date + d.label} className="rounded-lg bg-papier p-3">
-                        <p className="flex items-center gap-2 font-semibold text-nuit">
+                      <li key={d.date + d.label} className="rounded-lg bg-paper p-3">
+                        <p className="flex items-center gap-2 font-semibold text-ink">
                           <CalendarClock size={18} className="text-encre" aria-hidden /> {d.label}: {formatDate(d.date)}
                         </p>
-                        <p className="mt-1 text-sm italic text-graphite" lang="fr">
+                        <p className="mt-1 text-sm italic text-ink-soft" lang="fr">
                           “{d.sourceSentence}”
                         </p>
                       </li>
@@ -210,19 +210,19 @@ export default function LetterPage() {
               )}
               {a.requestedDocuments.length > 0 && (
                 <section>
-                  <h2 className="text-sm font-bold uppercase tracking-wide text-none">{t("letter.docs")}</h2>
+                  <h2 className="text-sm font-bold text-ink-mute">{t("letter.docs")}</h2>
                   <ul className="mt-2 flex flex-wrap gap-2">
                     {a.requestedDocuments.map((d) => (
-                      <li key={d.label} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[15px]", d.docType === "other" ? "bg-none-bg text-nuit" : "bg-papier text-nuit")}>
+                      <li key={d.label} className={cn("inline-flex items-center gap-1.5 rounded-sm px-3 py-1 text-[15px]", d.docType === "other" ? "bg-paper text-ink" : "bg-paper text-ink")}>
                         <FileText size={14} aria-hidden /> {d.label}
-                        {d.docType === "other" && <span className="text-xs text-none">· {t("letter.cannotcheck")}</span>}
+                        {d.docType === "other" && <span className="text-xs text-ink-mute">· {t("letter.cannotcheck")}</span>}
                       </li>
                     ))}
                   </ul>
                 </section>
               )}
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-brume bg-papier/60 p-4 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule bg-paper/60 p-4 sm:px-6">
               {added ? (
                 <span className="inline-flex items-center gap-2 font-semibold text-ok">
                   <Check size={18} aria-hidden /> {t("letter.added")} ·{" "}
@@ -240,7 +240,7 @@ export default function LetterPage() {
 
           {result.draftReply && (
             <section className="anim-rise grid gap-4 lg:grid-cols-2">
-              <div className="rounded-2xl border border-brume bg-white p-5">
+              <div className="rounded-2xl border border-rule bg-white p-5">
                 <div className="flex items-center justify-between">
                   <h2 className="font-display text-lg font-bold">{t("letter.draft")}</h2>
                   <button
@@ -254,13 +254,13 @@ export default function LetterPage() {
                     {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />} Copy
                   </button>
                 </div>
-                <pre lang="fr" className="mt-3 whitespace-pre-wrap rounded-lg bg-papier p-4 font-sans text-[15px] leading-relaxed text-nuit">
+                <pre lang="fr" className="mt-3 whitespace-pre-wrap rounded-lg bg-paper p-4 font-sans text-[15px] leading-relaxed text-ink">
                   {result.draftReply.fr}
                 </pre>
               </div>
-              <div className="rounded-2xl border border-brume bg-white p-5">
+              <div className="rounded-2xl border border-rule bg-white p-5">
                 <h2 className="font-display text-lg font-bold">{t("letter.translation")}</h2>
-                <pre className="mt-3 whitespace-pre-wrap rounded-lg bg-papier p-4 font-sans text-[15px] leading-relaxed text-graphite">{result.draftReply.translation}</pre>
+                <pre className="mt-3 whitespace-pre-wrap rounded-lg bg-paper p-4 font-sans text-[15px] leading-relaxed text-ink-soft">{result.draftReply.translation}</pre>
               </div>
             </section>
           )}
@@ -268,9 +268,9 @@ export default function LetterPage() {
       )}
 
       {!result && !busy && (
-        <div className="grid place-items-center rounded-2xl border border-dashed border-brume bg-white/60 py-14 text-center">
+        <div className="grid place-items-center rounded-2xl border border-dashed border-rule bg-white/60 py-14 text-center">
           <Pictogram name="mail" size={72} />
-          <p className="mt-3 max-w-sm text-graphite">{t("letter.sub")}</p>
+          <p className="mt-3 max-w-sm text-ink-soft">{t("letter.sub")}</p>
         </div>
       )}
 

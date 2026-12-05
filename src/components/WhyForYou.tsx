@@ -32,7 +32,7 @@ function LineMeta({ line }: { line: WhyLine }) {
   const labels = useFieldLabels();
   const cited = line.facts.map((id) => facts.find((f) => f.id === id)).filter((f) => !!f);
   return (
-    <p className="mt-1 text-[13px] text-none">
+    <p className="mt-1 text-[13px] text-ink-mute">
       {t("personal.based", { fields: labels(line.fields) })}
       {cited.length > 0 && (
         <>
@@ -41,7 +41,7 @@ function LineMeta({ line }: { line: WhyLine }) {
           {cited.map((f, i) => (
             <span key={f.id}>
               {i > 0 && ", "}
-              <a href={f.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-brume underline-offset-2 hover:text-encre">
+              <a href={f.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-rule underline-offset-2 hover:text-encre">
                 {f.sourceLabel ?? f.id}
               </a>
             </span>
@@ -58,14 +58,14 @@ export function WhyForYou({ step, className }: { step: PlanStep; className?: str
   const lines = whyForStep(usePersonalLines(), step.id);
   if (!lines.length) return null;
   return (
-    <section className={cn("rounded-[var(--radius-card)] border border-brume bg-papier/60 p-4", className)} aria-label={t("personal.step")} data-testid="why-for-you">
-      <h3 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-graphite">
+    <section className={cn("rounded-[var(--radius-card)] border border-rule bg-paper/60 p-4", className)} aria-label={t("personal.step")} data-testid="why-for-you">
+      <h3 className="flex items-center gap-1.5 text-sm font-bold text-ink-soft">
         <UserRound size={15} aria-hidden /> {t("personal.step")}
       </h3>
       <ul className="mt-2 space-y-2">
         {lines.map((l) => (
           <li key={l.id}>
-            <p className="text-[15px] text-nuit">{l.text}</p>
+            <p className="text-[15px] text-ink">{l.text}</p>
             <LineMeta line={l} />
           </li>
         ))}
@@ -103,16 +103,16 @@ export function PathInThreeLines() {
   if (!top.length) return null;
   const shown = outcome && outcome.lines.length ? outcome.lines : top;
   return (
-    <section aria-labelledby="p3" className="rounded-[var(--radius-card)] border border-brume bg-white p-5" data-testid="path-in-3">
+    <section aria-labelledby="p3" className="rounded-[var(--radius-card)] border border-rule bg-white p-5" data-testid="path-in-3">
       <h2 id="p3" className="font-display text-xl font-bold">
         {t("personal.title")}
       </h2>
       <ol className="mt-3 space-y-3">
         {shown.map((l, i) => (
           <li key={l.id} className="flex gap-3">
-            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-encre font-display text-sm font-bold text-white">{i + 1}</span>
+            <span className="grid size-7 shrink-0 place-items-center rounded-sm bg-encre font-display text-sm font-bold text-white">{i + 1}</span>
             <div className="min-w-0">
-              <p className="text-[15px] text-nuit">{l.text}</p>
+              <p className="text-[15px] text-ink">{l.text}</p>
               <LineMeta line={l} />
             </div>
           </li>
@@ -124,7 +124,7 @@ export function PathInThreeLines() {
         </p>
       )}
       {outcome?.reason === "off" && (
-        <p role="status" className="mt-3 flex items-center gap-1.5 text-[13px] text-graphite" data-testid="ai-off">
+        <p role="status" className="mt-3 flex items-center gap-1.5 text-[13px] text-ink-soft" data-testid="ai-off">
           <Info size={14} className="text-encre" aria-hidden /> {t("words.aioff")}
         </p>
       )}

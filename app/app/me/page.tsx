@@ -33,9 +33,9 @@ export default function MePage() {
   };
 
   const row = (label: string, value: React.ReactNode) => (
-    <div className="flex items-center justify-between gap-4 border-b border-brume py-3 last:border-b-0">
-      <dt className="text-graphite">{label}</dt>
-      <dd className="text-right font-semibold text-nuit">{value}</dd>
+    <div className="flex items-center justify-between gap-4 border-b border-rule py-3 last:border-b-0">
+      <dt className="text-ink-soft">{label}</dt>
+      <dd className="text-right font-semibold text-ink">{value}</dd>
     </div>
   );
 
@@ -43,7 +43,7 @@ export default function MePage() {
     <div className="space-y-6">
       <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{t("me.title")}</h1>
 
-      <section className="rounded-2xl border border-brume bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-rule bg-white p-5 sm:p-6">
         <h2 className="font-display text-xl font-bold">{t("me.profile")}</h2>
         <dl className="mt-3">
           {row("Journey", journeys[p.journey].title.standard)}
@@ -64,7 +64,7 @@ export default function MePage() {
               type="button"
               onClick={() => s.patchProfile({ journey: j })}
               aria-pressed={p.journey === j}
-              className={cn("min-h-11 rounded-full border-2 px-4 font-semibold", p.journey === j ? "border-encre bg-encre text-white" : "border-brume text-nuit hover:border-encre-clair")}
+              className={cn("min-h-11 rounded-sm border-2 px-4 font-semibold", p.journey === j ? "border-encre bg-encre text-white" : "border-rule text-ink hover:border-field-line")}
             >
               {journeys[j].title.standard}
             </button>
@@ -72,7 +72,7 @@ export default function MePage() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-brume bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-rule bg-white p-5 sm:p-6">
         <h2 className="font-display text-xl font-bold">{t("me.mode")}</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {(["guided", "standard", "expert"] as UiMode[]).map((m) => (
@@ -81,10 +81,10 @@ export default function MePage() {
               type="button"
               onClick={() => s.setMode(m)}
               aria-pressed={p.uiMode === m}
-              className={cn("flex flex-col gap-2 rounded-[var(--radius-card)] border-2 p-3 text-left", p.uiMode === m ? "border-encre" : "border-brume hover:border-encre-clair")}
+              className={cn("flex flex-col gap-2 rounded-[var(--radius-card)] border-2 p-3 text-left", p.uiMode === m ? "border-encre" : "border-rule hover:border-field-line")}
             >
               <ModePreview mode={m} />
-              <span className="font-display font-bold text-nuit">{t(`onb.q6.${m}`)}</span>
+              <span className="font-display font-bold text-ink">{t(`onb.q6.${m}`)}</span>
             </button>
           ))}
         </div>
@@ -101,7 +101,7 @@ export default function MePage() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-brume bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-rule bg-white p-5 sm:p-6">
         <h2 className="flex items-center gap-2 font-display text-xl font-bold">
           <Lock size={18} className="text-encre" aria-hidden /> {t("landing.safety")}
         </h2>
@@ -150,7 +150,7 @@ export default function MePage() {
 
       <MoveDevice />
 
-      <section className="rounded-2xl border border-brume bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-rule bg-white p-5 sm:p-6">
         <h2 className="font-display text-xl font-bold">{t("me.legal")}</h2>
         <ul className="mt-3 flex flex-wrap gap-4 font-semibold">
           <li><Link className="text-encre hover:underline" href="/legal/mentions">{t("footer.mentions")}</Link></li>

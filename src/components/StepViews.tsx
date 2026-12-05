@@ -44,7 +44,7 @@ function FactsBlock({ step, compact }: { step: PlanStep; compact?: boolean }) {
     <div className="space-y-2">
       {step.factsToShow.map((f) => (
         <div key={f.id} className="flex flex-col gap-1.5">
-          {!compact && <p className="text-[15px] text-graphite">{f.statement}</p>}
+          {!compact && <p className="text-[15px] text-ink-soft">{f.statement}</p>}
           {f.showFigure || f.confidence !== "toVerify" ? (
             <SourceChip fact={f} compact={compact} />
           ) : (
@@ -52,7 +52,7 @@ function FactsBlock({ step, compact }: { step: PlanStep; compact?: boolean }) {
               href={f.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-dashed border-brume bg-white px-2.5 py-1.5 text-[13px] font-semibold text-encre hover:border-encre-clair"
+              className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-dashed border-rule bg-white px-2.5 py-1.5 text-[13px] font-semibold text-encre hover:border-field-line"
             >
               <Info size={14} aria-hidden /> {t("source.nofigure")} <ExternalLink size={12} aria-hidden />
             </a>
@@ -67,13 +67,13 @@ function StatusLine({ step }: { step: PlanStep }) {
   const t = useT();
   if (step.status === "checked")
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-ok-bg px-2.5 py-1 text-[13px] font-bold text-ok">
+      <span className="inline-flex items-center gap-1.5 rounded-sm bg-ok-bg px-2.5 py-1 text-[13px] font-bold text-ok">
         <ScanSearch size={13} strokeWidth={3} aria-hidden /> {t("verdict.GREEN")}
       </span>
     );
   if (step.status === "in_progress")
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-brume px-2.5 py-1 text-[13px] font-bold text-encre">
+      <span className="inline-flex items-center gap-1.5 rounded-sm bg-grid-line px-2.5 py-1 text-[13px] font-bold text-encre">
         <RotateCcw size={13} strokeWidth={3} aria-hidden /> In progress
       </span>
     );
@@ -104,7 +104,7 @@ function PrimaryActions({ step, labels }: { step: PlanStep; labels: { open: stri
         type="button"
         onClick={toggle}
         aria-pressed={done}
-        className={cn(buttonVariants({ variant: done ? "secondary" : "primary" }), justDone && "anim-pop")}
+        className={cn(buttonVariants({ variant: done ? "secondary" : "primary" }), justDone && "")}
       >
         {done ? <Undo2 size={16} aria-hidden /> : <Check size={18} strokeWidth={3} aria-hidden />}
         {done ? t("step.undo") : labels.done}
@@ -130,16 +130,16 @@ export function StepScreen({ step, index, total }: { step: PlanStep; index: numb
 
   return (
     <article className="mx-auto max-w-xl">
-      <div className="flex items-center justify-between text-sm font-semibold text-graphite">
+      <div className="flex items-center justify-between text-sm font-semibold text-ink-soft">
         <Link href="/app/path" className="inline-flex min-h-11 items-center gap-1 text-encre hover:underline">
           ← {t("nav.path")}
         </Link>
         <span>{t("step.of", { n: index + 1, total })}</span>
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-[var(--radius-card)] border border-brume bg-white">
-        <div className="paper-grid relative grid place-items-center bg-papier py-8">
-          <div className={cn("rounded-3xl bg-white p-3 shadow-[0_12px_40px_-20px_rgba(14,16,51,.4)]", done && "anim-earned")}>
+      <div className="mt-4 overflow-hidden rounded-[var(--radius-card)] border border-rule bg-white">
+        <div className="form-grid relative grid place-items-center bg-paper py-8">
+          <div className={cn("rounded-3xl bg-white p-3 shadow-[0_12px_40px_-20px_rgba(14,16,51,.4)]", done && "")}>
             <Pictogram name={step.icon} size={112} />
           </div>
           {done && (
@@ -155,7 +155,7 @@ export function StepScreen({ step, index, total }: { step: PlanStep; index: numb
         </div>
         <div className="p-6 sm:p-8">
           <h1 className="font-display text-[1.9rem] font-extrabold leading-tight sm:text-4xl">{title}</h1>
-          <p className="mt-3 text-xl leading-relaxed text-graphite">
+          <p className="mt-3 text-xl leading-relaxed text-ink-soft">
             <LinkedText segs={whyLinks} />
           </p>
           <DetourNote step={step} />
@@ -167,16 +167,16 @@ export function StepScreen({ step, index, total }: { step: PlanStep; index: numb
             </div>
           )}
           {step.needsFirst.length > 0 && (
-            <p className="mt-4 flex items-center gap-2 rounded-lg bg-papier px-3 py-2 text-[15px] text-graphite">
+            <p className="mt-4 flex items-center gap-2 rounded-lg bg-paper px-3 py-2 text-[15px] text-ink-soft">
               <Lock size={16} className="text-encre" aria-hidden /> {t("path.needs")} {needs}
             </p>
           )}
 
           <ol className="mt-6 space-y-3">
             {how.map((h, i) => (
-              <li key={i} className="flex items-center gap-4 rounded-[var(--radius-card)] bg-papier p-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-encre font-display text-lg font-extrabold text-white">{i + 1}</span>
-                <span className="text-lg font-semibold text-nuit">
+              <li key={i} className="flex items-center gap-4 rounded-[var(--radius-card)] bg-paper p-4">
+                <span className="grid size-10 shrink-0 place-items-center rounded-sm bg-encre font-display text-lg font-extrabold text-white">{i + 1}</span>
+                <span className="text-lg font-semibold text-ink">
                   <LinkedText segs={howLinks[i]} />
                 </span>
               </li>
@@ -184,14 +184,14 @@ export function StepScreen({ step, index, total }: { step: PlanStep; index: numb
           </ol>
 
           {showHow && (
-            <div className="anim-rise mt-5 space-y-3 rounded-[var(--radius-card)] border border-brume p-4">
-              <p className="flex items-center gap-2 font-semibold text-nuit">
+            <div className="anim-rise mt-5 space-y-3 rounded-[var(--radius-card)] border border-rule p-4">
+              <p className="flex items-center gap-2 font-semibold text-ink">
                 <MapPin size={18} className="text-encre" aria-hidden /> {step.where.label}
               </p>
               {step.bring.length > 0 && (
                 <ul className="flex flex-wrap gap-2">
                   {step.bring.map((b) => (
-                    <li key={b.label} className="rounded-full bg-papier px-3 py-1 text-[15px] text-nuit">
+                    <li key={b.label} className="rounded-sm bg-paper px-3 py-1 text-[15px] text-ink">
                       {b.label}
                     </li>
                   ))}
@@ -234,7 +234,7 @@ export function StepScreen({ step, index, total }: { step: PlanStep; index: numb
               type="button"
               onClick={toggle}
               aria-pressed={done}
-              className={cn(buttonVariants({ variant: done ? "secondary" : "primary", size: "lg" }), "sm:col-span-2", justDone && "anim-pop")}
+              className={cn(buttonVariants({ variant: done ? "secondary" : "primary", size: "lg" }), "sm:col-span-2", justDone && "")}
             >
               {done ? <Undo2 size={18} aria-hidden /> : <Check size={20} strokeWidth={3} aria-hidden />}
               {done ? t("step.undo") : t("step.done")}
@@ -242,7 +242,7 @@ export function StepScreen({ step, index, total }: { step: PlanStep; index: numb
           </div>
         </div>
       </div>
-      <p className="mt-3 text-center text-sm text-none">{t("step.closest")}</p>
+      <p className="mt-3 text-center text-sm text-ink-mute">{t("step.closest")}</p>
     </article>
   );
 }
@@ -256,9 +256,9 @@ export function StepCard({ step, headingLevel = 1 }: { step: PlanStep; headingLe
   const how = pickList(step.how, mode);
   const [whyLinks, ...howLinks] = linkAll([pickCopy(step.why, mode), ...how]);
   return (
-    <article className="overflow-hidden rounded-[var(--radius-card)] border border-brume bg-white">
+    <article className="overflow-hidden rounded-[var(--radius-card)] border border-rule bg-white">
       <div className="flex items-start gap-4 p-5 sm:p-7">
-        <div className="hidden shrink-0 rounded-2xl bg-papier p-2.5 sm:block">
+        <div className="hidden shrink-0 rounded-2xl bg-paper p-2.5 sm:block">
           <Pictogram name={step.icon} size={56} />
         </div>
         <div className="min-w-0 flex-1">
@@ -266,20 +266,20 @@ export function StepCard({ step, headingLevel = 1 }: { step: PlanStep; headingLe
             <DueChip dueDate={step.dueDate} urgency={step.urgency} />
             <StatusLine step={step} />
             {step.minutes && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-papier px-2.5 py-1 text-[13px] font-semibold text-graphite">
+              <span className="inline-flex items-center gap-1 rounded-sm bg-paper px-2.5 py-1 text-[13px] font-semibold text-ink-soft">
                 <Clock size={13} aria-hidden /> {t("step.minutes", { n: step.minutes })}
               </span>
             )}
-            {step.infoOnly && <span className="rounded-full bg-papier px-2.5 py-1 text-[13px] font-semibold text-graphite">{t("step.infoonly")}</span>}
+            {step.infoOnly && <span className="rounded-sm bg-paper px-2.5 py-1 text-[13px] font-semibold text-ink-soft">{t("step.infoonly")}</span>}
           </div>
           <H className="mt-3 font-display text-2xl font-extrabold leading-tight sm:text-3xl">{pickCopy(step.title, mode)}</H>
-          <p className="mt-2 text-[17px] leading-relaxed text-graphite">
+          <p className="mt-2 text-[17px] leading-relaxed text-ink-soft">
             <LinkedText segs={whyLinks} />
           </p>
           <DetourNote step={step} />
           <WhyForYou step={step} className="mt-4" />
           {step.dueDate && step.windowEnd && (
-            <p className="mt-2 text-[15px] font-semibold text-nuit">
+            <p className="mt-2 text-[15px] font-semibold text-ink">
               {formatDate(step.dueDate)} → {formatDate(step.windowEnd)}
             </p>
           )}
@@ -293,50 +293,50 @@ export function StepCard({ step, headingLevel = 1 }: { step: PlanStep; headingLe
         </div>
       </div>
 
-      <div className="grid gap-px border-t border-brume bg-brume sm:grid-cols-2">
+      <div className="grid gap-px border-t border-rule bg-grid-line sm:grid-cols-2">
         <section className="bg-white p-5 sm:p-7">
-          <h3 className="text-sm font-bold uppercase tracking-wide text-none">{t("step.how")}</h3>
+          <h3 className="text-sm font-bold text-ink-mute">{t("step.how")}</h3>
           <ol className="mt-3 space-y-2.5">
             {how.map((h, i) => (
               <li key={i} className="flex gap-3">
-                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brume text-[13px] font-bold text-encre">{i + 1}</span>
-                <span className="text-[16px] text-nuit">
+                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-sm bg-grid-line text-[13px] font-bold text-encre">{i + 1}</span>
+                <span className="text-[16px] text-ink">
                   <LinkedText segs={howLinks[i]} />
                 </span>
               </li>
             ))}
           </ol>
-          <p className="mt-4 flex items-center gap-2 text-[15px] text-graphite">
+          <p className="mt-4 flex items-center gap-2 text-[15px] text-ink-soft">
             <MapPin size={16} className="shrink-0 text-encre" aria-hidden />
             {step.where.label}
           </p>
         </section>
         <section className="bg-white p-5 sm:p-7">
-          <h3 className="text-sm font-bold uppercase tracking-wide text-none">{t("step.bring")}</h3>
+          <h3 className="text-sm font-bold text-ink-mute">{t("step.bring")}</h3>
           {step.bring.length ? (
             <ul className="mt-3 space-y-2">
               {step.bring.map((b) => (
-                <li key={b.label} className="flex items-center gap-2.5 text-[16px] text-nuit">
-                  <span className="size-5 shrink-0 rounded border-2 border-brume" aria-hidden />
+                <li key={b.label} className="flex items-center gap-2.5 text-[16px] text-ink">
+                  <span className="size-5 shrink-0 rounded border-2 border-rule" aria-hidden />
                   {b.label}
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-graphite">—</p>
+            <p className="mt-3 text-ink-soft">—</p>
           )}
         </section>
       </div>
 
       {step.factsToShow.length > 0 && (
-        <div className="border-t border-brume p-5 sm:p-7">
-          <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-none">{t("step.sources")}</h3>
+        <div className="border-t border-rule p-5 sm:p-7">
+          <h3 className="mb-3 text-sm font-bold text-ink-mute">{t("step.sources")}</h3>
           <FactsBlock step={step} compact />
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-brume bg-papier/60 p-4 sm:px-7">
-        <p className="text-sm text-none">{t("step.closest")}</p>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule bg-paper/60 p-4 sm:px-7">
+        <p className="text-sm text-ink-mute">{t("step.closest")}</p>
         <PrimaryActions step={step} labels={{ open: t("step.open"), done: t("step.mark") }} />
       </div>
     </article>
@@ -357,18 +357,18 @@ export function StepRow({ step, defaultOpen = false }: { step: PlanStep; default
   const rowHow = pickList(step.how, mode);
   const [whyLinks, ...howLinks] = linkAll([pickCopy(step.why, mode), ...rowHow]);
   return (
-    <li className="border-b border-brume last:border-b-0">
+    <li className="border-b border-rule last:border-b-0">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 font-mono text-[13px] sm:flex-nowrap">
         <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex min-h-9 min-w-0 flex-1 items-center gap-3 text-left">
-          <ChevronDown size={16} className={cn("shrink-0 text-none transition-transform", open && "rotate-180")} aria-hidden />
-          <span className="w-14 shrink-0 text-none">{step.id.split("-")[0]}</span>
-          <span className={cn("truncate font-sans text-[15px] font-bold text-nuit", done && "text-none line-through")}>{pickCopy(step.title, mode)}</span>
+          <ChevronDown size={16} className={cn("shrink-0 text-ink-mute transition-transform", open && "rotate-180")} aria-hidden />
+          <span className="w-14 shrink-0 text-ink-mute">{step.id.split("-")[0]}</span>
+          <span className={cn("truncate font-sans text-[15px] font-bold text-ink", done && "text-ink-mute line-through")}>{pickCopy(step.title, mode)}</span>
         </button>
-        <span className="w-24 shrink-0 text-graphite">{step.dueDate ?? "—"}</span>
+        <span className="w-24 shrink-0 text-ink-soft">{step.dueDate ?? "—"}</span>
         <span className="shrink-0">
-          {step.dueDate ? <DueChip dueDate={step.dueDate} urgency={step.urgency} className="font-sans text-xs" /> : <span className="text-none">—</span>}
+          {step.dueDate ? <DueChip dueDate={step.dueDate} urgency={step.urgency} className="font-sans text-xs" /> : <span className="text-ink-mute">—</span>}
         </span>
-        <span className="hidden w-40 shrink-0 truncate text-graphite md:block">{src ? `${src.sourceLabel ?? ""}` : "—"}</span>
+        <span className="hidden w-40 shrink-0 truncate text-ink-soft md:block">{src ? `${src.sourceLabel ?? ""}` : "—"}</span>
         <span className="flex shrink-0 gap-1 font-sans">
           {step.where.url && (
             <a href={step.where.url} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "secondary", size: "sm" })}>
@@ -381,7 +381,7 @@ export function StepRow({ step, defaultOpen = false }: { step: PlanStep; default
         </span>
       </div>
       {open && (
-        <div className="anim-rise space-y-3 bg-papier/70 px-4 pb-4 pl-12 pt-1 text-[14px]">
+        <div className="anim-rise space-y-3 bg-paper/70 px-4 pb-4 pl-12 pt-1 text-[14px]">
           {termsFirst.length > 0 && (
             <p className="flex flex-wrap gap-1">
               {termsFirst.map((x) => (
@@ -389,18 +389,18 @@ export function StepRow({ step, defaultOpen = false }: { step: PlanStep; default
               ))}
             </p>
           )}
-          <p className="text-graphite">
+          <p className="text-ink-soft">
             <LinkedText segs={whyLinks} />
           </p>
           <WhyForYou step={step} />
-          <ul className="list-inside list-disc text-nuit">
+          <ul className="list-inside list-disc text-ink">
             {rowHow.map((h, i) => (
               <li key={h}>
                 <LinkedText segs={howLinks[i]} />
               </li>
             ))}
           </ul>
-          {step.bring.length > 0 && <p className="text-graphite">Bring: {step.bring.map((b) => b.label).join(" · ")}</p>}
+          {step.bring.length > 0 && <p className="text-ink-soft">Bring: {step.bring.map((b) => b.label).join(" · ")}</p>}
           <FactsBlock step={step} compact />
           <Link href={`/app/step/${step.id}`} className="inline-flex items-center gap-1 font-semibold text-encre hover:underline">
             Details <ArrowRight size={14} aria-hidden />

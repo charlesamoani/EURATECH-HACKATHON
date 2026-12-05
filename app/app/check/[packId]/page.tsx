@@ -23,11 +23,11 @@ function ExtractionPreview({ slot, ex, onChange }: { slot: DocumentSlot; ex: Ext
   const [open, setOpen] = useState(false);
   const low = Object.entries(ex.fields).filter(([k, f]) => !ex.corrected.includes(k) && (f.confidence < MIN_CONFIDENCE || ex.unreadableFields.includes(k))).length;
   return (
-    <div className="border-t border-brume">
+    <div className="border-t border-rule">
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex min-h-11 w-full items-center justify-between gap-2 px-4 text-sm font-semibold text-encre">
         <span className="inline-flex items-center gap-1.5">
           <Pencil size={14} aria-hidden /> {t("check.read")}
-          {low > 0 && <span className="rounded-full bg-none-bg px-2 py-0.5 text-xs text-nuit">{low} ?</span>}
+          {low > 0 && <span className="rounded-sm bg-paper px-2 py-0.5 text-xs text-ink">{low} ?</span>}
         </span>
         <ChevronDown size={16} className={cn("transition-transform", open && "rotate-180")} aria-hidden />
       </button>
@@ -37,9 +37,9 @@ function ExtractionPreview({ slot, ex, onChange }: { slot: DocumentSlot; ex: Ext
             const weak = !ex.corrected.includes(k) && (f.confidence < MIN_CONFIDENCE || ex.unreadableFields.includes(k));
             return (
               <label key={k} className="block">
-                <span className="flex items-center justify-between text-xs font-semibold text-graphite">
+                <span className="flex items-center justify-between text-xs font-semibold text-ink-soft">
                   {k.replace(/_/g, " ")}
-                  <span className={cn(weak ? "text-bad" : "text-none")}>{ex.corrected.includes(k) ? "corrected by you" : `${Math.round(f.confidence * 100)} / 100`}</span>
+                  <span className={cn(weak ? "text-bad" : "text-ink-mute")}>{ex.corrected.includes(k) ? "corrected by you" : `${Math.round(f.confidence * 100)} / 100`}</span>
                 </span>
                 <input
                   value={f.value ?? ""}
@@ -51,7 +51,7 @@ function ExtractionPreview({ slot, ex, onChange }: { slot: DocumentSlot; ex: Ext
                       unreadableFields: ex.unreadableFields.filter((x) => x !== k),
                     })
                   }
-                  className={cn("mt-1 h-10 w-full rounded-lg border-2 px-2.5 font-mono text-sm text-nuit outline-none focus:border-encre", weak ? "border-bad/40 bg-bad-bg/40" : "border-brume")}
+                  className={cn("mt-1 h-10 w-full rounded-lg border-2 px-2.5 font-mono text-sm text-ink outline-none focus:border-encre", weak ? "border-bad/40 bg-bad-bg/40" : "border-rule")}
                   aria-label={`${slot.label}: ${k.replace(/_/g, " ")}`}
                 />
               </label>
@@ -69,17 +69,17 @@ function EvidenceCompare({ r }: { r: RuleResult }) {
     <div className="mt-3 grid gap-2 sm:grid-cols-2">
       {r.evidence.map((e, i) => (
         <div key={i} className="contents">
-          <div className="rounded-lg border border-brume bg-papier px-3 py-2">
-            <div className="text-xs font-semibold text-none">{e.label}</div>
-            <div className="font-mono text-sm font-bold text-nuit">{e.value ?? "—"}</div>
+          <div className="rounded-lg border border-rule bg-paper px-3 py-2">
+            <div className="text-xs font-semibold text-ink-mute">{e.label}</div>
+            <div className="font-mono text-sm font-bold text-ink">{e.value ?? "—"}</div>
           </div>
           {e.compareTo !== undefined && (
-            <div className="rounded-lg border border-brume bg-papier px-3 py-2">
-              <div className="flex justify-between text-xs font-semibold text-none">
+            <div className="rounded-lg border border-rule bg-paper px-3 py-2">
+              <div className="flex justify-between text-xs font-semibold text-ink-mute">
                 <span>{e.compareLabel}</span>
                 {e.score !== undefined && <span>match {Math.round(e.score * 100)} / 100</span>}
               </div>
-              <div className="font-mono text-sm font-bold text-nuit">{e.compareTo ?? "—"}</div>
+              <div className="font-mono text-sm font-bold text-ink">{e.compareTo ?? "—"}</div>
             </div>
           )}
         </div>
@@ -105,7 +105,7 @@ function ReportCard({ report, slots }: { report: Report; slots: DocumentSlot[] }
             {(["GREEN", "AMBER", "RED", "GREY"] as const).map((v) => (
               <span key={v} className="inline-flex items-center gap-1">
                 <StatusChip verdict={v} />
-                <span className="font-bold text-nuit">× {report.counts[v]}</span>
+                <span className="font-bold text-ink">× {report.counts[v]}</span>
               </span>
             ))}
           </div>
@@ -118,26 +118,26 @@ function ReportCard({ report, slots }: { report: Report; slots: DocumentSlot[] }
             key={r.ruleId}
             className={cn(
               "anim-rise rounded-[var(--radius-card)] border bg-white p-4 sm:p-5",
-              r.verdict === "RED" ? "border-bad/30" : r.verdict === "GREY" ? "border-none/30" : r.verdict === "AMBER" ? "border-warn/30" : "border-brume",
+              r.verdict === "RED" ? "border-bad/30" : r.verdict === "GREY" ? "border-ink-mute/30" : r.verdict === "AMBER" ? "border-warn/30" : "border-rule",
             )}
             style={{ animationDelay: `${Math.min(i, 10) * 50}ms` }}
           >
             <div className="flex flex-wrap items-center gap-2">
               <StatusChip verdict={r.verdict} />
-              <span className="font-mono text-xs text-none">{r.ruleId}</span>
-              <span className="text-xs font-semibold text-graphite">· {slots.find((s) => s.id === r.slot)?.label}</span>
-              {r.toReverify && <span className="rounded-full bg-warn-bg px-2 py-0.5 text-xs font-bold text-warn">to re-verify</span>}
+              <span className="font-mono text-xs text-ink-mute">{r.ruleId}</span>
+              <span className="text-xs font-semibold text-ink-soft">· {slots.find((s) => s.id === r.slot)?.label}</span>
+              {r.toReverify && <span className="rounded-sm bg-warn-bg px-2 py-0.5 text-xs font-bold text-warn">to re-verify</span>}
             </div>
             <h3 className="mt-2 font-display text-lg font-bold">{r.label}</h3>
-            <p className="mt-1 text-graphite">{r.message}</p>
+            <p className="mt-1 text-ink-soft">{r.message}</p>
             {r.howToFix && r.verdict !== "GREEN" && (
-              <p className="mt-2 rounded-lg bg-papier px-3 py-2 text-[15px] text-nuit">
+              <p className="mt-2 rounded-lg bg-paper px-3 py-2 text-[15px] text-ink">
                 <span className="font-bold">{t("check.fix")}: </span>
                 {r.howToFix}
               </p>
             )}
             {r.quote && (
-              <p className="mt-2 flex gap-2 text-sm italic text-graphite">
+              <p className="mt-2 flex gap-2 text-sm italic text-ink-soft">
                 <Quote size={14} className="mt-0.5 shrink-0 text-encre" aria-hidden /> {r.quote}
               </p>
             )}
@@ -149,9 +149,9 @@ function ReportCard({ report, slots }: { report: Report; slots: DocumentSlot[] }
         ))}
       </ul>
 
-      <details className="rounded-[var(--radius-card)] border border-brume bg-white p-4">
-        <summary className="cursor-pointer font-semibold text-nuit">{t("check.notchecked")}</summary>
-        <ul className="mt-3 list-inside list-disc space-y-1 text-graphite">
+      <details className="rounded-[var(--radius-card)] border border-rule bg-white p-4">
+        <summary className="cursor-pointer font-semibold text-ink">{t("check.notchecked")}</summary>
+        <ul className="mt-3 list-inside list-disc space-y-1 text-ink-soft">
           {report.notChecked.map((n) => (
             <li key={n}>{n}</li>
           ))}
@@ -186,8 +186,8 @@ function CheckInner({ packId }: { packId: string }) {
     fetchRuntimeConfig().then((c) => setTier(c.tier)).catch(() => setTier("free"));
   }, []);
 
-  if (!pack) return <p className="py-10 text-center text-graphite">Unknown check.</p>;
-  if (profile.journey === "refugee-first-steps") return <p className="py-10 text-center text-graphite">{t("letter.refugee")}</p>;
+  if (!pack) return <p className="py-10 text-center text-ink-soft">Unknown check.</p>;
+  if (profile.journey === "refugee-first-steps") return <p className="py-10 text-center text-ink-soft">{t("letter.refugee")}</p>;
 
   const slots = requiredSlots(pack, profile, slotFilter);
   const allSlots = pack.slots.filter((s) => !slotFilter || slotFilter.includes(s.id));
@@ -244,7 +244,7 @@ function CheckInner({ packId }: { packId: string }) {
       <header>
         <p className="text-sm font-semibold text-encre">{t("check.title")}</p>
         <h1 className="mt-1 font-display text-3xl font-extrabold sm:text-4xl">{pack.title}</h1>
-        <p className="mt-2 max-w-2xl text-lg text-graphite">{t("check.sub")}</p>
+        <p className="mt-2 max-w-2xl text-lg text-ink-soft">{t("check.sub")}</p>
       </header>
 
       {tier === "free" && (
@@ -269,26 +269,26 @@ function CheckInner({ packId }: { packId: string }) {
           const res = report?.results.filter((r) => r.slot === slot.id) ?? [];
           const worst = (["RED", "GREY", "AMBER", "GREEN"] as const).find((v) => res.some((r) => r.verdict === v));
           return (
-            <li key={slot.id} className={cn("flex flex-col overflow-hidden rounded-[var(--radius-card)] border bg-white", required ? "border-brume" : "border-dashed border-brume opacity-60")}>
+            <li key={slot.id} className={cn("flex flex-col overflow-hidden rounded-[var(--radius-card)] border bg-white", required ? "border-rule" : "border-dashed border-rule opacity-60")}>
               <div className="relative flex items-start gap-3 p-4">
                 <div className="relative shrink-0">
                   {ex?.fileName ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={`/samples/${ex.fileName}`} alt="" className="h-16 w-12 rounded border border-brume object-cover object-top" />
+                    <img src={`/samples/${ex.fileName}`} alt="" className="h-16 w-12 rounded border border-rule object-cover object-top" />
                   ) : (
-                    <div className="grid h-16 w-12 place-items-center rounded border border-dashed border-brume bg-papier">
+                    <div className="grid h-16 w-12 place-items-center rounded border border-dashed border-rule bg-paper">
                       <Pictogram name={slot.icon} size={30} />
                     </div>
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
                   <h2 className="font-display text-[17px] font-bold leading-tight">{slot.label}</h2>
-                  <p className="mt-0.5 truncate text-sm text-graphite">{ex?.fileName ?? (required ? slot.hint ?? t("check.missing") : t("check.optional"))}</p>
+                  <p className="mt-0.5 truncate text-sm text-ink-soft">{ex?.fileName ?? (required ? slot.hint ?? t("check.missing") : t("check.optional"))}</p>
                   {worst && !stale && <StatusChip verdict={worst} className="mt-2" />}
                 </div>
                 {busy[slot.id] && <Loader2 size={20} className="absolute right-3 top-3 animate-spin text-encre" aria-label={t("check.reading")} />}
               </div>
-              {errors[slot.id] && <p className="mx-4 mb-3 rounded-lg bg-none-bg px-3 py-2 text-sm text-nuit">{errors[slot.id]}</p>}
+              {errors[slot.id] && <p className="mx-4 mb-3 rounded-lg bg-paper px-3 py-2 text-sm text-ink">{errors[slot.id]}</p>}
               {required && (
                 <div className="mt-auto px-4 pb-4">
                   <input
@@ -332,8 +332,8 @@ function CheckInner({ packId }: { packId: string }) {
         })}
       </ul>
 
-      <div className="sticky bottom-20 z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brume bg-white/95 p-3 pl-5 shadow-[0_20px_40px_-24px_rgba(14,16,51,.5)] backdrop-blur lg:bottom-4">
-        <span className="font-semibold text-nuit">
+      <div className="sticky bottom-20 z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rule bg-white/95 p-3 pl-5 shadow-[0_20px_40px_-24px_rgba(14,16,51,.5)] backdrop-blur lg:bottom-4">
+        <span className="font-semibold text-ink">
           {loaded} / {slots.length}
         </span>
         <button type="button" onClick={run} className={buttonVariants({ size: "lg" })}>
@@ -345,7 +345,7 @@ function CheckInner({ packId }: { packId: string }) {
         {report && !stale && <ReportCard report={report} slots={pack.slots} />}
       </div>
 
-      <p className="text-sm text-none">
+      <p className="text-sm text-ink-mute">
         <Link href={`/app/step/${pack.stepId}`} className="font-semibold text-encre hover:underline">
           ← {t("nav.path")}
         </Link>

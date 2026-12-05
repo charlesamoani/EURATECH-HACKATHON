@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
 };
 
-export const viewport: Viewport = { themeColor: brand.colours.nuit, width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: brand.colours.ink, width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
