@@ -1,0 +1,145 @@
+{
+  "country": "MA",
+  "countryName": "Morocco",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "MA",
+      "local": "Commune, bureau d'état civil",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Run by an elected mayor and council"
+      ],
+      "differences": [
+        "A town hall abroad cannot issue French civil records. French records come from the French mairie where the event was registered."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "MA",
+      "local": "Préfecture or province (gouverneur), under the wilaya",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Represents the State in an area"
+      ],
+      "differences": [
+        "Residence cards for foreigners in Morocco come from the Sûreté nationale (to confirm). In France the préfecture handles residence permits."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "MA",
+      "local": "Acte de naissance, copie intégrale (bureau d'état civil)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Official record of birth, kept at the civil registry"
+      ],
+      "differences": [
+        "France often asks for a full copy (copie intégrale) that names both parents. A short extract may not be enough."
+      ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "MA",
+      "local": "Fiche anthropométrique (Sûreté nationale) or extrait du casier judiciaire (tribunal)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the French national criminal record service. A Morocco certificate covers Morocco only."
+      ]
+    },
+    {
+      "termId": "certificat-de-scolarite",
+      "country": "MA",
+      "local": "Certificat de scolarité (from your school or university)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Says you are enrolled at a school or university"
+      ],
+      "differences": [
+        "In France the certificate comes from your French school, for the current year. One from home does not replace it."
+      ]
+    },
+    {
+      "termId": "attestation-d-hebergement",
+      "country": "MA",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No standard national form known. In France it is a signed letter from the person who hosts you (to confirm with a reviewer)."
+      ]
+    },
+    {
+      "termId": "ameli",
+      "country": "MA",
+      "local": "AMO, assurance maladie obligatoire (CNSS)",
+      "status": "draft",
+      "same": [
+        "Pays back part of health costs"
+      ],
+      "differences": [
+        "Cover at home does not carry over. In France you register with French health insurance (Ameli)."
+      ]
+    },
+    {
+      "termId": "impots",
+      "country": "MA",
+      "local": "DGI, Direction générale des impôts",
+      "status": "draft",
+      "same": [
+        "The national tax administration"
+      ],
+      "differences": [
+        "In France you file a yearly income return even with low or no income; the notice is often asked for by other offices."
+      ]
+    },
+    {
+      "termId": "caf",
+      "country": "MA",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No single office known that pays both family and housing aid as the CAF does (to confirm with a reviewer)."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "Commune",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "Province or préfecture (gouverneur)",
+      "status": "draft"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "Préfecture for State matters; Sûreté nationale for foreigners' cards (to confirm)",
+      "status": "draft"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "Région (wali)",
+      "status": "draft"
+    }
+  ],
+  "openPoints": [
+    "A reviewer from Morocco must confirm each local name before it is marked sourced.",
+    "Which document French offices accept as a criminal record extract from Morocco."
+  ]
+}

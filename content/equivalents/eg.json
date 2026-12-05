@@ -1,0 +1,117 @@
+{
+  "country": "EG",
+  "countryName": "Egypt",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "EG",
+      "local": "Civil registry office (Civil Status Organization)",
+      "status": "draft",
+      "same": [
+        "Local council services"
+      ],
+      "differences": [
+        "A town hall abroad cannot issue French civil records. French records come from the French mairie where the event was registered."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "EG",
+      "local": "Governorate (muhafaza), headed by a governor",
+      "status": "draft",
+      "same": [
+        "Represents the State in an area"
+      ],
+      "differences": [
+        "In France the préfecture also handles residence permits for foreigners."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "EG",
+      "local": "Computerised birth certificate (Civil Status Organization)",
+      "status": "draft",
+      "same": [
+        "Official record of birth"
+      ],
+      "differences": [
+        "France often asks for a full copy that names both parents. If it is not in French, a sworn translation is needed, and sometimes an apostille or legalisation."
+      ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "EG",
+      "local": "Criminal status certificate (Ministry of Interior)",
+      "status": "draft",
+      "same": [
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the French national criminal record service. A Egypt certificate covers Egypt only."
+      ]
+    },
+    {
+      "termId": "ameli",
+      "country": "EG",
+      "local": "Universal Health Insurance in some governorates; otherwise the Health Insurance Organization",
+      "status": "draft",
+      "same": [
+        "Pays back part of health costs"
+      ],
+      "differences": [
+        "Cover at home does not carry over. In France you register with French health insurance (Ameli)."
+      ]
+    },
+    {
+      "termId": "impots",
+      "country": "EG",
+      "local": "Egyptian Tax Authority",
+      "status": "draft",
+      "same": [
+        "The national tax administration"
+      ],
+      "differences": [
+        "In France you file a yearly income return even with low or no income; the notice is often asked for by other offices."
+      ]
+    },
+    {
+      "termId": "caf",
+      "country": "EG",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No single office known that pays both family and housing aid as the CAF does (to confirm with a reviewer)."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "City or district council",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "Markaz (district)",
+      "status": "draft"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "Governorate (governor)",
+      "status": "draft"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "",
+      "status": "none"
+    }
+  ],
+  "openPoints": [
+    "A reviewer from Egypt must confirm each local name before it is marked sourced."
+  ]
+}

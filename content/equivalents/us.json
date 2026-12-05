@@ -1,0 +1,115 @@
+{
+  "country": "US",
+  "countryName": "United States",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "US",
+      "local": "City hall or county clerk; births: state vital records office",
+      "status": "draft",
+      "same": [
+        "Local council services"
+      ],
+      "differences": [
+        "Births in the United States are recorded by the state vital records office."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "US",
+      "local": "No direct match: state government; USCIS for immigration",
+      "status": "draft",
+      "same": [
+        "Represents government in an area"
+      ],
+      "differences": [
+        "In France the préfecture is the State's local office and handles residence permits."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "US",
+      "local": "Birth certificate, long form (state vital records office)",
+      "status": "draft",
+      "same": [
+        "Official record of birth"
+      ],
+      "differences": [
+        "France often asks for a full copy that names both parents. If it is not in French, a sworn translation is needed, and sometimes an apostille or legalisation."
+      ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "US",
+      "local": "FBI Identity History Summary",
+      "status": "draft",
+      "same": [
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the French national criminal record service. A United States certificate covers United States only."
+      ]
+    },
+    {
+      "termId": "ameli",
+      "country": "US",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No national health insurer for most people. In France you register with Ameli for basic health cover."
+      ]
+    },
+    {
+      "termId": "impots",
+      "country": "US",
+      "local": "IRS (federal) and the state tax agency",
+      "status": "draft",
+      "same": [
+        "The national tax administration"
+      ],
+      "differences": [
+        "In France you file a yearly income return even with low or no income; the notice is often asked for by other offices."
+      ]
+    },
+    {
+      "termId": "caf",
+      "country": "US",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No single office known that pays both family and housing aid as the CAF does (to confirm with a reviewer)."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "City or town",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "County",
+      "status": "draft"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "",
+      "status": "none"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "State",
+      "status": "draft"
+    }
+  ],
+  "openPoints": [
+    "A reviewer from the United States must confirm each local name before it is marked sourced."
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "country": "CG",
+  "countryName": "Republic of the Congo",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "CG",
+      "local": "Mairie (commune), centre d'état civil",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Run by an elected mayor and council"
+      ],
+      "differences": [
+        "A town hall abroad cannot issue French civil records. French records come from the French mairie where the event was registered."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "CG",
+      "local": "Département (préfet)",
+      "status": "draft",
+      "same": [
+        "Represents the State in an area"
+      ],
+      "differences": [
+        "In France the préfecture also handles residence permits for foreigners."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "CG",
+      "local": "Acte de naissance (centre d'état civil)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Official record of birth, kept at the civil registry"
+      ],
+      "differences": [
+        "France often asks for a full copy (copie intégrale) that names both parents. A short extract may not be enough."
+      ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "CG",
+      "local": "Extrait de casier judiciaire (greffe du tribunal)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the French national criminal record service. A Republic of the Congo certificate covers Republic of the Congo only."
+      ]
+    },
+    {
+      "termId": "certificat-de-scolarite",
+      "country": "CG",
+      "local": "Certificat de scolarité (from your school or university)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Says you are enrolled at a school or university"
+      ],
+      "differences": [
+        "In France the certificate comes from your French school, for the current year. One from home does not replace it."
+      ]
+    },
+    {
+      "termId": "attestation-d-hebergement",
+      "country": "CG",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No standard national form known. In France it is a signed letter from the person who hosts you (to confirm with a reviewer)."
+      ]
+    },
+    {
+      "termId": "caf",
+      "country": "CG",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No single office known that pays both family and housing aid as the CAF does (to confirm with a reviewer)."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "Commune (mairie)",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "Département (préfet)",
+      "status": "draft"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "Préfecture for State matters; police services for permits (to confirm)",
+      "status": "draft"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "",
+      "status": "none"
+    }
+  ],
+  "openPoints": [
+    "A reviewer from Republic of the Congo must confirm each local name before it is marked sourced.",
+    "Which service issues residence permits for foreigners in Republic of the Congo?",
+    "Is there a standard hosting letter (attestation d'hébergement) in Republic of the Congo?"
+  ]
+}

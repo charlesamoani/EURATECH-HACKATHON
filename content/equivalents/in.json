@@ -1,0 +1,117 @@
+{
+  "country": "IN",
+  "countryName": "India",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "IN",
+      "local": "Municipal corporation or gram panchayat (registrar of births and deaths)",
+      "status": "draft",
+      "same": [
+        "Local council services"
+      ],
+      "differences": [
+        "A town hall abroad cannot issue French civil records. French records come from the French mairie where the event was registered."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "IN",
+      "local": "District collectorate; FRRO for foreigners",
+      "status": "draft",
+      "same": [
+        "Represents the State in a district"
+      ],
+      "differences": [
+        "In France the préfecture handles residence permits; in India foreigners deal with the FRRO."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "IN",
+      "local": "Birth certificate (municipal registrar)",
+      "status": "draft",
+      "same": [
+        "Official record of birth"
+      ],
+      "differences": [
+        "France often asks for a full copy that names both parents. If it is not in French, a sworn translation is needed, and sometimes an apostille or legalisation."
+      ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "IN",
+      "local": "Police clearance certificate (Passport Seva or local police)",
+      "status": "draft",
+      "same": [
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the French national criminal record service. A India certificate covers India only."
+      ]
+    },
+    {
+      "termId": "ameli",
+      "country": "IN",
+      "local": "No single national insurer; public schemes cover some people",
+      "status": "draft",
+      "same": [
+        "Public health schemes exist"
+      ],
+      "differences": [
+        "In France you register with Ameli for basic health cover."
+      ]
+    },
+    {
+      "termId": "impots",
+      "country": "IN",
+      "local": "Income Tax Department (PAN)",
+      "status": "draft",
+      "same": [
+        "The national tax administration"
+      ],
+      "differences": [
+        "In France you file a yearly income return even with low or no income; the notice is often asked for by other offices."
+      ]
+    },
+    {
+      "termId": "caf",
+      "country": "IN",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No single office known that pays both family and housing aid as the CAF does (to confirm with a reviewer)."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "Municipality or panchayat",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "District (collector)",
+      "status": "draft"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "District collectorate",
+      "status": "draft"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "State",
+      "status": "draft"
+    }
+  ],
+  "openPoints": [
+    "A reviewer from India must confirm each local name before it is marked sourced."
+  ]
+}

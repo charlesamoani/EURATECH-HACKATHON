@@ -1,0 +1,117 @@
+{
+  "country": "PK",
+  "countryName": "Pakistan",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "PK",
+      "local": "Union council (birth registration with NADRA)",
+      "status": "draft",
+      "same": [
+        "Local council services"
+      ],
+      "differences": [
+        "A town hall abroad cannot issue French civil records. French records come from the French mairie where the event was registered."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "PK",
+      "local": "Deputy commissioner's office (district)",
+      "status": "draft",
+      "same": [
+        "Represents the State in an area"
+      ],
+      "differences": [
+        "In France the préfecture also handles residence permits for foreigners."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "PK",
+      "local": "Computerised birth certificate (NADRA, through the union council)",
+      "status": "draft",
+      "same": [
+        "Official record of birth"
+      ],
+      "differences": [
+        "France often asks for a full copy that names both parents. If it is not in French, a sworn translation is needed, and sometimes an apostille or legalisation."
+      ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "PK",
+      "local": "Police character certificate",
+      "status": "draft",
+      "same": [
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the French national criminal record service. A Pakistan certificate covers Pakistan only."
+      ]
+    },
+    {
+      "termId": "ameli",
+      "country": "PK",
+      "local": "Provincial health card schemes for some people",
+      "status": "draft",
+      "same": [
+        "Public health schemes exist"
+      ],
+      "differences": [
+        "In France you register with Ameli for basic health cover."
+      ]
+    },
+    {
+      "termId": "impots",
+      "country": "PK",
+      "local": "FBR, Federal Board of Revenue",
+      "status": "draft",
+      "same": [
+        "The national tax administration"
+      ],
+      "differences": [
+        "In France you file a yearly income return even with low or no income; the notice is often asked for by other offices."
+      ]
+    },
+    {
+      "termId": "caf",
+      "country": "PK",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No single office known that pays both family and housing aid as the CAF does (to confirm with a reviewer)."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "Union council",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "District (deputy commissioner)",
+      "status": "draft"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "Deputy commissioner's office",
+      "status": "draft"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "Province",
+      "status": "draft"
+    }
+  ],
+  "openPoints": [
+    "A reviewer from Pakistan must confirm each local name before it is marked sourced."
+  ]
+}

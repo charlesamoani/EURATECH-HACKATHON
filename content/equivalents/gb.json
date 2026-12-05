@@ -1,0 +1,117 @@
+{
+  "country": "GB",
+  "countryName": "United Kingdom",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "GB",
+      "local": "Local council; register office for births",
+      "status": "draft",
+      "same": [
+        "Local council services"
+      ],
+      "differences": [
+        "Births are recorded by the register office; a French mairie keeps French records only."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "GB",
+      "local": "No direct match; the Home Office handles immigration",
+      "status": "draft",
+      "same": [
+        "Government office"
+      ],
+      "differences": [
+        "In France the préfecture is the State's local office and handles residence permits."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "GB",
+      "local": "Full birth certificate (General Register Office)",
+      "status": "draft",
+      "same": [
+        "Official record of birth"
+      ],
+      "differences": [
+        "France often asks for a full copy that names both parents. If it is not in French, a sworn translation is needed, and sometimes an apostille or legalisation."
+      ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "GB",
+      "local": "Basic DBS check (England and Wales), Disclosure Scotland or AccessNI",
+      "status": "draft",
+      "same": [
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the French national criminal record service. A United Kingdom certificate covers United Kingdom only."
+      ]
+    },
+    {
+      "termId": "ameli",
+      "country": "GB",
+      "local": "NHS",
+      "status": "draft",
+      "same": [
+        "Pays back part of health costs"
+      ],
+      "differences": [
+        "Cover at home does not carry over. In France you register with French health insurance (Ameli)."
+      ]
+    },
+    {
+      "termId": "impots",
+      "country": "GB",
+      "local": "HMRC",
+      "status": "draft",
+      "same": [
+        "The national tax administration"
+      ],
+      "differences": [
+        "In France you file a yearly income return even with low or no income; the notice is often asked for by other offices."
+      ]
+    },
+    {
+      "termId": "caf",
+      "country": "GB",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No single office known that pays both family and housing aid as the CAF does (to confirm with a reviewer)."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "Parish or town council",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "County or unitary council",
+      "status": "draft"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "",
+      "status": "none"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "",
+      "status": "none"
+    }
+  ],
+  "openPoints": [
+    "A reviewer from the United Kingdom must confirm each local name before it is marked sourced."
+  ]
+}

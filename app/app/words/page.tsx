@@ -5,6 +5,7 @@ import { Search, Check, Minus, ArrowRight } from "lucide-react";
 import { Suspense } from "react";
 import { useAppStore } from "@/store/useAppStore";
 import { pickCopy, useMode, useT } from "@/store/hooks";
+import { TermExample } from "@/components/TermLink";
 import { countryPacks, glossary } from "@/lib/content";
 import { lookup, suggest, type LookupResult } from "@/lib/words/lookup";
 import { countryName } from "@/lib/countries";
@@ -84,6 +85,7 @@ function ResultCard({ result, country, play, onPick }: { result: LookupResult; c
             <p className="mt-1 text-[17px] text-nuit">{pickCopy(term.plain, mode)}</p>
           </div>
         </div>
+        <TermExample term={term} className="text-[15px]" />
 
         {eq ? (
           <div className="rounded-[var(--radius-card)] bg-papier p-5">

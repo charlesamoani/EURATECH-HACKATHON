@@ -9,6 +9,7 @@ import { pickCopy, useMode, useT } from "@/store/hooks";
 import { countryName } from "@/lib/countries";
 import { EqStatusChip, StampChip } from "./Chips";
 import { cn } from "@/lib/cn";
+import { TermExample } from "./TermLink";
 
 /** The French term as a stamped chip; tap for the Words sheet (guided) or hover/focus tooltip (standard). */
 export function WordChip({ termId, className }: { termId: string; className?: string }) {
@@ -64,6 +65,7 @@ export function WordSheet({ termId, onClose }: { termId: string; onClose: () => 
           </button>
         </div>
         <p className="mt-5 text-lg text-nuit">{pickCopy(term.plain, mode)}</p>
+        <TermExample term={term} className="mt-4 text-[15px]" />
         {res.kind === "equivalent" && (
           <div className="mt-5 rounded-[var(--radius-card)] bg-papier p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">

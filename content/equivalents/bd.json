@@ -1,0 +1,105 @@
+{
+  "country": "BD",
+  "countryName": "Bangladesh",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "BD",
+      "local": "Union parishad or city corporation (birth registration)",
+      "status": "draft",
+      "same": [
+        "Local council services"
+      ],
+      "differences": [
+        "A town hall abroad cannot issue French civil records. French records come from the French mairie where the event was registered."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "BD",
+      "local": "Deputy commissioner's office (district)",
+      "status": "draft",
+      "same": [
+        "Represents the State in an area"
+      ],
+      "differences": [
+        "In France the préfecture also handles residence permits for foreigners."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "BD",
+      "local": "Birth registration certificate (online birth registration system)",
+      "status": "draft",
+      "same": [
+        "Official record of birth"
+      ],
+      "differences": [
+        "France often asks for a full copy that names both parents. If it is not in French, a sworn translation is needed, and sometimes an apostille or legalisation."
+      ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "BD",
+      "local": "Police clearance certificate (Bangladesh Police)",
+      "status": "draft",
+      "same": [
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the French national criminal record service. A Bangladesh certificate covers Bangladesh only."
+      ]
+    },
+    {
+      "termId": "impots",
+      "country": "BD",
+      "local": "NBR, National Board of Revenue",
+      "status": "draft",
+      "same": [
+        "The national tax administration"
+      ],
+      "differences": [
+        "In France you file a yearly income return even with low or no income; the notice is often asked for by other offices."
+      ]
+    },
+    {
+      "termId": "caf",
+      "country": "BD",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No single office known that pays both family and housing aid as the CAF does (to confirm with a reviewer)."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "Union parishad or city corporation",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "District (deputy commissioner)",
+      "status": "draft"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "Deputy commissioner's office",
+      "status": "draft"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "Division",
+      "status": "draft"
+    }
+  ],
+  "openPoints": [
+    "A reviewer from Bangladesh must confirm each local name before it is marked sourced."
+  ]
+}

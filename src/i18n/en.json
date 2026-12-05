@@ -407,5 +407,9 @@
   "today.french": "How is your French?",
   "today.french.beginner": "Just starting",
   "today.french.intermediate": "I get by",
-  "today.french.fluent": "At ease"
+  "today.french.fluent": "At ease",
+  "words.example": "Example",
+  "words.explainterm": "What does {term} mean?",
+  "words.close": "Close",
+  "words.more": "More in Words"
 }

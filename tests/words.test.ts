@@ -123,3 +123,40 @@ describe("every pack", () => {
     }
   });
 });
+
+describe("packs for many countries", () => {
+  it("has a pack for at least thirty countries, one per file", async () => {
+    const { readdirSync } = await import("node:fs");
+    const files = readdirSync("content/equivalents").filter((f) => f.endsWith(".json"));
+    expect(Object.keys(countryPacks).length).toBe(files.length);
+    expect(files.length).toBeGreaterThanOrEqual(30);
+  });
+  it("each new pack is draft or none, with no figures, a levels table and open points", () => {
+    for (const [code, p] of Object.entries(countryPacks)) {
+      if (code === "GH") continue;
+      for (const e of p.entries) expect(["draft", "none"], `${code} ${e.termId}`).toContain(e.status);
+      expect(/\d/.test(JSON.stringify({ ...p, country: "" })), code).toBe(false);
+      expect(p.levels.length, code).toBe(4);
+      expect(p.openPoints.length, code).toBeGreaterThan(0);
+    }
+  });
+  it("each covers the town hall, the State's office, the birth record and the criminal record", () => {
+    for (const [code, p] of Object.entries(countryPacks)) {
+      const terms = new Set(p.entries.map((e) => e.termId));
+      for (const id of ["mairie", "prefecture", "acte-de-naissance", "casier-judiciaire"]) expect(terms.has(id), `${code} ${id}`).toBe(true);
+    }
+  });
+  it("names local things for a few countries, and flags false friends", () => {
+    expect(lookup("CPAM", "MA", glossary, countryPacks).kind).toBe("glossary");
+    const ma = lookup("ameli", "MA", glossary, countryPacks);
+    expect(ma.kind === "equivalent" && ma.equivalent.local).toMatch(/CNSS/);
+    const br = lookup("mairie", "BR", glossary, countryPacks);
+    expect(br.kind === "equivalent" && br.equivalent.differences.join(" ")).toMatch(/prefeitura is a city hall/);
+    const us = lookup("ameli", "US", glossary, countryPacks);
+    expect(us).toMatchObject({ kind: "glossary", reason: "none" });
+  });
+  it("a country with no pack still gets the plain glossary meaning", () => {
+    expect(countryPacks.JP).toBeUndefined();
+    expect(lookup("prefecture", "JP", glossary, countryPacks)).toMatchObject({ kind: "glossary", reason: "nopack" });
+  });
+});

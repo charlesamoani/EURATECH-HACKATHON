@@ -42,12 +42,28 @@ export function suggest(query: string, glossary: GlossaryTerm[], max = 6): Gloss
     .slice(0, max);
 }
 
-/** Glossary terms near a query: whole query first, then each word. Can be empty for gibberish. */
+/**
+ * Glossary terms near a query: whole query first, then terms scored by the query's
+ * words (a word that is the whole term counts most, then a word inside the term,
+ * then part of a word). Can be empty for gibberish.
+ */
 export function closestTerms(query: string, glossary: GlossaryTerm[], max = 3): GlossaryTerm[] {
   const found: GlossaryTerm[] = [...suggest(query, glossary, max)];
-  for (const w of normaliseTerm(query).split(" ").filter((x) => x.length >= 3)) {
-    for (const t of suggest(w, glossary, max)) if (!found.includes(t)) found.push(t);
-  }
+  const words = normaliseTerm(query).split(" ").filter((x) => x.length >= 3);
+  const scored = glossary
+    .map((t) => {
+      const keys = [t.fr, t.id, ...t.aliases].map(normaliseTerm);
+      let score = 0;
+      for (const w of words) {
+        if (keys.some((k) => k === w)) score += 3;
+        else if (keys.some((k) => k.split(" ").includes(w))) score += 2;
+        else if (keys.some((k) => k.includes(w))) score += 1;
+      }
+      return { t, score };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score);
+  for (const { t } of scored) if (!found.includes(t)) found.push(t);
   return found.slice(0, max);
 }
 

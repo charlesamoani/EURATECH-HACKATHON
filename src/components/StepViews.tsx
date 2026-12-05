@@ -19,6 +19,7 @@ import { buttonVariants } from "./ui/button";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/journey/dates";
 import { glossary } from "@/lib/content";
+import { LinkedText, linkAll } from "./TermLink";
 
 function useNeedsTitles(ids: string[], mode: "guided" | "standard" | "expert"): string {
   const steps = usePlan();
@@ -125,6 +126,7 @@ export function StepScreen({ step, index, total }: { step: PlanStep; index: numb
   const { done, toggle, justDone } = useStatus(step);
   const speech = [title, why, ...how.map((h, i) => `${i + 1}. ${h}`)].join(". ");
   const needs = useNeedsTitles(step.needsFirst, mode);
+  const [whyLinks, ...howLinks] = linkAll([why, ...how]);
 
   return (
     <article className="mx-auto max-w-xl">
@@ -153,7 +155,9 @@ export function StepScreen({ step, index, total }: { step: PlanStep; index: numb
         </div>
         <div className="p-6 sm:p-8">
           <h1 className="font-display text-[1.9rem] font-extrabold leading-tight sm:text-4xl">{title}</h1>
-          <p className="mt-3 text-xl leading-relaxed text-graphite">{why}</p>
+          <p className="mt-3 text-xl leading-relaxed text-graphite">
+            <LinkedText segs={whyLinks} />
+          </p>
           <DetourNote step={step} />
           {step.words.length > 0 && (
             <div className="mt-4 flex flex-wrap items-center gap-1">
@@ -172,7 +176,9 @@ export function StepScreen({ step, index, total }: { step: PlanStep; index: numb
             {how.map((h, i) => (
               <li key={i} className="flex items-center gap-4 rounded-[var(--radius-card)] bg-papier p-4">
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-encre font-display text-lg font-extrabold text-white">{i + 1}</span>
-                <span className="text-lg font-semibold text-nuit">{h}</span>
+                <span className="text-lg font-semibold text-nuit">
+                  <LinkedText segs={howLinks[i]} />
+                </span>
               </li>
             ))}
           </ol>
@@ -248,6 +254,7 @@ export function StepCard({ step, headingLevel = 1 }: { step: PlanStep; headingLe
   const mode = "standard";
   const H = headingLevel === 1 ? "h1" : "h2";
   const how = pickList(step.how, mode);
+  const [whyLinks, ...howLinks] = linkAll([pickCopy(step.why, mode), ...how]);
   return (
     <article className="overflow-hidden rounded-[var(--radius-card)] border border-brume bg-white">
       <div className="flex items-start gap-4 p-5 sm:p-7">
@@ -266,7 +273,9 @@ export function StepCard({ step, headingLevel = 1 }: { step: PlanStep; headingLe
             {step.infoOnly && <span className="rounded-full bg-papier px-2.5 py-1 text-[13px] font-semibold text-graphite">{t("step.infoonly")}</span>}
           </div>
           <H className="mt-3 font-display text-2xl font-extrabold leading-tight sm:text-3xl">{pickCopy(step.title, mode)}</H>
-          <p className="mt-2 text-[17px] leading-relaxed text-graphite">{pickCopy(step.why, mode)}</p>
+          <p className="mt-2 text-[17px] leading-relaxed text-graphite">
+            <LinkedText segs={whyLinks} />
+          </p>
           <DetourNote step={step} />
           <WhyForYou step={step} className="mt-4" />
           {step.dueDate && step.windowEnd && (
@@ -291,7 +300,9 @@ export function StepCard({ step, headingLevel = 1 }: { step: PlanStep; headingLe
             {how.map((h, i) => (
               <li key={i} className="flex gap-3">
                 <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brume text-[13px] font-bold text-encre">{i + 1}</span>
-                <span className="text-[16px] text-nuit">{h}</span>
+                <span className="text-[16px] text-nuit">
+                  <LinkedText segs={howLinks[i]} />
+                </span>
               </li>
             ))}
           </ol>
@@ -343,6 +354,8 @@ export function StepRow({ step, defaultOpen = false }: { step: PlanStep; default
     .map((w) => glossary.find((g) => g.id === w))
     .filter(Boolean)
     .map((g) => g!.fr);
+  const rowHow = pickList(step.how, mode);
+  const [whyLinks, ...howLinks] = linkAll([pickCopy(step.why, mode), ...rowHow]);
   return (
     <li className="border-b border-brume last:border-b-0">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 font-mono text-[13px] sm:flex-nowrap">
@@ -376,11 +389,15 @@ export function StepRow({ step, defaultOpen = false }: { step: PlanStep; default
               ))}
             </p>
           )}
-          <p className="text-graphite">{pickCopy(step.why, mode)}</p>
+          <p className="text-graphite">
+            <LinkedText segs={whyLinks} />
+          </p>
           <WhyForYou step={step} />
           <ul className="list-inside list-disc text-nuit">
-            {pickList(step.how, mode).map((h) => (
-              <li key={h}>{h}</li>
+            {rowHow.map((h, i) => (
+              <li key={h}>
+                <LinkedText segs={howLinks[i]} />
+              </li>
             ))}
           </ul>
           {step.bring.length > 0 && <p className="text-graphite">Bring: {step.bring.map((b) => b.label).join(" · ")}</p>}

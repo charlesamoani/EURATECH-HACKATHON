@@ -1,0 +1,118 @@
+{
+  "country": "CN",
+  "countryName": "China",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "CN",
+      "local": "Street office or civil affairs bureau",
+      "status": "draft",
+      "same": [
+        "Local council services"
+      ],
+      "differences": [
+        "A town hall abroad cannot issue French civil records. French records come from the French mairie where the event was registered."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "CN",
+      "local": "Public security bureau, exit-entry administration (for foreigners)",
+      "status": "draft",
+      "same": [
+        "Handles residence of foreigners"
+      ],
+      "differences": [
+        "In France the préfecture handles residence permits and other State matters."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "CN",
+      "local": "Notarial birth certificate (notary office)",
+      "status": "draft",
+      "same": [
+        "Official record of birth"
+      ],
+      "differences": [
+        "France often asks for a full copy that names both parents. If it is not in French, a sworn translation is needed, and sometimes an apostille or legalisation."
+      ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "CN",
+      "local": "Notarial certificate of no criminal record (police record, then notary office)",
+      "status": "draft",
+      "same": [
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the French national criminal record service. A China certificate covers China only."
+      ]
+    },
+    {
+      "termId": "ameli",
+      "country": "CN",
+      "local": "Basic medical insurance (urban employee or resident scheme)",
+      "status": "draft",
+      "same": [
+        "Pays back part of health costs"
+      ],
+      "differences": [
+        "Cover at home does not carry over. In France you register with French health insurance (Ameli)."
+      ]
+    },
+    {
+      "termId": "impots",
+      "country": "CN",
+      "local": "State Taxation Administration",
+      "status": "draft",
+      "same": [
+        "The national tax administration"
+      ],
+      "differences": [
+        "In France you file a yearly income return even with low or no income; the notice is often asked for by other offices."
+      ]
+    },
+    {
+      "termId": "caf",
+      "country": "CN",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No single office known that pays both family and housing aid as the CAF does (to confirm with a reviewer)."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "Street office or township",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "County or district",
+      "status": "draft"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "Prefecture-level city government",
+      "status": "draft"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "Province",
+      "status": "draft"
+    }
+  ],
+  "openPoints": [
+    "A reviewer from China must confirm each local name before it is marked sourced.",
+    "French offices may also ask for a translation of a notarial certificate: to confirm."
+  ]
+}

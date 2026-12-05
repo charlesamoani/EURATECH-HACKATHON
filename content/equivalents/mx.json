@@ -1,0 +1,117 @@
+{
+  "country": "MX",
+  "countryName": "Mexico",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "MX",
+      "local": "Ayuntamiento; births: Registro Civil",
+      "status": "draft",
+      "same": [
+        "Local council services"
+      ],
+      "differences": [
+        "Births in Mexico are registered with the Registro Civil."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "MX",
+      "local": "State government; Instituto Nacional de Migración for foreigners",
+      "status": "draft",
+      "same": [
+        "Represents government in an area"
+      ],
+      "differences": [
+        "In France the préfecture handles residence permits."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "MX",
+      "local": "Acta de nacimiento (Registro Civil)",
+      "status": "draft",
+      "same": [
+        "Official record of birth"
+      ],
+      "differences": [
+        "France often asks for a full copy that names both parents. If it is not in French, a sworn translation is needed, and sometimes an apostille or legalisation."
+      ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "MX",
+      "local": "Constancia de antecedentes no penales",
+      "status": "draft",
+      "same": [
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the French national criminal record service. A Mexico certificate covers Mexico only."
+      ]
+    },
+    {
+      "termId": "ameli",
+      "country": "MX",
+      "local": "IMSS (employees) or IMSS-Bienestar",
+      "status": "draft",
+      "same": [
+        "Pays back part of health costs"
+      ],
+      "differences": [
+        "Cover at home does not carry over. In France you register with French health insurance (Ameli)."
+      ]
+    },
+    {
+      "termId": "impots",
+      "country": "MX",
+      "local": "SAT, Servicio de Administración Tributaria",
+      "status": "draft",
+      "same": [
+        "The national tax administration"
+      ],
+      "differences": [
+        "In France you file a yearly income return even with low or no income; the notice is often asked for by other offices."
+      ]
+    },
+    {
+      "termId": "caf",
+      "country": "MX",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No single office known that pays both family and housing aid as the CAF does (to confirm with a reviewer)."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "Municipio (presidente municipal)",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "",
+      "status": "none"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "Instituto Nacional de Migración (for foreigners)",
+      "status": "draft"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "Estado (gobernador)",
+      "status": "draft"
+    }
+  ],
+  "openPoints": [
+    "A reviewer from Mexico must confirm each local name before it is marked sourced."
+  ]
+}

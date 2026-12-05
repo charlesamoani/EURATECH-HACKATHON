@@ -247,6 +247,14 @@ export const GlossaryTerm = z.object({
   note: z.string().optional(),
   redFlag: z.boolean().optional(),
   status: z.enum(["draft", "sourced"]),
+  /** A line as it might appear on a French letter or form, and what it means. No figures. */
+  example: z.object({ fr: z.string().min(1), en: z.string().min(1) }),
+  /** Journey and playbook step ids where the term appears (generated: npm run glossary:steps). */
+  steps: z.array(z.string()).default([]),
+  /** Extra written forms to link in step copy (plurals, short forms). The French form is always linked. */
+  forms: z.array(z.string()).default([]),
+  /** false: never link this term inside step copy (too common a word). */
+  link: z.boolean().default(true),
 });
 export type GlossaryTerm = z.infer<typeof GlossaryTerm>;
 export const GlossaryFile = z.array(GlossaryTerm);

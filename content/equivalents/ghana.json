@@ -135,6 +135,19 @@
       "differences": [
         "French social security also covers health; in Ghana health is NHIS."
       ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "GH",
+      "local": "Police criminal record report (CID, Ghana Police Service)",
+      "status": "draft",
+      "same": [
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the French national criminal record service. A Ghanaian report covers Ghana only.",
+        "If it is not in French, a sworn translation is needed."
+      ]
     }
   ],
   "levels": [

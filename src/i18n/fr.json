@@ -407,5 +407,9 @@
   "today.french": "Comment est votre français ?",
   "today.french.beginner": "Je débute",
   "today.french.intermediate": "Je me débrouille",
-  "today.french.fluent": "À l'aise"
+  "today.french.fluent": "À l'aise",
+  "words.example": "Exemple",
+  "words.explainterm": "Que veut dire {term} ?",
+  "words.close": "Fermer",
+  "words.more": "Plus dans Mots"
 }
