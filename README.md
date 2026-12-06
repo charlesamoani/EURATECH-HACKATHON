@@ -36,7 +36,7 @@ Rehearse a date with `?today=YYYY-MM-DD` on any app page.
 5. **Pre-Flight Check** then **Load sample files (first try)** then **Check against the list**: RED, AMBER and GREY items with how to fix. Then **Load corrected sample files**: no blocking issues, one item to review.
 6. **Letter Scanner**: the prefecture sample stops and hands off to a person. The OFII sample gives a plain summary, dates and a draft.
 7. **Me**: export, import, erase, load the sample profile.
-8. **Ask Cachet AI**: tap **Health** to see the health-cover topic, where you are on your own Ameli step, and cards to open the step, find the nearest CPAM and open Ameli. Ask "What should I do next?" for your next open steps with their dates.
+8. **Ask Cachet AI**: tap **Health** to see the health-cover topic, where you are on your own Ameli step, and cards to open the step, find the nearest CPAM and open Ameli. Ask "What should I do next?" for your next open steps with their dates. Ask "I am looking for accommodation in Lille": the housing topic, the ADIL, and a card offering to add "Look for a home" to the plan; press it, then open the task from Path and remove it. Ask "I have opened my bank account" for a card that offers to mark the step as completed. Ask "I have a fever, what should I take?" to see the medical stop.
 
 ## What is real and what is mocked
 
@@ -55,8 +55,33 @@ Rehearse a date with `?today=YYYY-MM-DD` on any app page.
 | Worker, family and founder journeys | Short first outlines (D1) from service-public.gouv.fr pages, labelled as not reviewed |
 | Map of offices | Real: public directory (DILA) and IGN geocoding and tiles, fetched by this site's server |
 | Services list | Real public services and one association, no partners (`content/services.json`) |
-| Ask Cachet AI (everyday topics, personal context, action cards) | Real, deterministic retrieval (`src/lib/assistant`). Gemini only rewords the snippets when the person allows it and the server has a key; every answer is checked by code before it is shown |
+| Ask Cachet AI (38 everyday topics, personal context, action cards, plan proposals) | Real, deterministic retrieval (`src/lib/assistant`). Gemini only rewords the snippets when the person allows it and the server has a key; every answer is checked by code before it is shown. Without a key, the same answer comes from the list, unchanged |
 | Organisation enquiries and dashboard | Real, switched on by `ENQUIRY_PUBLIC_KEY` and `PARTNER_DASHBOARD_TOKEN`; tested end to end on 2026-12-06 with a throwaway key |
+
+## Ask Cachet AI
+
+The model reads, the code decides. Cachet's code reads the question's intent (`src/lib/assistant/intents.ts`), runs the tools below itself, and builds the answer from the sourced registry. The model, when allowed, only rewords the snippets it is given and cites them; it never calls a tool and never sees the database.
+
+| Tool | Access | Runs on | What it does |
+| --- | --- | --- | --- |
+| readProfile | read | device | Country, town, situation, arrival and permit, only with "Use my profile and plan" on |
+| readPlan, readTaskStatus | read | device, ids to server | The plan's steps, statuses and dates, sent as ids only |
+| readCheckResults | read | device, ids to server | The last document check: list used, date, number of items to review |
+| searchOfficial | read | both | Topics, glossary terms, steps and facts from the registry |
+| compareCountry | read | both | The closest equivalent in the person's country, marked draft or sourced |
+| searchServices | read | both | Public services and associations, with their relation to Cachet |
+| openMap | read | server | Offices near the person, from the public directory |
+| officialProcedure | read | both | The official page for a topic, step or fact |
+| proposeTask | propose | device | A card offering to add a topic's task to the plan |
+| proposeStatus | propose | device | A card offering to mark a matched step as completed or blocked |
+
+A proposal changes nothing. The plan changes only when the person presses the button on the card, on their device; the card then says "Added" or "Changed", with a link. A task can be removed from its step page.
+
+What is needed for AI rewording (the rest works without it):
+
+- `GEMINI_API_KEY`: a Google AI Studio key, set on the server only (Vercel project settings or `.env.local`), never in client code.
+- `AI_TIER=paid` when `DEMO_MODE=true`; with `DEMO_MODE` off, a key is enough. `AI_MODEL` is optional.
+- Without them, `/api/assistant` answers `503 NOT_CONFIGURED` and the page says "AI answers are off on this server" and keeps the answer from the list. A rate limit gives "busy", an invalid AI answer is dropped and the list answer stays.
 
 ## Backend (Neon)
 
@@ -197,9 +222,20 @@ Choices made where the brief left room. The simpler option was taken each time.
 - The dashboard (`/organisations/dashboard`) is for the person who runs Cachet, opened with `PARTNER_DASHBOARD_TOKEN`, not a login for each partner: accounts are out of scope (rule 4). It shows the pipeline by status, counted visits per listing and month, and the sealed enquiries, which it opens in the browser with the private key pasted into the tab. Enquiries can be deleted from there. Partners get their monthly totals from the operator.
 - `content/services.json` is part of the site's code that browsers download, so a prospect written there would be visible to anyone who looks. Keep confidential prospects out of the repository; the file is for what can be public.
 - **Ask Cachet AI** replaces the Ask page and keeps its rule: retrieval decides what is said, the AI may only reword the snippets it cites. The brief arrived cut off at section 4B (healthcare), so the everyday categories were taken from its first section: admin, health, housing, banking, work, tax, transport, family and school, emergencies. Each has a starter question on the page.
-- Everyday answers come from `content/topics.json`: 15 short orientations written by Cachet, each with the glossary terms and facts it leans on, the official page (opened on 2026-12-06) and, where useful, the kind of office for the map and the public services to open. A topic's text may not contain a digit (the schema refuses it), so no amount, date or deadline can hide there. Figures come only from `facts.json`.
+- Everyday answers come from `content/topics.json`: 38 short orientations written by Cachet in English and French, each with the glossary terms and facts it leans on, the official page (opened on 2026-12-06) and, where useful, the kind of office for the map, the public services to open and a task the person can add. A topic's text may not contain a digit (the schema refuses it), so no amount, date or deadline can hide there. Figures come only from `facts.json`.
+- The brief asks for "dynamic retrieval, not manually written answers". Rules 1 and 2 forbid the AI from adding a requirement, fee or deadline and require a source and a date for every fact, so "dynamic" here means retrieval at question time from a registry where each entry carries its official page and the date it was checked, and the AI only rewords. Nothing is searched live on the web. When nothing matches, the page says so and offers service-public.gouv.fr and France Services instead of guessing.
+- The rest of the brief (sections 4B to 15) added health (GP and specialist), housing search, guarantor and Visale, landlord documents, checks before signing, the electricity bill, bank cards and fees, contracts, payslips, rights at work, interviews, alternance, internships, the university system, CROUS, transport, recycling, the tax notice and benefits. Sources are service-public.gouv.fr, ameli.fr, mesquestionsdargent.fr (Banque de France), code.travail.gouv.fr, francetravail.fr, etudiant.gouv.fr, Campus France, energie-info.fr, ANIL, Ilévia, the Métropole Européenne de Lille and mesdroitssociaux.gouv.fr. Three orientation topics (first steps, French administration, family first steps) have no single official page and say so.
+- The ADIL listing is the Nord and Pas-de-Calais one: Cachet's local area is Lille. Another area would need its own ADIL.
+- Write tools are proposals (see "Ask Cachet AI" above). A task is offered only when no step of the plan already answered the question and no step has the same title; a status change only when the person says they did a step, or are stuck on one, and that step matched. Nothing is proposed without a plan, or with "Use my profile and plan" off. An added task has no date, because no official source gives one.
+- Medical questions (a symptom with "I", "my" or a worry, or "what should I take") stop before retrieval and the AI: the answer says Cachet cannot give medical advice and shows the emergency numbers (as facts) and the Annuaire santé. The server refuses them too (422). Words like "diagnostic" (the housing energy report) or "is it serious" without a symptom do not trigger it.
+- Card numbers, IBANs, long ID numbers and anything after "password", "PIN", "mot de passe" or "code secret" are replaced by "[removed]" on the device before the question is stored or sent, and again on the server. The answer says so and asks the person not to share them.
+- Conversations are deleted from the device after 90 days without use (checked when the page opens). The page says so under the question box.
+- Suggested questions change with the profile: not arrived yet or nothing done in the plan gives first-steps questions, then three for the person's situation (student, employee, family, refugee, founder); once steps are done, the situation's questions and renewal, moving and letters. A test checks every suggestion finds an answer in English and French.
+- Words like "French", "France", "explain" and "help" are ignored when matching, so "Explain my French payslip" finds the payslip and not every step with "French" in its title. When a topic matched and the person has a journey, steps of other journeys are not used.
+- A glossary word that names an office (CPAM, CAF, préfecture) gives a map card only when the question is about the word itself; when a topic answered, its own office is used, so a worker asking about housing does not see a CROUS card.
+- "How far am I?" needs words about the plan ("which steps are blocked", "my progress"); "my card was blocked" is not read as a question about the plan.
 - Emergency numbers (15, 17, 18, 112, 114) are facts with a source (service-public.gouv.fr F33954, read on 2026-12-06). The page does not say calls are free, because no fact says so yet.
-- The bank topic has no official page: none was found that explains opening an account for a newcomer in plain terms. It leans on the RIB and droit au compte glossary terms; the bank step of the person's plan appears beside it when it matches.
+- The bank topic uses service-public.gouv.fr F2417 (droit au compte) and warns never to share card codes.
 - Personal answers use the person's own plan, sent as step ids and statuses only. The text ("In your plan, X is not started") is rebuilt from the registry by the same pure function on the device and on the server, so the AI can only repeat what the plan already says. "What should I do next?", "How is my progress?" and "Are my documents ready?" get the next open steps, the count of completed steps and the last document check (as items to review, never a decision). Asking what to do about a topic does not pull in the whole plan.
 - When the person has a journey, only that journey's steps are used if any match; a student step is not shown to a worker. Facts that merely share two words with the question are used only when no topic or step answered.
 - Action cards under an answer are chosen by fixed rules, at most four: the emergency call first, then steps in the person's plan, a document check for a renewal (only a list written for the person's category), the nearest office on the map (`/app/map?cat=...`) and the official site. Visits to a public service are never counted.
@@ -227,6 +263,9 @@ Choices made where the brief left room. The simpler option was taken each time.
 - Country document rules need review by a person who knows each country's civil registry.
 - Playbook steps are drafts: an advisor should review them.
 - The fact `tenant.insurance` cites service-public.gouv.fr F2034, which on 2026-12-06 showed a page about the "garantie décennale" (builders' insurance), not tenant insurance. Find the right page and re-check the fact.
-- Everyday topics in `content/topics.json` are written by Cachet and need review by a French admin specialist; the bank topic has no official page.
+- Everyday topics in `content/topics.json` are written by Cachet in English and French and need review by a French admin specialist.
+- A lost, stolen or blocked bank card has no topic yet: no official page was checked for it. Today the word "card" matches the residence card step instead; a topic with an official source would fix it.
+- Glossary definitions and journey titles exist in English only, so a French-speaking person sees English definitions under "Mot" and an English situation name.
+- Bank, energy and phone providers are not listed: the brief allows commercial links if disclosed, but none is signed, and providers are never ranked because they pay.
 - The landing page logs a hydration warning in development: the country list names Hong Kong differently on the server and in the browser (`Intl.DisplayNames`).
 - Ask Cachet AI was tested without an AI key on this machine (answers from the list we use). The AI rewording with personal context has not been run against live Gemini.

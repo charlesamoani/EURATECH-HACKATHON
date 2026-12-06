@@ -4,20 +4,28 @@ import { ASSISTANT_SYSTEM } from "@/lib/ai/prompts";
 import { AssistantIn, AssistantOut, checkAnswer, redFlagQuestion } from "@/lib/assistant/answer";
 import { retrieve } from "@/lib/assistant/retrieve";
 import { JourneyId } from "@/lib/contracts";
+import { medicalAdviceQuestion } from "@/lib/safety/medical";
+import { redactSensitive } from "@/lib/safety/sensitive";
 
 /**
  * The assistant. Retrieval runs here from the registry; the model only rewords the
  * snippets and cites them; the answer is checked before it leaves. A red-flag question
- * never reaches the model. Nothing is stored and the question is never logged.
+ * never reaches the model, nor does a request for medical advice. A card number, an
+ * IBAN or a password is removed before anything else. The model calls no tools: the
+ * code ran them (retrieval, the person's plan as ids). Nothing is stored and the
+ * question is never logged.
  */
 export async function POST(req: Request) {
   const g = await guard(req, undefined, 32 * 1024);
   if (g) return errorJson(g);
   const parsed = AssistantIn.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return errorJson({ status: 400, code: "BAD_REQUEST", message: "The request was not understood." });
-  const { question, situation, language, history, plan, earlier } = parsed.data;
+  const { situation, language, plan, earlier } = parsed.data;
+  const question = redactSensitive(parsed.data.question).text;
+  const history = parsed.data.history.map((h) => ({ ...h, text: redactSensitive(h.text).text }));
 
   if (redFlagQuestion(question).length) return errorJson({ status: 422, code: "RED_FLAG", message: "This needs a person, not an AI." });
+  if (medicalAdviceQuestion(question)) return errorJson({ status: 422, code: "MEDICAL", message: "Cachet does not give medical advice. Ask a doctor or a pharmacist." });
   if (process.env.DEMO_MODE === "true" && process.env.AI_TIER !== "paid") {
     return errorJson({ status: 503, code: "NOT_CONFIGURED", message: "AI answers are off in this demo." });
   }

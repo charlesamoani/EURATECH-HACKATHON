@@ -10,7 +10,7 @@
 import { z } from "zod";
 import { allSteps, packs } from "../content";
 import { StepStatus, type PlanStep, type Report } from "../contracts";
-import { stripAccents } from "../engine/fuzzy";
+import { intentsOf } from "./intents";
 
 const ISO = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
@@ -37,24 +37,36 @@ export function summarisePlan(plan: Pick<PlanStep, "id" | "status" | "dueDate" |
   };
 }
 
-const STATUS_WORDS: Record<z.infer<typeof StepStatus>, string> = {
-  todo: "not started",
-  in_progress: "in progress",
-  checked: "documents checked",
-  done: "completed",
-  blocked: "blocked",
-  needs_review: "needs review",
+type L = "en" | "fr";
+const STATUS_WORDS: Record<L, Record<z.infer<typeof StepStatus>, string>> = {
+  en: { todo: "not started", in_progress: "in progress", checked: "documents checked", done: "completed", blocked: "blocked", needs_review: "needs review" },
+  fr: { todo: "pas commencée", in_progress: "en cours", checked: "documents contrôlés avec la liste", done: "terminée", blocked: "bloquée", needs_review: "à revoir" },
 };
+const W = {
+  en: {
+    date: (d: string) => `, with a date of ${d}`,
+    step: (line: string) => `In your plan, ${line}.`,
+    next: (lines: string) => `Your next open steps: ${lines}.`,
+    progress: (done: number, all: number) => `You have completed ${done} of ${all} steps.`,
+    blocked: (l: string) => ` Blocked: ${l}.`,
+    review: (l: string) => ` Needs review: ${l}.`,
+    check: (title: string, on: string, n: number) => `Your last check against the list "${title}", on ${on}, found ${n} items to review. It is not a decision: the office decides.`,
+    is: "is",
+  },
+  fr: {
+    date: (d: string) => `, avec une date au ${d}`,
+    step: (line: string) => `Dans votre plan, ${line}.`,
+    next: (lines: string) => `Vos prochaines étapes ouvertes : ${lines}.`,
+    progress: (done: number, all: number) => `Vous avez terminé ${done} étapes sur ${all}.`,
+    blocked: (l: string) => ` Bloquées : ${l}.`,
+    review: (l: string) => ` À revoir : ${l}.`,
+    check: (title: string, on: string, n: number) => `Votre dernier contrôle avec la liste « ${title} », le ${on}, a trouvé ${n} points à revoir. Ce n'est pas une décision : c'est le guichet qui décide.`,
+    is: "est",
+  },
+} as const;
 
 const titleOf = (id: string) => allSteps().find((s) => s.id === id)?.title.standard;
 
-const has = (q: string, words: string[]) => {
-  const n = ` ${stripAccents(q).toLowerCase().replace(/[^a-z0-9]+/g, " ")} `;
-  return words.some((w) => n.includes(` ${w} `));
-};
-const NEXT_WORDS = ["next", "plan", "now", "first", "priority", "priorities", "todo", "start", "prochaine", "prochain", "etape", "etapes", "maintenant", "commencer", "after arriving"];
-const PROGRESS_WORDS = ["progress", "done", "completed", "finished", "blocked", "status", "how far", "avancement", "termine", "bloque"];
-const CHECK_WORDS = ["document", "documents", "papers", "dossier", "check", "checked", "checklist", "renewal", "renew", "pieces", "justificatifs", "verifier", "renouvellement"];
 
 export type PersonalSnippet = { id: string; kind: "mine"; ref: string; text: string };
 
@@ -63,21 +75,23 @@ export type PersonalSnippet = { id: string; kind: "mine"; ref: string; text: str
  * the status of each matched step that is in the plan, and, when the question asks,
  * the next open steps, progress, or the last document check.
  */
-export function personalSnippets(question: string, summary: PlanSummary | undefined, matchedStepIds: string[]): PersonalSnippet[] {
+export function personalSnippets(question: string, summary: PlanSummary | undefined, matchedStepIds: string[], locale: L = "en"): PersonalSnippet[] {
   if (!summary) return [];
+  const w = W[locale];
+  const intents = intentsOf(question);
   const steps = summary.steps.filter((s) => titleOf(s.id));
   const out: PersonalSnippet[] = [];
-  const line = (s: PlanSummary["steps"][number]) => `"${titleOf(s.id)}" is ${STATUS_WORDS[s.status]}${s.due ? `, with a date of ${s.due}` : ""}`;
+  const line = (s: PlanSummary["steps"][number]) => `"${titleOf(s.id)}" ${w.is} ${STATUS_WORDS[locale][s.status]}${s.due ? w.date(s.due) : ""}`;
 
   for (const id of matchedStepIds) {
     const s = steps.find((x) => x.id === id);
-    if (s) out.push({ id: `me:step:${s.id}`, kind: "mine", ref: s.id, text: `In your plan, ${line(s)}.` });
+    if (s) out.push({ id: `me:step:${s.id}`, kind: "mine", ref: s.id, text: w.step(line(s)) });
   }
   const open = steps.filter((s) => s.status !== "done");
-  if (has(question, NEXT_WORDS) && open.length) {
-    out.push({ id: "me:next", kind: "mine", ref: open[0].id, text: `Your next open steps: ${open.slice(0, 3).map(line).join("; ")}.` });
+  if (intents.has("next") && open.length) {
+    out.push({ id: "me:next", kind: "mine", ref: open[0].id, text: w.next(open.slice(0, 3).map(line).join("; ")) });
   }
-  if (has(question, PROGRESS_WORDS) && steps.length) {
+  if (intents.has("progress") && steps.length) {
     const done = steps.filter((s) => s.status === "done").length;
     const blocked = steps.filter((s) => s.status === "blocked").map((s) => `"${titleOf(s.id)}"`);
     const review = steps.filter((s) => s.status === "needs_review").map((s) => `"${titleOf(s.id)}"`);
@@ -85,16 +99,16 @@ export function personalSnippets(question: string, summary: PlanSummary | undefi
       id: "me:progress",
       kind: "mine",
       ref: "",
-      text: `You have completed ${done} of ${steps.length} steps.${blocked.length ? ` Blocked: ${blocked.join(", ")}.` : ""}${review.length ? ` Needs review: ${review.join(", ")}.` : ""}`,
+      text: `${w.progress(done, steps.length)}${blocked.length ? w.blocked(blocked.join(", ")) : ""}${review.length ? w.review(review.join(", ")) : ""}`,
     });
   }
   const last = summary.checks.find((c) => packs[c.packId]);
-  if (last && has(question, CHECK_WORDS)) {
+  if (last && intents.has("check")) {
     out.push({
       id: "me:check",
       kind: "mine",
       ref: last.packId,
-      text: `Your last check against the list "${packs[last.packId].title}", on ${last.on}, found ${last.review} items to review. It is not a decision: the office decides.`,
+      text: w.check(packs[last.packId].title, last.on, last.review),
     });
   }
   return out;

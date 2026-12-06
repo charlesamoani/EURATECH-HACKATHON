@@ -43,6 +43,7 @@ const STOP = new Set(
   (
     "the a an and or of to in on for with from at by is are was be do does did i me my you your we our it this that what which who how when where why can could should would will " +
     "need get have has there their them about into than then also just still any some much many more most very please hello hi thanks thank " +
+    "french france explain tell understand know information help " +
     "le la les un une des du de d l et ou a au aux en dans sur pour par avec est sont je j me mon ma mes vous votre vos nous notre il elle ce cette que qui quoi comment quand ou pourquoi " +
     "faire fait dois doit peux peut besoin merci bonjour"
   ).split(" "),
@@ -117,8 +118,9 @@ export function retrieve(question: string, ctx: RetrieveContext = {}): Snippet[]
 
   // 0. Everyday topics: a short orientation and the official page.
   const topicHits = matchTopics(q);
+  const l = ctx.locale === "fr" ? "fr" : "en";
   for (const t of topicHits)
-    add({ id: `topic:${t.id}`, kind: "topic", ref: t.id, text: `${t.title.en}: ${t.text}`, sourceUrl: t.sourceUrl, sourceLabel: t.sourceLabel, checkedOn: t.checkedOn });
+    add({ id: `topic:${t.id}`, kind: "topic", ref: t.id, text: `${t.title[l]}: ${t.text[l]}`, sourceUrl: t.sourceUrl, sourceLabel: t.sourceLabel, checkedOn: t.checkedOn });
 
   // 1. Glossary terms named in the question, then those the topics lean on.
   const terms = matchTerms(q);
@@ -154,7 +156,8 @@ export function retrieve(question: string, ctx: RetrieveContext = {}): Snippet[]
   }
 
   // 3. Steps: only the person's own journey when it has a match (another journey's
-  // step, such as a student one for a worker, would be about someone else); any journey otherwise.
+  // step, such as a student one for a worker, would be about someone else). Any
+  // journey only when nothing else answered: no own step and no topic.
   const termIds = terms.map((t) => t.id);
   const own = ctx.journey ? journeys[ctx.journey]?.steps ?? [] : [];
   const rank = (steps: Step[]) =>
@@ -164,12 +167,12 @@ export function retrieve(question: string, ctx: RetrieveContext = {}): Snippet[]
       .sort((a, b) => b.score - a.score)
       .slice(0, 3);
   const ownRanked = rank(own);
-  const ranked = ownRanked.length ? ownRanked : rank(allSteps());
+  const ranked = ownRanked.length ? ownRanked : topicHits.length && ctx.journey ? [] : rank(allSteps());
   for (const { s } of ranked)
     add({ id: `step:${s.id}`, kind: "step", ref: s.id, text: stepText(s), sourceUrl: s.where.url, sourceLabel: s.where.label });
 
   // 3b. The person's own plan: where they are on the matched steps, and more when asked.
-  for (const p of personalSnippets(q, ctx.plan, ranked.map((r) => r.s.id))) add(p);
+  for (const p of personalSnippets(q, ctx.plan, ranked.map((r) => r.s.id), l)) add(p);
 
   // 4. Facts the topics cite, facts cited by those steps, then facts whose statement matches the question.
   const factIds = new Set<string>();

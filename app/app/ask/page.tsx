@@ -6,6 +6,9 @@ import {
   Brain,
   ClipboardCheck,
   ExternalLink,
+  FileText,
+  ListPlus,
+  MapPin,
   Loader2,
   MapPinned,
   MessageSquarePlus,
@@ -15,7 +18,7 @@ import {
   Trash2,
   UserRound,
 } from "lucide-react";
-import { useAppStore, type ChatMessage } from "@/store/useAppStore";
+import { CONVERSATION_DAYS, useAppStore, type ChatMessage } from "@/store/useAppStore";
 import { pickCopy, useMode, usePlan, useT } from "@/store/hooks";
 import { allSteps, glossary, journeys, packs } from "@/lib/content";
 import { getFact, toShown } from "@/lib/facts";
@@ -25,7 +28,13 @@ import { requestAiAnswer } from "@/lib/assistant/request";
 import { summarisePlan, type PlanSummary } from "@/lib/assistant/context";
 import { topicById } from "@/lib/assistant/topics";
 import { actionsFor, type ActionCard } from "@/lib/assistant/actions";
+import { proposalsFor, type Proposal } from "@/lib/assistant/tools";
+import { canBeTask } from "@/lib/assistant/tasks";
+import { startersFor } from "@/lib/assistant/starters";
+import { medicalAdviceQuestion } from "@/lib/safety/medical";
+import { redactSensitive } from "@/lib/safety/sensitive";
 import { listingById } from "@/lib/services/data";
+import { relationOf } from "@/lib/services/listings";
 import { fetchRuntimeConfig } from "@/lib/upload";
 import { explainAvailable } from "@/lib/words/explain";
 import { countryName } from "@/lib/countries";
@@ -39,7 +48,7 @@ import type { Profile } from "@/lib/contracts";
 const newId = () => `m-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 
 /** The categories offered as one-tap questions on an empty conversation. */
-const CATS = ["admin", "health", "housing", "money", "work", "tax", "transport", "family", "emergency"] as const;
+const CATS = ["admin", "health", "housing", "money", "work", "education", "tax", "transport", "family", "everyday", "emergency"] as const;
 
 function contextOf(p: Profile | null, useProfile: boolean, plan: PlanSummary | undefined): RetrieveContext {
   if (!p || !useProfile) return { locale: p?.language ?? "en" };
@@ -57,9 +66,11 @@ function SnippetView({ s }: { s: Snippet }) {
     if (!topic) return null;
     return (
       <li className="rounded-xl border-l-4 border-encre bg-papier p-4">
-        <p className="text-sm font-semibold text-none">{t(`ask.cat.${topic.category}`)}</p>
+        <p className="text-sm font-semibold text-none">
+          {t(`ask.cat.${topic.category}`)} · {t("ask.kind.topic")}
+        </p>
         <p className="mt-0.5 font-display text-lg font-bold text-nuit">{topic.title[lang]}</p>
-        <p className="mt-1 text-[15px] text-graphite">{topic.text}</p>
+        <p className="mt-1 text-[15px] text-graphite">{topic.text[lang]}</p>
         {topic.sourceUrl && (
           <a href={topic.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-encre hover:underline">
             {t("ask.official", { site: topic.sourceLabel ?? "" })} <ExternalLink size={13} aria-hidden />
@@ -158,6 +169,21 @@ function ActionCards({ cards }: { cards: ActionCard[] }) {
                 </p>
               </li>
             );
+          if (c.kind === "letter" || c.kind === "town" || c.kind === "setup") {
+            const href = c.kind === "letter" ? "/app/letter" : c.kind === "town" ? "/app/map" : "/start";
+            const Icon = c.kind === "letter" ? FileText : c.kind === "town" ? MapPin : ListPlus;
+            return (
+              <li key={c.kind}>
+                <Link href={href} className={base}>
+                  <Icon size={18} className="shrink-0 text-encre" aria-hidden />
+                  <span>
+                    <span className="block text-xs font-semibold text-none">{t(`ask.action.${c.kind}.sub`)}</span>
+                    <span className="font-semibold text-nuit">{t(`ask.action.${c.kind}`)}</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          }
           if (c.kind === "step") {
             const s = allSteps().find((x) => x.id === c.stepId);
             if (!s) return null;
@@ -205,8 +231,13 @@ function ActionCards({ cards }: { cards: ActionCard[] }) {
                 <a href={l.url} target="_blank" rel="noopener noreferrer" className={base}>
                   <ExternalLink size={18} className="shrink-0 text-encre" aria-hidden />
                   <span>
-                    <span className="block text-xs font-semibold text-none">{t("ask.action.site")}</span>
+                    <span className="block text-xs font-semibold text-none">
+                      {t("ask.action.site")} · {t(`services.kind.${l.kind}`)}
+                    </span>
                     <span className="font-semibold text-nuit">{l.name}</span>
+                    <span className="block text-xs text-graphite">
+                      {t(`services.rel.${relationOf(l)}`)}. {t(`services.disclose.${l.commercial.type}`)}
+                    </span>
                     <span className="sr-only"> {t("services.newtab")}</span>
                   </span>
                 </a>
@@ -220,6 +251,80 @@ function ActionCards({ cards }: { cards: ActionCard[] }) {
           );
         })}
       </ul>
+    </div>
+  );
+}
+
+const proposalKey = (p: Proposal) => (p.kind === "addTask" ? p.taskId : `${p.stepId}:${p.status}`);
+
+/** Changes Cachet suggests to the plan. Nothing changes until the person presses the button. */
+function ProposalCards({ proposals }: { proposals: Proposal[] }) {
+  const t = useT();
+  const mode = useMode();
+  const plan = usePlan();
+  const lang = useAppStore((st) => st.profile?.language ?? "en");
+  const addTask = useAppStore((st) => st.addTask);
+  const setStepStatus = useAppStore((st) => st.setStepStatus);
+  const [changed, setChanged] = useState<string[]>([]);
+  if (!proposals.length) return null;
+  return (
+    <div className="rounded-xl border-2 border-dashed border-encre/40 bg-white p-4">
+      <p className="text-sm font-bold uppercase tracking-wide text-none">{t("ask.prop.title")}</p>
+      <ul className="mt-2 space-y-3">
+        {proposals.map((p) => {
+          if (p.kind === "addTask") {
+            const topic = topicById(p.topicId);
+            if (!canBeTask(topic)) return null;
+            const inPlan = plan.some((s) => s.id === p.taskId);
+            return (
+              <li key={p.taskId}>
+                <p className="text-[15px] text-nuit">{t("ask.prop.add", { title: topic.task[lang] })}</p>
+                {inPlan ? (
+                  <p role="status" className="mt-2 flex flex-wrap items-center gap-3 text-sm font-semibold text-good">
+                    {t("ask.prop.added")}
+                    <Link href={`/app/step/${p.taskId}`} className="text-encre hover:underline">
+                      {t("ask.prop.open")} →
+                    </Link>
+                  </p>
+                ) : (
+                  <button type="button" onClick={() => addTask(p.topicId)} className={cn(buttonVariants({ size: "sm" }), "mt-2")}>
+                    <ListPlus size={15} aria-hidden /> {t("ask.prop.add.btn")}
+                  </button>
+                )}
+              </li>
+            );
+          }
+          const step = plan.find((s) => s.id === p.stepId);
+          if (!step) return null;
+          const key = `${p.stepId}:${p.status}`;
+          const done = changed.includes(key) || step.status === p.status;
+          return (
+            <li key={key}>
+              <p className="text-[15px] text-nuit">{t(p.status === "done" ? "ask.prop.done" : "ask.prop.blocked", { title: pickCopy(step.title, mode) })}</p>
+              {done ? (
+                <p role="status" className="mt-2 text-sm font-semibold text-good">
+                  {t("ask.prop.changed")}{" "}
+                  <Link href={`/app/step/${p.stepId}`} className="text-encre hover:underline">
+                    {t("ask.open.step")} →
+                  </Link>
+                </p>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStepStatus(p.stepId, p.status);
+                    setChanged((c) => [...c, key]);
+                  }}
+                  className={cn(buttonVariants({ size: "sm" }), "mt-2")}
+                >
+                  {t("ask.prop.yes")}
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-2 text-xs text-none">{t("ask.prop.note")}</p>
     </div>
   );
 }
@@ -252,10 +357,45 @@ function AnswerView({ m, ctx, onAsk, onAi, onRetry, aiState }: {
   aiState: "unknown" | "off" | "needs-consent" | "on";
 }) {
   const t = useT();
+  const mode = useMode();
   const plan = usePlan();
+  const profile = useAppStore((st) => st.profile);
   const snippets = useMemo(() => (m.question ? snippetsById(m.question, ctx, m.snippetIds) : []), [m.question, ctx, m.snippetIds]);
-  const cards = useMemo(() => actionsFor(snippets, ctx.journey, plan.map((p) => p.id)), [snippets, ctx.journey, plan]);
+  const cards = useMemo(
+    () => actionsFor(snippets, ctx.journey, plan.map((p) => p.id), 4, { question: m.question, hasProfile: !!profile, hasTown: !!profile?.city }),
+    [snippets, ctx.journey, plan, m.question, profile],
+  );
+  // Proposals only use the plan when the person lets Ask Cachet AI use it (ctx.plan is set then).
+  const proposals = useMemo(
+    () => (m.question && ctx.plan ? proposalsFor(m.question, snippets, { plan: plan.map((p) => ({ id: p.id, status: p.status, title: pickCopy(p.title, mode) })) }) : []),
+    [m.question, ctx.plan, snippets, plan, mode],
+  );
+  // A proposal stays on screen once shown, so the person sees "Added" or "Changed" after
+  // their click (recomputed against the new plan, it would simply vanish).
+  const [shown, setShown] = useState<Proposal[]>([]);
+  const fresh = proposals.filter((p) => !shown.some((q) => proposalKey(q) === proposalKey(p)));
+  if (fresh.length) setShown([...shown, ...fresh]);
+  const redacted = m.redacted?.length ? (
+    <p role="note" className="rounded-lg bg-warn-bg px-3 py-2 text-sm text-warn">
+      {t("ask.redacted")}
+    </p>
+  ) : null;
 
+  if (m.mode === "medical") {
+    const directory = listingById("annuaire-sante");
+    return (
+      <div className="space-y-3">
+        {redacted}
+        <p className="text-[16px] text-nuit">{t("ask.medical")}</p>
+        <ActionCards cards={[{ kind: "emergency" }, ...(directory ? [{ kind: "service" as const, listingId: directory.id, external: true }] : [])]} />
+        <ul className="grid gap-2">
+          {snippetsById("emergency numbers", { locale: ctx.locale }, ["fact:emergency.samu", "fact:emergency.eu"]).map((s) => (
+            <SnippetView key={s.id} s={s} />
+          ))}
+        </ul>
+      </div>
+    );
+  }
   if (m.mode === "handoff") {
     return (
       <div className="space-y-3">
@@ -267,8 +407,13 @@ function AnswerView({ m, ctx, onAsk, onAi, onRetry, aiState }: {
   if (m.mode === "nothing") {
     return (
       <div className="space-y-3">
+        {redacted}
         <p className="text-[16px] text-nuit">{t("ask.nothing")}</p>
-        <a href="https://www.france-services.gouv.fr" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-encre hover:underline">
+        <ActionCards cards={cards} />
+        <a href="https://www.service-public.gouv.fr" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 font-semibold text-encre hover:underline">
+          {t("ask.nothing.sp")} <ExternalLink size={14} aria-hidden />
+        </a>
+        <a href="https://www.france-services.gouv.fr" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 font-semibold text-encre hover:underline">
           {t("ask.nothing.fs")} <ArrowRight size={14} aria-hidden />
         </a>
         <FollowUps items={m.followUps} onAsk={onAsk} />
@@ -276,8 +421,13 @@ function AnswerView({ m, ctx, onAsk, onAi, onRetry, aiState }: {
     );
   }
 
+  // Concise by default: what matters most first, the rest one tap away.
+  const first = snippets.filter((s) => s.kind === "topic" || s.kind === "mine").concat(snippets.filter((s) => s.kind !== "topic" && s.kind !== "mine")).slice(0, 3);
+  const rest = snippets.filter((s) => !first.includes(s));
+
   return (
     <div className="space-y-4">
+      {redacted}
       {m.mode === "ai" ? (
         <div className="rounded-xl border border-brume bg-white p-4">
           <p className="flex items-center gap-1.5 text-sm font-semibold text-warn">
@@ -290,14 +440,25 @@ function AnswerView({ m, ctx, onAsk, onAi, onRetry, aiState }: {
       )}
 
       <ActionCards cards={cards} />
+      <ProposalCards proposals={shown} />
 
       <div>
         <p className="text-sm font-bold uppercase tracking-wide text-none">{t(m.mode === "ai" ? "ask.ai.sources" : "ask.rules.sources")}</p>
         <ul className="mt-2 grid gap-2">
-          {snippets.map((s) => (
+          {first.map((s) => (
             <SnippetView key={s.id} s={s} />
           ))}
         </ul>
+        {rest.length > 0 && (
+          <details className="mt-2">
+            <summary className="min-h-10 cursor-pointer py-2 text-sm font-semibold text-encre">{t("ask.more", { n: rest.length })}</summary>
+            <ul className="mt-1 grid gap-2">
+              {rest.map((s) => (
+                <SnippetView key={s.id} s={s} />
+              ))}
+            </ul>
+          </details>
+        )}
       </div>
 
       {m.aiNote && (
@@ -409,6 +570,10 @@ export default function AskPage() {
   const active = conversations.find((c) => c.id === activeId) ?? null;
   const earlier = useMemo(() => (prefs.memory ? conversations.filter((c) => c.id !== activeId).slice(0, 3).map((c) => c.title) : []), [prefs.memory, conversations, activeId]);
 
+  // Conversations not used for CONVERSATION_DAYS are deleted from the device.
+  useEffect(() => {
+    useAppStore.getState().pruneConversations();
+  }, []);
   useEffect(() => {
     fetchRuntimeConfig()
       .then((cfg) => setAiAvailable(explainAvailable(cfg)))
@@ -461,7 +626,10 @@ export default function AskPage() {
   };
 
   const ask = async (raw: string) => {
-    const question = raw.trim().slice(0, 600);
+    // A card number, an IBAN or a password never reaches storage, the AI or the server.
+    const { text: clean, found } = redactSensitive(raw.trim().slice(0, 600));
+    const question = clean;
+    const redacted = found.length ? found : undefined;
     if (question.length < 2 || busy) return;
     setQ("");
     const cid = activeId && conversations.some((c) => c.id === activeId) ? activeId : startConversation(question);
@@ -471,12 +639,16 @@ export default function AskPage() {
     const mid = newId();
 
     if (redFlagQuestion(question).length) {
-      addMessage(cid, { id: mid, role: "assistant", text: "", at: now, question, mode: "handoff", snippetIds: [], followUps: [] });
+      addMessage(cid, { id: mid, role: "assistant", text: "", at: now, question, mode: "handoff", redacted, snippetIds: [], followUps: [] });
+      return;
+    }
+    if (medicalAdviceQuestion(question)) {
+      addMessage(cid, { id: mid, role: "assistant", text: "", at: now, question, mode: "medical", redacted, snippetIds: [], followUps: [] });
       return;
     }
     const snippets = retrieve(question, ctx);
     if (!snippets.length) {
-      addMessage(cid, { id: mid, role: "assistant", text: "", at: now, question, mode: "nothing", snippetIds: [], followUps: catQuestions.slice(0, 3) });
+      addMessage(cid, { id: mid, role: "assistant", text: "", at: now, question, mode: "nothing", redacted, snippetIds: [], followUps: catQuestions.slice(0, 3) });
       return;
     }
     addMessage(cid, {
@@ -486,6 +658,7 @@ export default function AskPage() {
       at: now,
       question,
       mode: "rules",
+      redacted,
       snippetIds: snippets.map((s) => s.id),
       followUps: followUpsFor(snippets, locale, titleOf, frOf),
     });
@@ -513,6 +686,11 @@ export default function AskPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plan, mode, locale]);
   const last = prefs.memory ? conversations.find((c) => c.id !== activeId) : undefined;
+  const suggested = useMemo(
+    () => (prefs.useProfile ? startersFor(profile, { done: plan.filter((s) => s.status === "done").length, total: plan.length }).map((k) => t(k)) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [profile, plan, prefs.useProfile, locale],
+  );
 
   return (
     <div className="space-y-6">
@@ -554,6 +732,20 @@ export default function AskPage() {
                     </button>
                   )}
                 </div>
+                {suggested.length > 0 && (
+                  <div>
+                    <p className="text-sm font-bold uppercase tracking-wide text-none">{t("ask.starters.you")}</p>
+                    <ul className="mt-2 flex flex-wrap gap-2">
+                      {suggested.map((s) => (
+                        <li key={s}>
+                          <button type="button" onClick={() => ask(s)} className="min-h-11 rounded-full border-2 border-encre/30 bg-white px-4 text-left font-semibold text-nuit hover:border-encre">
+                            {s}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 {starters.length > 0 && (
                   <div>
                     <p className="text-sm font-bold uppercase tracking-wide text-none">{t("ask.starters.plan")}</p>
@@ -648,7 +840,9 @@ export default function AskPage() {
               className="w-full resize-none bg-transparent px-3 py-2 text-[17px] text-nuit outline-none placeholder:text-none"
             />
             <div className="flex items-center justify-between gap-2 px-2 pb-1">
-              <p className="text-xs text-none">{t("ask.private")}</p>
+              <p className="text-xs text-none">
+                {t("ask.retention", { days: CONVERSATION_DAYS })}
+              </p>
               <button type="submit" disabled={busy || q.trim().length < 2} className={cn(buttonVariants(), "shrink-0")}>
                 {t("ask.send")} <ArrowRight size={16} aria-hidden />
               </button>

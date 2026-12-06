@@ -8,6 +8,7 @@ import { todayISO } from "@/lib/journey/dates";
 import { translate, type I18nKey } from "@/i18n";
 import type { Copy, Language, PlanStep, UiMode } from "@/lib/contracts";
 import { resolveText } from "@/lib/facts";
+import { taskStep } from "@/lib/assistant/tasks";
 
 /** True once the persisted store has rehydrated on the client. */
 export function useHydrated(): boolean {
@@ -61,6 +62,7 @@ export function usePlan(): PlanStep[] {
   const requested = useAppStore((s) => s.requested);
   const letterSteps = useAppStore((s) => s.letterSteps);
   const issues = useAppStore((s) => s.issues);
+  const addedTasks = useAppStore((s) => s.addedTasks);
   const version = useAppStore((s) => s.planVersion);
   const today = useToday();
   return useMemo(() => {
@@ -89,7 +91,9 @@ export function usePlan(): PlanStep[] {
         origin: "letter",
       } satisfies PlanStep;
     });
-    return replan({ steps: [...base, ...fromLetters], issues: issues ?? [], playbooks, profile, facts, statuses });
+    // Tasks the person added from Ask Cachet AI, built from the topic registry.
+    const fromAsk = (addedTasks ?? []).map((a) => taskStep(a, profile.journey, profile.language, statuses[a.id] ?? "todo")).filter((s): s is PlanStep => !!s);
+    return replan({ steps: [...base, ...fromLetters, ...fromAsk], issues: issues ?? [], playbooks, profile, facts, statuses });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profile, statuses, requested, letterSteps, issues, version, today]);
+  }, [profile, statuses, requested, letterSteps, issues, addedTasks, version, today]);
 }

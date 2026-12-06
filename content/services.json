@@ -276,6 +276,50 @@
       },
       "checkedOn": "2026-12-06",
       "checkedBy": "Link opened on 2026-12-06 by the Cachet team; description written by Cachet, not reviewed by the organisation"
+    },
+    {
+      "id": "annuaire-sante",
+      "name": "Annuaire santé (Ameli)",
+      "kind": "public",
+      "category": "health",
+      "description": {
+        "en": "The Assurance Maladie's directory of doctors and other health professionals, with their address, opening hours and fees.",
+        "fr": "L'annuaire des médecins et autres professionnels de santé de l'Assurance Maladie, avec adresse, horaires et tarifs."
+      },
+      "url": "https://annuairesante.ameli.fr/",
+      "appliesTo": [
+        "all"
+      ],
+      "partnership": {
+        "status": "none"
+      },
+      "commercial": {
+        "type": "none"
+      },
+      "checkedOn": "2026-12-06",
+      "checkedBy": "Link opened on 2026-12-06 by the Cachet team; description written by Cachet, not reviewed by the organisation"
+    },
+    {
+      "id": "adil-59-62",
+      "name": "ADIL du Nord et du Pas-de-Calais",
+      "kind": "nonprofit",
+      "category": "legal_info",
+      "description": {
+        "en": "The housing information service for the Nord and Pas-de-Calais: neutral answers about leases, rents, deposits and your rights as a tenant, by appointment.",
+        "fr": "Le service d'information sur le logement du Nord et du Pas-de-Calais : des réponses neutres sur les baux, loyers, dépôts et vos droits de locataire, sur rendez-vous."
+      },
+      "url": "https://www.anil.org/adil-59-62",
+      "appliesTo": [
+        "all"
+      ],
+      "partnership": {
+        "status": "none"
+      },
+      "commercial": {
+        "type": "none"
+      },
+      "checkedOn": "2026-12-06",
+      "checkedBy": "Link opened on 2026-12-06 by the Cachet team; description written by Cachet, not reviewed by the organisation"
     }
   ]
 }

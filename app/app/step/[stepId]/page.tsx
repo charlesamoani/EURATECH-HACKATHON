@@ -1,6 +1,8 @@
 "use client";
 import { use } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useAppStore } from "@/store/useAppStore";
 import { useMode, usePlan, useT } from "@/store/hooks";
 import { StepCard, StepRow, StepScreen } from "@/components/StepViews";
 import { WorkPlannerCard } from "@/components/WorkPlannerCard";
@@ -13,6 +15,8 @@ export default function StepPage({ params }: { params: Promise<{ stepId: string 
   const t = useT();
   const mode = useMode();
   const steps = usePlan();
+  const router = useRouter();
+  const removeTask = useAppStore((s) => s.removeTask);
   const index = steps.findIndex((s) => s.id === stepId);
   const step = steps[index];
   if (!step)
@@ -43,6 +47,21 @@ export default function StepPage({ params }: { params: Promise<{ stepId: string 
       )}
       {extra}
       {!step.infoOnly && <StatusPicker step={step} />}
+      {step.origin === "user" && (
+        <div className="mx-auto max-w-xl rounded-xl bg-papier p-4 text-sm">
+          <p className="text-graphite">{t("task.added.note")}</p>
+          <button
+            type="button"
+            onClick={() => {
+              removeTask(step.id);
+              router.push("/app/path");
+            }}
+            className="mt-2 min-h-10 font-semibold text-bad hover:underline"
+          >
+            {t("task.remove")}
+          </button>
+        </div>
+      )}
       {step.origin !== "recovery" && step.status !== "done" && !step.infoOnly && (
         <div className="mx-auto max-w-xl">
           <ReportProblemCard presetStepId={step.id} />
