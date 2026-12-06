@@ -8,7 +8,7 @@ const LINKS = [
   { label: "La Cimade (free help for foreigners)", url: "https://www.lacimade.org/etre-aide-par-la-cimade/", Icon: Users },
   { label: "France Services (free help in person, near you)", url: "https://www.france-services.gouv.fr", Icon: Users },
   { label: "Free legal information (justice.fr)", url: "https://www.justice.fr", Icon: Users },
-  { label: "Allo Service Public", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33328", Icon: Phone },
+  { label: "Allo Service Public", url: "https://www.service-public.gouv.fr/contact/accueil", Icon: Phone },
 ];
 
 /** stacked: one column of links, for narrow places such as an answer in a conversation. */

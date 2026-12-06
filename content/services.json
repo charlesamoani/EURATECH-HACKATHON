@@ -1,0 +1,281 @@
+{
+  "listings": [
+    {
+      "id": "france-services",
+      "name": "France Services",
+      "kind": "public",
+      "category": "help_in_person",
+      "description": {
+        "en": "Public help desks in towns across France. An adviser helps you with online procedures for several administrations (CAF, Ameli, tax, France Travail and others).",
+        "fr": "Guichets publics dans toute la France. Un conseiller vous aide pour les démarches en ligne de plusieurs administrations (CAF, Ameli, impôts, France Travail et d'autres)."
+      },
+      "url": "https://www.france-services.gouv.fr/",
+      "appliesTo": [
+        "all"
+      ],
+      "partnership": {
+        "status": "none"
+      },
+      "commercial": {
+        "type": "none"
+      },
+      "checkedOn": "2026-12-06",
+      "checkedBy": "Link opened on 2026-12-06 by the Cachet team; description written by Cachet, not reviewed by the organisation",
+      "costToUser": "free"
+    },
+    {
+      "id": "anef",
+      "name": "ANEF (online residence permits)",
+      "kind": "public",
+      "category": "admin_online",
+      "description": {
+        "en": "The Interior Ministry's website where most residence permit requests are made and followed.",
+        "fr": "Le site du ministère de l'Intérieur où se font et se suivent la plupart des demandes de titre de séjour."
+      },
+      "url": "https://administration-etrangers-en-france.interieur.gouv.fr/particuliers/",
+      "appliesTo": [
+        "all"
+      ],
+      "partnership": {
+        "status": "none"
+      },
+      "commercial": {
+        "type": "none"
+      },
+      "checkedOn": "2026-12-06",
+      "checkedBy": "Link opened on 2026-12-06 by the Cachet team; description written by Cachet, not reviewed by the organisation"
+    },
+    {
+      "id": "service-public",
+      "name": "Service-Public.gouv.fr",
+      "kind": "public",
+      "category": "admin_online",
+      "description": {
+        "en": "The official French information site on rights and procedures. Its contact page lists Allo Service Public, the information phone line.",
+        "fr": "Le site officiel d'information sur les droits et les démarches. Sa page contact présente Allo Service Public, la ligne d'information téléphonique."
+      },
+      "url": "https://www.service-public.gouv.fr/contact/accueil",
+      "appliesTo": [
+        "all"
+      ],
+      "partnership": {
+        "status": "none"
+      },
+      "commercial": {
+        "type": "none"
+      },
+      "checkedOn": "2026-12-06",
+      "checkedBy": "Link opened on 2026-12-06 by the Cachet team; description written by Cachet, not reviewed by the organisation"
+    },
+    {
+      "id": "ameli",
+      "name": "Ameli (health insurance)",
+      "kind": "public",
+      "category": "health",
+      "description": {
+        "en": "The national health insurance website: joining, your health insurance number, your carte Vitale and refunds.",
+        "fr": "Le site de l'Assurance Maladie : affiliation, numéro de sécurité sociale, carte Vitale et remboursements."
+      },
+      "url": "https://www.ameli.fr/",
+      "appliesTo": [
+        "all"
+      ],
+      "partnership": {
+        "status": "none"
+      },
+      "commercial": {
+        "type": "none"
+      },
+      "checkedOn": "2026-12-06",
+      "checkedBy": "Link opened on 2026-12-06 by the Cachet team; description written by Cachet, not reviewed by the organisation"
+    },
+    {
+      "id": "caf",
+      "name": "CAF (family and housing benefits)",
+      "kind": "public",
+      "category": "family_benefits",
+      "description": {
+        "en": "The family benefits office: housing aid and family allowances, with online claims.",
+        "fr": "La Caisse d'allocations familiales : aides au logement et prestations familiales, avec demandes en ligne."
+      },
+      "url": "https://www.caf.fr/",
+      "appliesTo": [
+        "student",
+        "family",
+        "employee",
+        "refugee"
+      ],
+      "partnership": {
+        "status": "none"
+      },
+      "commercial": {
+        "type": "none"
+      },
+      "checkedOn": "2026-12-06",
+      "checkedBy": "Link opened on 2026-12-06 by the Cachet team; description written by Cachet, not reviewed by the organisation"
+    },
+    {
+      "id": "france-travail",
+      "name": "France Travail (jobs)",
+      "kind": "public",
+      "category": "jobs",
+      "description": {
+        "en": "The public employment service: registering as a job seeker, job offers and support.",
+        "fr": "Le service public de l'emploi : inscription comme demandeur d'emploi, offres et accompagnement."
+      },
+      "url": "https://www.francetravail.fr/accueil/",
+      "appliesTo": [
+        "employee",
+        "family",
+        "refugee",
+        "entrepreneur"
+      ],
+      "partnership": {
+        "status": "none"
+      },
+      "commercial": {
+        "type": "none"
+      },
+      "checkedOn": "2026-12-06",
+      "checkedBy": "Link opened on 2026-12-06 by the Cachet team; description written by Cachet, not reviewed by the organisation"
+    },
+    {
+      "id": "ofii",
+      "name": "OFII",
+      "kind": "public",
+      "category": "integration",
+      "description": {
+        "en": "The French Office for Immigration and Integration: the welcome visit, the republican integration contract and language training.",
+        "fr": "L'Office français de l'immigration et de l'intégration : visite d'accueil, contrat d'intégration républicaine et formation linguistique."
+      },
+      "url": "https://www.ofii.fr/",
+      "appliesTo": [
+        "employee",
+        "family",
+        "refugee",
+        "entrepreneur"
+      ],
+      "partnership": {
+        "status": "none"
+      },
+      "commercial": {
+        "type": "none"
+      },
+      "checkedOn": "2026-12-06",
+      "checkedBy": "Link opened on 2026-12-06 by the Cachet team; description written by Cachet, not reviewed by the organisation"
+    },
+    {
+      "id": "impots",
+      "name": "impots.gouv.fr (tax)",
+      "kind": "public",
+      "category": "tax",
+      "description": {
+        "en": "The tax administration's website: your tax account, your first income tax return and payments.",
+        "fr": "Le site de l'administration fiscale : espace particulier, première déclaration de revenus et paiements."
+      },
+      "url": "https://www.impots.gouv.fr/accueil",
+      "appliesTo": [
+        "employee",
+        "family",
+        "entrepreneur",
+        "student"
+      ],
+      "partnership": {
+        "status": "none"
+      },
+      "commercial": {
+        "type": "none"
+      },
+      "checkedOn": "2026-12-06",
+      "checkedBy": "Link opened on 2026-12-06 by the Cachet team; description written by Cachet, not reviewed by the organisation"
+    },
+    {
+      "id": "ants-permis",
+      "name": "ANTS (driving licence)",
+      "kind": "public",
+      "category": "driving",
+      "description": {
+        "en": "The official website for driving licence requests, including exchanging a foreign licence.",
+        "fr": "Le site officiel des demandes de permis de conduire, dont l'échange d'un permis étranger."
+      },
+      "url": "https://permisdeconduire.ants.gouv.fr/",
+      "appliesTo": [
+        "all"
+      ],
+      "partnership": {
+        "status": "none"
+      },
+      "commercial": {
+        "type": "none"
+      },
+      "checkedOn": "2026-12-06",
+      "checkedBy": "Link opened on 2026-12-06 by the Cachet team; description written by Cachet, not reviewed by the organisation"
+    },
+    {
+      "id": "cvec",
+      "name": "CVEC (student life contribution)",
+      "kind": "public",
+      "category": "student",
+      "description": {
+        "en": "The official website to pay or be exempted from the student life contribution before enrolling.",
+        "fr": "Le site officiel pour payer ou être exonéré de la contribution vie étudiante avant l'inscription."
+      },
+      "url": "https://cvec.etudiant.gouv.fr/",
+      "appliesTo": [
+        "student"
+      ],
+      "partnership": {
+        "status": "none"
+      },
+      "commercial": {
+        "type": "none"
+      },
+      "checkedOn": "2026-12-06",
+      "checkedBy": "Link opened on 2026-12-06 by the Cachet team; description written by Cachet, not reviewed by the organisation"
+    },
+    {
+      "id": "justice-fr",
+      "name": "justice.fr",
+      "kind": "public",
+      "category": "legal_info",
+      "description": {
+        "en": "The Ministry of Justice's information site. It explains procedures and where to find free legal consultations.",
+        "fr": "Le site d'information du ministère de la Justice. Il explique les procédures et où trouver des consultations juridiques gratuites."
+      },
+      "url": "https://www.justice.fr/",
+      "appliesTo": [
+        "all"
+      ],
+      "partnership": {
+        "status": "none"
+      },
+      "commercial": {
+        "type": "none"
+      },
+      "checkedOn": "2026-12-06",
+      "checkedBy": "Link opened on 2026-12-06 by the Cachet team; description written by Cachet, not reviewed by the organisation"
+    },
+    {
+      "id": "la-cimade",
+      "name": "La Cimade",
+      "kind": "nonprofit",
+      "category": "legal_info",
+      "description": {
+        "en": "An association that helps foreigners with their rights: residence, asylum and appeals, in help sessions across France.",
+        "fr": "Association qui aide les personnes étrangères dans leurs droits : séjour, asile et recours, lors de permanences dans toute la France."
+      },
+      "url": "https://www.lacimade.org/etre-aide-par-la-cimade/",
+      "appliesTo": [
+        "all"
+      ],
+      "partnership": {
+        "status": "none"
+      },
+      "commercial": {
+        "type": "none"
+      },
+      "checkedOn": "2026-12-06",
+      "checkedBy": "Link opened on 2026-12-06 by the Cachet team; description written by Cachet, not reviewed by the organisation"
+    }
+  ]
+}
