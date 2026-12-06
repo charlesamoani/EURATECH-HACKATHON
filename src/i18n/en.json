@@ -646,5 +646,6 @@
   "services.consent.not": "Nothing about you is sent: no name, no answers, no documents. The organisation only sees a monthly total.",
   "services.consent.money": "Cachet may be paid by this organisation, as the listing says. The website opens either way.",
   "services.consent.yes": "Count it and open",
-  "services.consent.no": "Open without counting"
+  "services.consent.no": "Open without counting",
+  "footer.orgs": "For organisations"
 }

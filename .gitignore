@@ -44,3 +44,6 @@ next-env.d.ts
 
 # Prisma generated client
 /src/generated/
+
+# private key for organisation enquiries (scripts/enquiry-keys.ts)
+enquiry-private-key*.json

@@ -51,7 +51,10 @@ Rehearse a date with `?today=YYYY-MM-DD` on any app page.
 | Document and letter reading | Gemini, server-side only. In `DEMO_MODE` the 13 fictional samples are served from `content/cache/demo.json` by SHA-256 hash |
 | Real uploads | Off on the free tier (`AI_TIER=free`): samples only. `AI_TIER=paid` plus a consent sheet enables real files |
 | Facts (amounts, deadlines) | `content/facts.json`, each with source, date and confidence. Facts marked `toVerify` show no figure |
-| Worker and Family journeys | Stubs, routed to `/not-covered` |
+| Worker, family and founder journeys | Short first outlines (D1) from service-public.gouv.fr pages, labelled as not reviewed |
+| Map of offices | Real: public directory (DILA) and IGN geocoding and tiles, fetched by this site's server |
+| Services list | Real public services and one association, no partners (`content/services.json`) |
+| Organisation enquiries and dashboard | Real, switched on by `ENQUIRY_PUBLIC_KEY` and `PARTNER_DASHBOARD_TOKEN`; tested end to end on 2026-12-06 with a throwaway key |
 
 ## Backend (Neon)
 
@@ -59,7 +62,7 @@ Neon project `steep-fire-89073993`, branch `production`, declared in `neon.ts`.
 
 | Service | Used for | Code |
 | --- | --- | --- |
-| Postgres, through Prisma 7 with `@prisma/adapter-pg` (node-postgres over the pooled URL) | Rate limit and daily cap counters shared by every server instance (`rate_counters`), and backup pointers (`backups`) | `prisma/schema.prisma`, `src/lib/server/db.ts`, `src/lib/server/counters.ts`, `src/lib/guard.ts` |
+| Postgres, through Prisma 7 with `@prisma/adapter-pg` (node-postgres over the pooled URL) | Rate limit and daily cap counters shared by every server instance (`rate_counters`), backup pointers (`backups`), monthly visit counts per listing (`referral_counts`) and sealed organisation enquiries (`partner_enquiries`) | `prisma/schema.prisma`, `src/lib/server/db.ts`, `src/lib/server/counters.ts`, `src/lib/guard.ts` |
 | Object Storage, bucket `uploads` (private), through the Files SDK | Backups that the browser encrypted (AES-GCM, key from a passphrase with PBKDF2) before upload | `src/lib/server/storage.ts`, `app/api/backup/*`, `src/lib/backup.ts`, `src/components/MoveDevice.tsx` |
 
 `/api/health` runs a round trip on each service (a Postgres query; write, read and delete of a throwaway object). In production it needs the `x-health-token` header.
@@ -88,6 +91,8 @@ The live demo is the Vercel project `cachet-demo`. It builds with the default Ne
 | `DATABASE_URL`, `COUNTER_SALT` | no | Shared rate counters in Neon. Without them, counters are kept in memory per instance |
 | `AWS_*` | no | Neon Object Storage for Move to another device. Without them that section says it is not available |
 | `HEALTH_TOKEN` | no | Lets `/api/health` answer in production |
+| `ENQUIRY_PUBLIC_KEY` | no | Public key that browsers seal organisation enquiries with. Make it with `npx tsx scripts/enquiry-keys.ts`, which writes the private key to a file you keep off the server. Without it (or without `DATABASE_URL`) the enquiry form says it cannot receive enquiries and names what is missing |
+| `PARTNER_DASHBOARD_TOKEN` | no | Code for `/organisations/dashboard` (at least 24 characters). Without it the dashboard API answers 404 |
 
 Steps: import the repository in Vercel (or run `vercel deploy --prod` from this folder), set the variables above, deploy. `.vercelignore` keeps local env files out of uploads.
 
@@ -185,6 +190,10 @@ Choices made where the brief left room. The simpler option was taken each time.
 - Cachet has no partners, so the list holds only public services and La Cimade, all marked "Not a Cachet partner" and "Cachet receives nothing". The Partners section says there are none yet. No company, logo or prospect was added. Each description is Cachet's own; the link was opened on 2026-12-06 and "free" is shown only where the organisation's page says so (France Services).
 - A visit is counted only for a listing with a commercial link, and only after the person picks "Count it and open" in a consent sheet; "Open without counting" opens the same page. The count is one number per listing per month in `referral_counts`: no person, no IP, no time of day. Nothing about the person is ever sent to the organisation.
 - The Allo Service Public link (F33328) returned 404 on 2026-12-06; the hand-off block now points to the service-public.gouv.fr contact page, which presents it.
+- `/organisations` explains to organisations how Cachet plans to earn money (pilots, labelled listings, monthly visit totals), what a partner can never buy, and how a partnership moves. No price, customer, testimonial or figure is given; the number of pilots and signed partners is computed from `content/services.json` (none today). The page and the dashboard are in English only, like the legal pages: they are for organisations, while the app for newcomers stays in English and French.
+- Enquiries are sealed in the browser (AES-GCM, with the key wrapped by the operator's RSA-OAEP public key) and the server stores only the sealed copy for 12 months. This keeps rule 4: the server holds no personal data it can read. If the site cannot receive enquiries, the form says why, keeps the text and offers to copy it; nothing is dropped silently. There is no email sending: that would need a third-party mail service.
+- The dashboard (`/organisations/dashboard`) is for the person who runs Cachet, opened with `PARTNER_DASHBOARD_TOKEN`, not a login for each partner: accounts are out of scope (rule 4). It shows the pipeline by status, counted visits per listing and month, and the sealed enquiries, which it opens in the browser with the private key pasted into the tab. Enquiries can be deleted from there. Partners get their monthly totals from the operator.
+- `content/services.json` is part of the site's code that browsers download, so a prospect written there would be visible to anyone who looks. Keep confidential prospects out of the repository; the file is for what can be public.
 
 ## Open items
 
