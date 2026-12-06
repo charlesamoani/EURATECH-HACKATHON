@@ -74,7 +74,19 @@ function StatusLine({ step }: { step: PlanStep }) {
   if (step.status === "in_progress")
     return (
       <span className="inline-flex items-center gap-1.5 rounded-full bg-brume px-2.5 py-1 text-[13px] font-bold text-encre">
-        <RotateCcw size={13} strokeWidth={3} aria-hidden /> In progress
+        <RotateCcw size={13} strokeWidth={3} aria-hidden /> {t("task.status.in_progress")}
+      </span>
+    );
+  if (step.status === "blocked")
+    return (
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-bad-bg px-2.5 py-1 text-[13px] font-bold text-bad">
+        <Lock size={13} strokeWidth={3} aria-hidden /> {t("task.status.blocked")}
+      </span>
+    );
+  if (step.status === "needs_review")
+    return (
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-warn-bg px-2.5 py-1 text-[13px] font-bold text-warn">
+        <Info size={13} strokeWidth={3} aria-hidden /> {t("task.status.needs_review")}
       </span>
     );
   return null;

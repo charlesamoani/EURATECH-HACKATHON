@@ -173,6 +173,8 @@ Choices made where the brief left room. The simpler option was taken each time.
 - A founder journey (`founder`) and a non-student long-stay visa option (`vlsts_other`) were added. Goals were not added to onboarding: the journey choice already says what the person is here for.
 - After the journey question, every onboarding question can be skipped. A skipped country is stored as `ZZ` (the standard code for an unknown region, shown as "Country not given"); a skipped city means Lille-only steps stay hidden; a skipped arrival means no date depends on it.
 - The city is free text, kept on the device. It is not sent anywhere unless the person searches the map.
+- Step statuses are Not started, In progress, Completed, Blocked and Needs review, set by the person on each step. "Documents checked" stays as a sixth state set only by the document check. A check with items to fix now sets "Needs review" instead of "In progress".
+- When a profile answer that can change the plan is edited (on the Me page, which is now editable), the plan is recalculated on the device and the Today page lists steps added, steps that no longer apply and dates that moved, with the answer that caused it. Display settings (mode, text size, language) do not trigger it. Only the last change is kept.
 - Recommendations ("Cachet noticed") are fixed rules over the plan and the profile. Each shows why it appears. They never show an amount or a date that is not already on a step.
 
 ## Open items

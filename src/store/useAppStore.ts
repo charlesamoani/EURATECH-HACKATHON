@@ -17,7 +17,10 @@ import {
   type UiMode,
 } from "@/lib/contracts";
 import { AMA_PROFILE, AMA_STATUSES } from "@/lib/sample";
-import { packs } from "@/lib/content";
+import { facts, journeys, packs } from "@/lib/content";
+import { plan } from "@/lib/journey/plan";
+import { todayISO } from "@/lib/journey/dates";
+import { changedFields, diffPlans, PLAN_FIELDS } from "@/lib/journey/diff";
 
 export const LetterStep = z.object({
   id: z.string(),
@@ -45,6 +48,15 @@ export const ChatMessage = z.object({
 });
 export type ChatMessage = z.infer<typeof ChatMessage>;
 
+/** The last time a profile change moved the plan: what changed, so the person can see it. */
+export const PlanChangeSchema = z.object({
+  on: z.string(),
+  fields: z.array(z.enum(PLAN_FIELDS)),
+  added: z.array(z.string()),
+  removed: z.array(z.string()),
+  moved: z.array(z.object({ id: z.string(), from: z.string().optional(), to: z.string().optional() })),
+});
+
 export const Conversation = z.object({
   id: z.string(),
   title: z.string().max(80),
@@ -69,6 +81,7 @@ const Persisted = z.object({
   conversations: z.array(Conversation).max(30).default([]),
   /** When the person agreed that assistant questions may go to the AI service. */
   assistantConsentOn: z.string().optional(),
+  lastChange: PlanChangeSchema.optional(),
 });
 type Persisted = z.infer<typeof Persisted>;
 
@@ -97,6 +110,7 @@ type Actions = {
   deleteConversation: (id: string) => void;
   clearConversations: () => void;
   setAssistantConsent: (on: boolean) => void;
+  dismissChange: () => void;
 };
 
 export type AppState = Persisted & { planVersion: number } & Actions;
@@ -114,6 +128,7 @@ const empty: Persisted = {
   issues: [],
   conversations: [],
   assistantConsentOn: undefined,
+  lastChange: undefined,
 };
 
 const pick = (s: AppState): Persisted => ({
@@ -129,6 +144,7 @@ const pick = (s: AppState): Persisted => ({
   issues: s.issues,
   conversations: s.conversations,
   assistantConsentOn: s.assistantConsentOn,
+  lastChange: s.lastChange,
 });
 
 export const useAppStore = create<AppState>()(
@@ -139,7 +155,18 @@ export const useAppStore = create<AppState>()(
       setProfile: (profile) => set({ profile, planVersion: get().planVersion + 1 }),
       patchProfile: (p) => {
         const cur = get().profile;
-        if (cur) set({ profile: { ...cur, ...p }, planVersion: get().planVersion + 1 });
+        if (!cur) return;
+        const next = { ...cur, ...p };
+        const fields = changedFields(cur, next);
+        if (!fields.length) {
+          set({ profile: next, planVersion: get().planVersion + 1 });
+          return;
+        }
+        // Recalculate and keep what changed, so the plan can explain itself.
+        const today = todayISO();
+        const opts = { statuses: get().statuses, requested: get().requested };
+        const diff = diffPlans(plan(cur, journeys, facts, today, opts), plan(next, journeys, facts, today, opts));
+        set({ profile: next, planVersion: get().planVersion + 1, lastChange: { on: today, fields, ...diff } });
       },
       regeneratePlan: () => set({ planVersion: get().planVersion + 1 }),
       setStepStatus: (id, s) => set({ statuses: { ...get().statuses, [id]: s } }),
@@ -153,7 +180,7 @@ export const useAppStore = create<AppState>()(
       setReport: (packId, r) => {
         const stepId = packs[packId]?.stepId;
         const statuses = { ...get().statuses };
-        if (stepId && statuses[stepId] !== "done") statuses[stepId] = r.noBlockingIssues ? "checked" : "in_progress";
+        if (stepId && statuses[stepId] !== "done") statuses[stepId] = r.noBlockingIssues ? "checked" : "needs_review";
         set({ reports: { ...get().reports, [packId]: r }, statuses });
       },
       addLetterStep: (l) => set({ letterSteps: [...get().letterSteps.filter((x) => x.id !== l.id), l] }),
@@ -209,6 +236,7 @@ export const useAppStore = create<AppState>()(
         }),
       deleteConversation: (id) => set({ conversations: get().conversations.filter((c) => c.id !== id) }),
       clearConversations: () => set({ conversations: [] }),
+      dismissChange: () => set({ lastChange: undefined }),
       setAssistantConsent: (on) => set({ assistantConsentOn: on ? new Date().toISOString().slice(0, 10) : undefined }),
     }),
     {

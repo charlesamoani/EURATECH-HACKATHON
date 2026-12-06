@@ -6,6 +6,7 @@ import { StepCard, StepRow, StepScreen } from "@/components/StepViews";
 import { WorkPlannerCard } from "@/components/WorkPlannerCard";
 import { ShortStayCard } from "@/components/ShortStayCard";
 import { ReportProblemCard } from "@/components/ReportProblem";
+import { StatusPicker } from "@/components/StatusPicker";
 
 export default function StepPage({ params }: { params: Promise<{ stepId: string }> }) {
   const { stepId } = use(params);
@@ -41,6 +42,7 @@ export default function StepPage({ params }: { params: Promise<{ stepId: string 
         </ul>
       )}
       {extra}
+      {!step.infoOnly && <StatusPicker step={step} />}
       {step.origin !== "recovery" && step.status !== "done" && !step.infoOnly && (
         <div className="mx-auto max-w-xl">
           <ReportProblemCard presetStepId={step.id} />

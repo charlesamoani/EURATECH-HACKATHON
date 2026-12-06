@@ -169,7 +169,7 @@ export type DocType = z.infer<typeof DocType>;
 export const Phase = z.enum(["before_flight", "first_week", "first_month", "settling_in"]);
 export type Phase = z.infer<typeof Phase>;
 
-export const StepStatus = z.enum(["todo", "in_progress", "checked", "done", "blocked"]);
+export const StepStatus = z.enum(["todo", "in_progress", "checked", "done", "blocked", "needs_review"]);
 export type StepStatus = z.infer<typeof StepStatus>;
 
 export const Step = z.object({

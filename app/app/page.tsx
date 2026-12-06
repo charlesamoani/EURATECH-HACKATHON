@@ -17,6 +17,7 @@ import { countryName } from "@/lib/countries";
 import { StubView } from "@/components/StubView";
 import { InsightsPanel } from "@/components/Insights";
 import { PathInThreeLines } from "@/components/WhyForYou";
+import { PlanChangeCard, StatusSummary } from "@/components/PlanChangeCard";
 
 function Pill({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
   return (
@@ -112,6 +113,8 @@ export default function TodayPage() {
           </div>
           <ProgressRing value={doneCount} total={steps.length} size={56} stroke={6} />
         </header>
+        <PlanChangeCard />
+        <StatusSummary statuses={steps.map((s) => s.status)} />
         <ul className="overflow-hidden rounded-[var(--radius-card)] border border-brume bg-white">
           {steps.map((s) => (
             <StepRow key={s.id} step={s} defaultOpen={s.id === next?.id} />
@@ -133,6 +136,9 @@ export default function TodayPage() {
           <ProgressRing value={doneCount} total={steps.length} size={56} stroke={6} />
         </div>
       </header>
+
+      <PlanChangeCard />
+      <StatusSummary statuses={steps.map((s) => s.status)} />
 
       {/* Next step: the one large element */}
       {next ? (
