@@ -11,7 +11,7 @@ import { formatDate } from "@/lib/journey/dates";
 import type { I18nKey } from "@/i18n";
 
 const MIN = 10;
-const input = "h-12 w-full rounded-[var(--radius-btn)] border-2 border-rule bg-white px-3 text-ink outline-none transition-colors focus:border-encre";
+const input = "h-12 w-full rounded-[var(--radius-btn)] border-2 border-brume bg-white px-3 text-nuit outline-none transition-colors focus:border-encre";
 
 /** Encrypted transfer of this device's data to another device, via a 12-character code. */
 export function MoveDevice() {
@@ -73,8 +73,8 @@ export function MoveDevice() {
   }
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-rule bg-white">
-      <div className="h-1" aria-hidden />
+    <section className="overflow-hidden rounded-2xl border border-brume bg-white">
+      <div className="tricolore h-1" aria-hidden />
       <div className="p-5 sm:p-6">
         <div className="flex items-start gap-3">
           <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-encre/10 text-encre">
@@ -82,17 +82,17 @@ export function MoveDevice() {
           </span>
           <div>
             <h2 className="font-display text-xl font-bold">{t("move.title")}</h2>
-            <p className="mt-1 text-[15px] text-ink-soft">{t("move.lead", { days: BACKUP_DAYS })}</p>
+            <p className="mt-1 text-[15px] text-graphite">{t("move.lead", { days: BACKUP_DAYS })}</p>
           </div>
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
-          <div className="rounded-xl bg-paper p-4">
+          <div className="rounded-xl bg-papier p-4">
             {made ? (
-              <div className="">
-                <p className="text-sm font-semibold text-ink-soft">{t("move.code")}</p>
-                <p className="mt-1 select-all font-mono text-2xl font-bold tracking-[0.12em] text-ink">{made.code}</p>
-                <p className="mt-2 text-sm text-ink-soft">{t("move.expires", { date: formatDate(made.expiresAt.slice(0, 10), lang === "fr" ? "fr-FR" : "en-GB") })}</p>
+              <div className="anim-pop-in">
+                <p className="text-sm font-semibold text-graphite">{t("move.code")}</p>
+                <p className="mt-1 select-all font-mono text-2xl font-bold tracking-[0.12em] text-nuit">{made.code}</p>
+                <p className="mt-2 text-sm text-graphite">{t("move.expires", { date: formatDate(made.expiresAt.slice(0, 10), lang === "fr" ? "fr-FR" : "en-GB") })}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button
                     type="button"
@@ -118,7 +118,7 @@ export function MoveDevice() {
                 }}
               >
                 <label className="block">
-                  <span className="text-sm font-semibold text-ink">{t("move.pass")}</span>
+                  <span className="text-sm font-semibold text-nuit">{t("move.pass")}</span>
                   <input type="password" autoComplete="new-password" value={pass} onChange={(e) => setPass(e.target.value)} className={cn(input, "mt-1.5")} minLength={MIN} />
                 </label>
                 <button type="submit" disabled={busy !== null || pass.length < MIN} className={cn(buttonVariants({ size: "md" }), "mt-3 w-full")}>
@@ -129,16 +129,16 @@ export function MoveDevice() {
           </div>
 
           <form
-            className="rounded-xl border-2 border-dashed border-rule p-4"
+            className="rounded-xl border-2 border-dashed border-brume p-4"
             onSubmit={(e) => {
               e.preventDefault();
               void restore();
             }}
           >
-            <p className="font-display font-bold text-ink">{t("move.restore.title")}</p>
+            <p className="font-display font-bold text-nuit">{t("move.restore.title")}</p>
             <label className="mt-2 block">
               <span className="sr-only">{t("move.codeinput")}</span>
-              <input value={rCode} onChange={(e) => setRCode(e.target.value)} placeholder="XXXX-XXXX-XXXX" className={cn(input, "font-mono")} autoComplete="off" />
+              <input value={rCode} onChange={(e) => setRCode(e.target.value)} placeholder="XXXX-XXXX-XXXX" className={cn(input, "font-mono uppercase tracking-widest")} autoComplete="off" />
             </label>
             <label className="mt-2 block">
               <span className="sr-only">{t("move.pass")}</span>

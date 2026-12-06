@@ -28,8 +28,8 @@ export function ShortStayCard() {
             onClick={() => setPick(o.id)}
             aria-pressed={pick === o.id}
             className={cn(
-              "flex flex-col items-start gap-2 rounded-[var(--radius-card)] border-2 bg-white p-4 text-left font-semibold text-ink",
-              pick === o.id ? "border-encre" : "border-rule hover:border-field-line",
+              "flex flex-col items-start gap-2 rounded-[var(--radius-card)] border-2 bg-white p-4 text-left font-semibold text-nuit",
+              pick === o.id ? "border-encre" : "border-brume hover:border-encre-clair",
             )}
           >
             <Pictogram name={o.icon} size={36} />
@@ -38,8 +38,8 @@ export function ShortStayCard() {
         ))}
       </div>
       {chosen && (
-        <div className="anim-rise rounded-[var(--radius-card)] border border-rule bg-white p-5">
-          <p className="text-lg text-ink">
+        <div className="anim-rise rounded-[var(--radius-card)] border border-brume bg-white p-5">
+          <p className="text-lg text-nuit">
             A stay beyond {factDisplay(f)} usually needs a long-stay visa (type D), applied for at a French consulate. Exceptions depend on each case.
           </p>
           {chosen.url ? (

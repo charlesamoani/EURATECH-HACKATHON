@@ -19,6 +19,7 @@ import { ModePreview } from "@/components/ModePreview";
 import { StampReveal } from "@/components/StampReveal";
 import { Pictogram } from "@/components/Pictogram";
 import { useToday } from "@/store/hooks";
+import { Mascot } from "@/components/game/Mascot";
 
 type Choice = "study" | "work_after" | "short" | "protection" | "work" | "family";
 type Where = "before" | "recent" | "longer";
@@ -75,25 +76,25 @@ function OptionCard({
       onClick={onSelect}
       style={index !== undefined ? { animationDelay: `${index * 55}ms` } : undefined}
       className={cn(
-        " group relative flex w-full items-center gap-4 rounded-[var(--radius-card)] border-2 bg-white p-4 text-left transition-[border-color,box-shadow,transform,background-color] duration-150 active:translate-y-[3px] disabled:cursor-not-allowed disabled:opacity-50",
+        "anim-pop-in-b group relative flex w-full items-center gap-4 rounded-[var(--radius-card)] border-2 bg-white p-4 text-left transition-[border-color,box-shadow,transform,background-color] duration-150 active:translate-y-[3px] disabled:cursor-not-allowed disabled:opacity-50",
         selected
-          ? "border-encre bg-sheet-back shadow-[0_4px_0_var(--encre)] active:shadow-[0_1px_0_var(--encre)]"
-          : "border-rule shadow-[0_4px_0_var(--grid-line)] hover:-translate-y-0.5 hover:border-field-line active:shadow-[0_1px_0_var(--grid-line)]",
+          ? "border-encre bg-[#f2f4ff] shadow-[0_4px_0_var(--encre)] active:shadow-[0_1px_0_var(--encre)]"
+          : "border-brume shadow-[0_4px_0_var(--brume)] hover:-translate-y-0.5 hover:border-encre-clair active:shadow-[0_1px_0_var(--brume)]",
       )}
     >
       {icon && (
-        <span className={cn("grid size-14 shrink-0 place-items-center rounded-xl transition-colors", selected ? "bg-white" : "bg-paper group-hover:bg-sheet-back")}>{icon}</span>
+        <span className={cn("grid size-14 shrink-0 place-items-center rounded-xl transition-colors", selected ? "bg-white" : "bg-papier group-hover:bg-[#eef0fb]")}>{icon}</span>
       )}
       <span className="min-w-0 flex-1">
-        <span className="block font-display text-lg font-bold leading-tight text-ink">{title}</span>
-        {desc && <span className="mt-0.5 block text-[15px] text-ink-soft">{desc}</span>}
+        <span className="block font-display text-lg font-bold leading-tight text-nuit">{title}</span>
+        {desc && <span className="mt-0.5 block text-[15px] text-graphite">{desc}</span>}
         {children}
       </span>
       <span
         aria-hidden
-        className={cn("grid size-7 shrink-0 place-items-center rounded-sm border-2 transition-all", selected ? "scale-110 border-encre bg-encre text-white" : "border-rule")}
+        className={cn("grid size-7 shrink-0 place-items-center rounded-full border-2 transition-all", selected ? "scale-110 border-encre bg-encre text-white" : "border-brume")}
       >
-        {selected && <Check size={15} strokeWidth={3.5} className="" />}
+        {selected && <Check size={15} strokeWidth={3.5} className="anim-pop-in" />}
       </span>
     </button>
   );
@@ -106,11 +107,11 @@ function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: 
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className="flex min-h-12 w-full items-center justify-between gap-3 rounded-[var(--radius-card)] border border-rule bg-white px-4 py-2 text-left font-semibold text-ink"
+      className="flex min-h-12 w-full items-center justify-between gap-3 rounded-[var(--radius-card)] border border-brume bg-white px-4 py-2 text-left font-semibold text-nuit"
     >
       {label}
-      <span className={cn("relative h-7 w-12 rounded-sm transition-colors", checked ? "bg-encre" : "bg-grid-line")}>
-        <span className={cn("absolute top-1 size-5 rounded-sm bg-white shadow transition-transform", checked ? "translate-x-6" : "translate-x-1")} />
+      <span className={cn("relative h-7 w-12 rounded-full transition-colors", checked ? "bg-encre" : "bg-brume")}>
+        <span className={cn("absolute top-1 size-5 rounded-full bg-white shadow transition-transform", checked ? "translate-x-6" : "translate-x-1")} />
       </span>
     </button>
   );
@@ -220,7 +221,7 @@ export default function StartPage() {
   const questions: I18nKey[] = ["onb.q1", "onb.q2", "onb.q3", "onb.q4", "onb.q5", "onb.q6"];
 
   return (
-    <div className="min-h-dvh bg-paper lg:grid lg:grid-cols-[minmax(0,1fr)_460px] xl:grid-cols-[minmax(0,1fr)_540px]">
+    <div className="min-h-dvh bg-papier lg:grid lg:grid-cols-[minmax(0,1fr)_460px] xl:grid-cols-[minmax(0,1fr)_540px]">
       <a href="#q" className="skip-link">
         {t("skip")}
       </a>
@@ -235,13 +236,13 @@ export default function StartPage() {
           }
         }}
       >
-        <div className="h-1" aria-hidden />
+        <div className="tricolore h-1" aria-hidden />
         <header className="mx-auto flex w-full max-w-2xl items-center gap-4 px-5 pt-5">
           <Link href="/" aria-label="Home" className="shrink-0">
             <Logo />
           </Link>
           <div
-            className="h-4 flex-1 overflow-hidden rounded-sm bg-grid-line"
+            className="h-4 flex-1 overflow-hidden rounded-full bg-brume"
             role="progressbar"
             aria-label={t("onb.step", { n: step + 1, total })}
             aria-valuemin={1}
@@ -249,36 +250,36 @@ export default function StartPage() {
             aria-valuenow={step + 1}
           >
             <div
-              className="relative h-full rounded-sm bg-encre transition-[width] duration-500 ease-out"
+              className="shine relative h-full rounded-full bg-encre transition-[width] duration-500 ease-out"
               style={{ width: `${((step + (canNext ? 1 : 0.5)) / total) * 100}%` }}
             >
-              <span className="absolute inset-x-2 top-1 h-1 rounded-sm bg-white/30" />
+              <span className="absolute inset-x-2 top-1 h-1 rounded-full bg-white/30" />
             </div>
           </div>
-          <span className="shrink-0 font-display text-sm font-extrabold text-ink-mute">
+          <span className="shrink-0 font-display text-sm font-extrabold text-none">
             {step + 1}/{total}
           </span>
         </header>
 
         <main id="q" className="mx-auto w-full max-w-2xl flex-1 px-5 pb-40 pt-8">
           {step === 0 && (
-            <p className="anim-rise mb-6 flex items-start gap-2 rounded-[var(--radius-card)] border border-rule bg-white p-3 text-[15px] text-ink-soft">
+            <p className="anim-rise mb-6 flex items-start gap-2 rounded-[var(--radius-card)] border border-brume bg-white p-3 text-[15px] text-graphite">
               <Lock size={18} className="mt-0.5 shrink-0 text-encre" aria-hidden />
               {t("onb.device")}
             </p>
           )}
-          <div key={`h${step}`} className="flex items-end gap-3">
-            <span className="shrink-0"><LogoMark size={64} /></span>
-            <div className="relative mb-4 rounded-2xl border-2 border-rule bg-white px-4 py-3 shadow-[0_4px_0_var(--grid-line)]">
-              <span className="absolute -left-2 bottom-4 size-4 rotate-45 border-b-2 border-l-2 border-rule bg-white" aria-hidden />
-              <p className="text-xs font-bold text-encre">{t("onb.step", { n: step + 1, total })}</p>
+          <div key={`h${step}`} className="anim-slide-right flex items-end gap-3">
+            <Mascot size={64} className="anim-float shrink-0" mood={canNext ? "cheer" : "happy"} />
+            <div className="relative mb-4 rounded-2xl border-2 border-brume bg-white px-4 py-3 shadow-[0_4px_0_var(--brume)]">
+              <span className="absolute -left-2 bottom-4 size-4 rotate-45 border-b-2 border-l-2 border-brume bg-white" aria-hidden />
+              <p className="text-xs font-bold uppercase tracking-wider text-encre">{t("onb.step", { n: step + 1, total })}</p>
               <h1 ref={headingRef} tabIndex={-1} className="mt-0.5 font-display text-2xl font-extrabold outline-none sm:text-3xl">
                 {t(questions[step])}
               </h1>
             </div>
           </div>
 
-        <div key={step} className="mt-7 space-y-3" role="radiogroup" aria-label={t(questions[step])}>
+        <div key={step} className="anim-slide-right mt-7 space-y-3" role="radiogroup" aria-label={t(questions[step])}>
           {step === 0 && (
             <>
               <OptionCard index={0} selected={draft.language === "en"} onSelect={() => set({ language: "en" })} title="English" icon={<CountryBadge code="EN" />} />
@@ -290,9 +291,9 @@ export default function StartPage() {
                   ["中文", "zh"],
                   ["Português", "pt"],
                 ].map(([n, c]) => (
-                  <div key={c} lang={c} className="rounded-[var(--radius-card)] border border-dashed border-rule bg-white/60 px-3 py-3 text-center text-ink-soft">
+                  <div key={c} lang={c} className="rounded-[var(--radius-card)] border border-dashed border-brume bg-white/60 px-3 py-3 text-center text-graphite">
                     <div className="font-semibold">{n}</div>
-                    <div className="text-xs text-ink-mute">{t("onb.soon")}</div>
+                    <div className="text-xs text-none">{t("onb.soon")}</div>
                   </div>
                 ))}
               </div>
@@ -316,27 +317,27 @@ export default function StartPage() {
             <>
               <label className="relative block">
                 <span className="sr-only">{t("onb.q3.search")}</span>
-                <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-mute" aria-hidden />
+                <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-none" aria-hidden />
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={t("onb.q3.search")}
-                  className="h-14 w-full rounded-[var(--radius-card)] border-2 border-rule bg-white pl-12 pr-4 text-lg text-ink shadow-[0_4px_0_var(--grid-line)] outline-none transition-colors placeholder:text-ink-mute focus:border-encre"
+                  className="h-14 w-full rounded-[var(--radius-card)] border-2 border-brume bg-white pl-12 pr-4 text-lg text-nuit shadow-[0_4px_0_var(--brume)] outline-none transition-colors placeholder:text-none focus:border-encre"
                   autoFocus
                 />
               </label>
               {draft.nationality && (
-                <div className="anim-rise flex items-center gap-3 rounded-[var(--radius-card)] bg-ink p-4 text-white">
+                <div className="anim-rise flex items-center gap-3 rounded-[var(--radius-card)] bg-nuit p-4 text-white">
                   <CountryBadge code={draft.nationality} dark className="h-10 min-w-12 text-base" />
                   <div>
                     <div className="font-display text-lg font-bold text-white">{countryName(draft.nationality, draft.language)}</div>
-                    <div className="text-sm text-on-dark-soft">
+                    <div className="text-sm text-encre-clair">
                       {countryPacks[draft.nationality] ? t("onb.q3.pack", { country: countryName(draft.nationality, draft.language) }) : t("onb.q3.nopack")}
                     </div>
                   </div>
                 </div>
               )}
-              <ul className="max-h-[46vh] overflow-y-auto rounded-[var(--radius-card)] border border-rule bg-white" role="listbox" aria-label={t("onb.q3")}>
+              <ul className="max-h-[46vh] overflow-y-auto rounded-[var(--radius-card)] border border-brume bg-white" role="listbox" aria-label={t("onb.q3")}>
                 {countries.map((c) => (
                   <li key={c.code}>
                     <button
@@ -345,13 +346,13 @@ export default function StartPage() {
                       aria-selected={draft.nationality === c.code}
                       onClick={() => set({ nationality: c.code })}
                       className={cn(
-                        "flex min-h-12 w-full items-center gap-3 border-b border-rule/70 px-4 text-left last:border-b-0 hover:bg-paper",
-                        draft.nationality === c.code && "bg-grid-line/60 font-bold text-ink",
+                        "flex min-h-12 w-full items-center gap-3 border-b border-brume/70 px-4 text-left last:border-b-0 hover:bg-papier",
+                        draft.nationality === c.code && "bg-brume/60 font-bold text-nuit",
                       )}
                     >
                       <CountryBadge code={c.code} />
                       <span className="flex-1">{c.name}</span>
-                      {countryPacks[c.code] && <span className="rounded-sm bg-ok-bg px-2 py-0.5 text-xs font-bold text-ok">Words</span>}
+                      {countryPacks[c.code] && <span className="rounded-full bg-ok-bg px-2 py-0.5 text-xs font-bold text-ok">Words</span>}
                       {draft.nationality === c.code && <Check size={18} className="text-encre" aria-hidden />}
                     </button>
                   </li>
@@ -379,30 +380,30 @@ export default function StartPage() {
                 />
               ))}
               {draft.where && (
-                <div className="anim-rise space-y-5 rounded-[var(--radius-card)] border border-rule bg-white p-4">
+                <div className="anim-rise space-y-5 rounded-[var(--radius-card)] border border-brume bg-white p-4">
                   <label className="block">
-                    <span className="font-semibold text-ink">{t(draft.where === "before" ? "onb.q4.date.before" : "onb.q4.date.after")}</span>
+                    <span className="font-semibold text-nuit">{t(draft.where === "before" ? "onb.q4.date.before" : "onb.q4.date.after")}</span>
                     <input
                       type="date"
                       value={draft.arrivalDate ?? ""}
                       onChange={(e) => set({ arrivalDate: e.target.value })}
-                      className="mt-2 h-12 w-full rounded-[var(--radius-btn)] border-2 border-rule px-3 text-ink outline-none focus:border-encre"
+                      className="mt-2 h-12 w-full rounded-[var(--radius-btn)] border-2 border-brume px-3 text-nuit outline-none focus:border-encre"
                     />
                   </label>
                   {needsPermit && (
                     <fieldset>
-                      <legend className="font-semibold text-ink">{t("onb.q4.permit")}</legend>
+                      <legend className="font-semibold text-nuit">{t("onb.q4.permit")}</legend>
                       <div className="mt-2 grid gap-2">
                         {permitOptions.map((p) => (
                           <label
                             key={p}
                             className={cn(
                               "flex min-h-12 cursor-pointer items-center gap-3 rounded-[var(--radius-btn)] border-2 px-3",
-                              draft.permitNow === p ? "border-encre bg-paper" : "border-rule",
+                              draft.permitNow === p ? "border-encre bg-papier" : "border-brume",
                             )}
                           >
                             <input type="radio" name="permit" className="size-4 accent-[var(--encre)]" checked={draft.permitNow === p} onChange={() => set({ permitNow: p })} />
-                            <span className="text-ink">{t(`onb.permit.${p}` as I18nKey)}</span>
+                            <span className="text-nuit">{t(`onb.permit.${p}` as I18nKey)}</span>
                           </label>
                         ))}
                       </div>
@@ -410,12 +411,12 @@ export default function StartPage() {
                   )}
                   {needsPermit && (draft.permitNow === "vlsts_student" || draft.permitNow === "residence_permit") && (
                     <label className="block">
-                      <span className="font-semibold text-ink">{t("onb.q4.expiry")}</span>
+                      <span className="font-semibold text-nuit">{t("onb.q4.expiry")}</span>
                       <input
                         type="date"
                         value={draft.permitExpiry ?? ""}
                         onChange={(e) => set({ permitExpiry: e.target.value })}
-                        className="mt-2 h-12 w-full rounded-[var(--radius-btn)] border-2 border-rule px-3 text-ink outline-none focus:border-encre"
+                        className="mt-2 h-12 w-full rounded-[var(--radius-btn)] border-2 border-brume px-3 text-nuit outline-none focus:border-encre"
                       />
                     </label>
                   )}
@@ -442,14 +443,14 @@ export default function StartPage() {
                     aria-checked={draft.uiMode === m}
                     onClick={() => set({ uiMode: m, largeText: m === "guided" ? true : draft.largeText })}
                     className={cn(
-                      " flex flex-col gap-3 rounded-[var(--radius-card)] border-2 bg-white p-3 text-left transition active:translate-y-[3px]",
-                      draft.uiMode === m ? "border-encre bg-sheet-back shadow-[0_4px_0_var(--encre)]" : "border-rule shadow-[0_4px_0_var(--grid-line)] hover:-translate-y-0.5 hover:border-field-line",
+                      "anim-pop-in-b flex flex-col gap-3 rounded-[var(--radius-card)] border-2 bg-white p-3 text-left transition active:translate-y-[3px]",
+                      draft.uiMode === m ? "border-encre bg-[#f2f4ff] shadow-[0_4px_0_var(--encre)]" : "border-brume shadow-[0_4px_0_var(--brume)] hover:-translate-y-0.5 hover:border-encre-clair",
                     )}
                   >
                     <ModePreview mode={m} />
                     <span className="flex items-center justify-between gap-2">
-                      <span className="font-display text-base font-bold leading-tight text-ink">{t(`onb.q6.${m}` as I18nKey)}</span>
-                      <span className={cn("grid size-5 shrink-0 place-items-center rounded-sm border-2", draft.uiMode === m ? "border-encre bg-encre text-white" : "border-rule")}>
+                      <span className="font-display text-base font-bold leading-tight text-nuit">{t(`onb.q6.${m}` as I18nKey)}</span>
+                      <span className={cn("grid size-5 shrink-0 place-items-center rounded-full border-2", draft.uiMode === m ? "border-encre bg-encre text-white" : "border-brume")}>
                         {draft.uiMode === m && <Check size={12} strokeWidth={4} />}
                       </span>
                     </span>
@@ -465,7 +466,7 @@ export default function StartPage() {
         </div>
         </main>
 
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-rule bg-white/95 backdrop-blur lg:right-[460px] xl:right-[540px]">
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-brume bg-white/95 backdrop-blur lg:right-[460px] xl:right-[540px]">
           <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-5 py-4">
             <button
               type="button"
@@ -475,12 +476,12 @@ export default function StartPage() {
               <ArrowLeft size={18} aria-hidden />
               {t("onb.back")}
             </button>
-            <span className="hidden text-sm text-ink-mute md:block">{canNext ? t("onb.hint.enter") : ""}</span>
+            <span className="hidden text-sm text-none md:block">{canNext ? t("onb.hint.enter") : ""}</span>
             <button
               type="button"
               disabled={!canNext}
               onClick={next}
-              className={cn(buttonVariants({ size: "lg" }), "min-w-44 font-display", canNext && "")}
+              className={cn(buttonVariants({ size: "lg" }), "min-w-44 font-display uppercase tracking-wide", canNext && "anim-pop-in")}
             >
               {step === 5 ? t("onb.finish") : t("onb.next")}
               <ArrowRight size={18} aria-hidden />
@@ -503,22 +504,22 @@ function Reveal({ profile, today, t, onGo }: { profile: Profile; today: string; 
   const country = countryName(profile.nationality, profile.language);
   const shortLocal = pair ? pair.local.split(" (")[0] : "";
   return (
-    <main className="relative grid min-h-dvh place-items-center overflow-hidden bg-ink px-5 py-16 text-white">
-      <div className="absolute inset-x-0 top-0 h-1.5" aria-hidden />
-      <div className="absolute -left-20 top-10 size-80 rounded-sm bg-encre/35 blur-3xl" aria-hidden />
-      <div className="absolute -right-20 bottom-0 size-80 rounded-sm bg-bad/25 blur-3xl" aria-hidden />
+    <main className="guilloche relative grid min-h-dvh place-items-center overflow-hidden bg-nuit px-5 py-16 text-white">
+      <div className="tricolore absolute inset-x-0 top-0 h-1.5" aria-hidden />
+      <div className="absolute -left-20 top-10 size-80 rounded-full bg-encre/35 blur-3xl" aria-hidden />
+      <div className="absolute -right-20 bottom-0 size-80 rounded-full bg-rouge/25 blur-3xl" aria-hidden />
       <div className="relative flex max-w-xl flex-col items-center text-center">
-        <span className="mb-8"><LogoMark size={72} /></span>
+        <Mascot size={72} mood="cheer" className="anim-float mb-8" />
         {pairTerm ? (
           <StampReveal french={pairTerm.fr} plain={shortLocal} caption={translate(profile.language, "words.closest", { country })} />
         ) : (
           <StampReveal french="Préfecture" plain="the State's office in your area" />
         )}
-        <h1 className="anim-rise mt-12 font-display text-3xl font-extrabold text-white sm:text-4xl">{t("reveal.ready", { n: steps.length })}</h1>
-        <p className="anim-rise mt-2 text-lg text-on-dark-soft">
+        <h1 className="anim-rise delay-4 mt-12 font-display text-3xl font-extrabold text-white sm:text-4xl">{t("reveal.ready", { n: steps.length })}</h1>
+        <p className="anim-rise delay-4 mt-2 text-lg text-encre-clair">
           {next?.dueDate ? t("reveal.next", { date: formatDate(next.dueDate, profile.language === "fr" ? "fr-FR" : "en-GB") }) : t("reveal.nodeadline")}
         </p>
-        <button type="button" onClick={onGo} className={cn(buttonVariants({ variant: "rouge", size: "lg" }), "anim-rise  mt-8 min-w-56 font-display")} autoFocus>
+        <button type="button" onClick={onGo} className={cn(buttonVariants({ variant: "rouge", size: "lg" }), "anim-rise delay-5 mt-8 min-w-56 font-display uppercase tracking-wide")} autoFocus>
           {t("reveal.go")}
           <ArrowRight size={18} aria-hidden />
         </button>
@@ -558,36 +559,36 @@ function PlanCard({ draft, step, t }: { draft: Draft; step: number; t: (k: I18nK
   ];
   const stamps = [
     draft.nationality && countryPacks[draft.nationality] ? { text: `${t("onb.card.stamp.country")} · ${draft.nationality}`, cls: "text-encre -rotate-6" } : null,
-    draft.arrivalDate ? { text: `${t("onb.card.stamp.arrival")} ${draft.arrivalDate.slice(5).split("-").reverse().join(".")}`, cls: "text-bad rotate-3" } : null,
-    draft.region === "lille" ? { text: "Lille", cls: "text-ink -rotate-12" } : null,
+    draft.arrivalDate ? { text: `${t("onb.card.stamp.arrival")} ${draft.arrivalDate.slice(5).split("-").reverse().join(".")}`, cls: "text-rouge rotate-3" } : null,
+    draft.region === "lille" ? { text: "Lille", cls: "text-nuit -rotate-12" } : null,
   ].filter(Boolean) as { text: string; cls: string }[];
 
   return (
-    <aside className="sticky top-0 hidden h-dvh flex-col justify-center overflow-hidden bg-ink px-10 lg:flex" aria-label={t("onb.card.title")}>
-      <div className="absolute -right-24 -top-24 size-72 rounded-sm bg-encre/30 blur-3xl" aria-hidden />
-      <div className="absolute -bottom-24 -left-10 size-72 rounded-sm bg-bad/20 blur-3xl" aria-hidden />
+    <aside className="guilloche sticky top-0 hidden h-dvh flex-col justify-center overflow-hidden bg-nuit px-10 lg:flex" aria-label={t("onb.card.title")}>
+      <div className="absolute -right-24 -top-24 size-72 rounded-full bg-encre/30 blur-3xl" aria-hidden />
+      <div className="absolute -bottom-24 -left-10 size-72 rounded-full bg-rouge/20 blur-3xl" aria-hidden />
 
       <div className="relative mx-auto w-full max-w-sm" style={{ perspective: 1200 }}>
-        <div className="relative rotate-[-2deg] overflow-hidden rounded-3xl bg-sheet shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)]" style={{ animationDuration: "6s" }}>
-          <div className="h-2" aria-hidden />
-          <div className="form-grid relative p-6">
+        <div className="anim-float relative rotate-[-2deg] overflow-hidden rounded-3xl bg-[#fbfaf6] shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)]" style={{ animationDuration: "6s" }}>
+          <div className="tricolore h-2" aria-hidden />
+          <div className="paper-grid relative p-6">
             <div className="flex items-center justify-between">
               <LogoMark size={30} />
-              <span className="font-display text-[11px] font-extrabold tracking-[0.25em] text-ink-mute">{t("onb.card.title")}</span>
+              <span className="font-display text-[11px] font-extrabold uppercase tracking-[0.25em] text-none">{t("onb.card.title")}</span>
             </div>
             <dl className="mt-5 space-y-2.5">
               {rows.map((r) => (
                 <div key={r.label} className={cn("rounded-xl border-2 px-3 py-2 transition-all duration-300", r.active ? "border-encre bg-white shadow-[0_3px_0_var(--encre)]" : "border-transparent")}>
-                  <dt className="text-[11px] font-bold text-ink-mute">{r.label}</dt>
-                  <dd className="mt-0.5 min-h-6 font-display font-bold text-ink">
-                    {r.value ? <span key={String(typeof r.value === "string" ? r.value : r.label + step)} className="inline-block">{r.value}</span> : <span className="inline-block h-2.5 w-24 rounded-sm bg-grid-line" />}
+                  <dt className="text-[11px] font-bold uppercase tracking-wider text-none">{r.label}</dt>
+                  <dd className="mt-0.5 min-h-6 font-display font-bold text-nuit">
+                    {r.value ? <span key={String(typeof r.value === "string" ? r.value : r.label + step)} className="anim-pop-in inline-block">{r.value}</span> : <span className="inline-block h-2.5 w-24 rounded-full bg-brume" />}
                   </dd>
                 </div>
               ))}
             </dl>
-            <div className="mt-4 flex min-h-16 flex-wrap items-center justify-center gap-4 rounded-xl border-2 border-dashed border-rule px-3 py-3" aria-hidden>
+            <div className="mt-4 flex min-h-16 flex-wrap items-center justify-center gap-4 rounded-xl border-2 border-dashed border-brume px-3 py-3" aria-hidden>
               {stamps.map((st) => (
-                <span key={st.text} className={cn("stamp anim-stamp text-base", st.cls)}>
+                <span key={st.text} className={cn("stamp anim-stamp text-base uppercase", st.cls)}>
                   {st.text}
                 </span>
               ))}

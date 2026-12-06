@@ -7,10 +7,10 @@ import { StampChip } from "./Chips";
 export function ModePreview({ mode }: { mode: UiMode }) {
   if (mode === "guided")
     return (
-      <div className="flex flex-col items-center gap-1.5 rounded-lg bg-paper p-3 text-center" aria-hidden>
+      <div className="flex flex-col items-center gap-1.5 rounded-lg bg-papier p-3 text-center" aria-hidden>
         <Pictogram name="stamp" size={40} />
-        <div className="font-display text-[15px] font-bold leading-tight text-ink">Confirm your visa online</div>
-        <div className="space-y-0.5 text-left text-[12px] text-ink-soft">
+        <div className="font-display text-[15px] font-bold leading-tight text-nuit">Confirm your visa online</div>
+        <div className="space-y-0.5 text-left text-[12px] text-graphite">
           <div>① Open the ANEF site</div>
           <div>② Type your visa number</div>
           <div>③ Pay the tax</div>
@@ -20,12 +20,12 @@ export function ModePreview({ mode }: { mode: UiMode }) {
     );
   if (mode === "standard")
     return (
-      <div className="rounded-lg bg-paper p-3 text-left" aria-hidden>
+      <div className="rounded-lg bg-papier p-3 text-left" aria-hidden>
         <div className="flex items-center gap-2">
           <Pictogram name="stamp" size={22} />
-          <div className="font-display text-[14px] font-bold text-ink">Confirm your VLS-TS visa online</div>
+          <div className="font-display text-[14px] font-bold text-nuit">Confirm your VLS-TS visa online</div>
         </div>
-        <div className="mt-1 text-[12px] text-ink-soft">Your visa works as a permit once confirmed.</div>
+        <div className="mt-1 text-[12px] text-graphite">Your visa works as a permit once confirmed.</div>
         <div className="mt-1.5 flex flex-wrap gap-1 text-[11px]">
           <span className="rounded bg-white px-1.5 py-0.5">☐ Passport</span>
           <span className="rounded bg-white px-1.5 py-0.5">☐ Visa no.</span>
@@ -34,9 +34,9 @@ export function ModePreview({ mode }: { mode: UiMode }) {
       </div>
     );
   return (
-    <div className="rounded-lg bg-paper p-3 font-mono text-[11px] leading-relaxed text-ink-soft" aria-hidden>
-      <div className="flex justify-between gap-2 border-b border-rule pb-1">
-        <span className="font-bold text-ink">s06 Validate VLS-TS</span>
+    <div className="rounded-lg bg-papier p-3 font-mono text-[11px] leading-relaxed text-graphite" aria-hidden>
+      <div className="flex justify-between gap-2 border-b border-brume pb-1">
+        <span className="font-bold text-nuit">s06 Validate VLS-TS</span>
         <span className="text-warn">Soon</span>
       </div>
       <div className="flex justify-between gap-2 pt-1">

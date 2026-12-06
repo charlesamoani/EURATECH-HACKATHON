@@ -35,16 +35,6 @@ export function todayISO(): string {
   return toISO(d.getFullYear(), d.getMonth() + 1, d.getDate());
 }
 
-/** A date as people read it: "14 January 2027", "14 janvier 2027". */
-export function formatLongDate(iso: string, lang: "en" | "fr" = "en"): string {
-  return new Date(iso + "T00:00:00Z").toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
-
 export function formatDate(iso: string, locale = "en-GB"): string {
   return new Date(iso + "T00:00:00Z").toLocaleDateString(locale, {
     day: "numeric",

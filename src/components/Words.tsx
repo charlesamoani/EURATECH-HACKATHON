@@ -21,7 +21,7 @@ export function WordChip({ termId, className }: { termId: string; className?: st
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={cn("inline-flex min-h-9 items-center rounded-lg px-1 hover:bg-grid-line/70", className)}
+        className={cn("inline-flex min-h-9 items-center rounded-lg px-1 hover:bg-brume/70", className)}
         aria-haspopup="dialog"
       >
         <StampChip>{term.fr}</StampChip>
@@ -51,7 +51,7 @@ export function WordSheet({ termId, onClose }: { termId: string; onClose: () => 
       ref={ref}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-0 mt-auto w-full max-w-none rounded-t-2xl bg-white p-0 text-ink-soft backdrop:bg-ink/50 sm:m-auto sm:max-w-lg sm:rounded-2xl"
+      className="m-0 mt-auto w-full max-w-none rounded-t-2xl bg-white p-0 text-graphite backdrop:bg-nuit/50 sm:m-auto sm:max-w-lg sm:rounded-2xl"
       aria-labelledby="word-title"
     >
       <div className="anim-rise p-6">
@@ -60,26 +60,26 @@ export function WordSheet({ termId, onClose }: { termId: string; onClose: () => 
             {term.fr}
           </h2>
           <StampChip className="anim-stamp text-2xl">{term.fr}</StampChip>
-          <button type="button" onClick={onClose} className="grid size-11 place-items-center rounded-sm hover:bg-paper" aria-label="Close">
+          <button type="button" onClick={onClose} className="grid size-11 place-items-center rounded-full hover:bg-papier" aria-label="Close">
             <X size={20} />
           </button>
         </div>
-        <p className="mt-5 text-lg text-ink">{pickCopy(term.plain, mode)}</p>
+        <p className="mt-5 text-lg text-nuit">{pickCopy(term.plain, mode)}</p>
         <TermExample term={term} className="mt-4 text-[15px]" />
         {res.kind === "equivalent" && (
-          <div className="mt-5 rounded-[var(--radius-card)] bg-paper p-4">
+          <div className="mt-5 rounded-[var(--radius-card)] bg-papier p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-sm font-semibold text-ink-soft">{t("words.closest", { country: countryName(country, lang) })}</span>
+              <span className="text-sm font-semibold text-graphite">{t("words.closest", { country: countryName(country, lang) })}</span>
               <EqStatusChip status={res.equivalent.status} />
             </div>
             <p className="mt-1 font-display text-xl font-bold">
               <span className="highlight">{res.equivalent.local}</span>
             </p>
-            <p className="mt-2 text-sm text-ink-mute">{t("step.closest")}</p>
+            <p className="mt-2 text-sm text-none">{t("step.closest")}</p>
           </div>
         )}
         {res.kind === "glossary" && (
-          <div className="mt-5 rounded-[var(--radius-card)] bg-paper p-4 text-ink-soft">
+          <div className="mt-5 rounded-[var(--radius-card)] bg-papier p-4 text-graphite">
             <p>{t("words.noeq", { country: countryName(country, lang) })}</p>
             {res.note && <p className="mt-1 text-sm">{res.note}</p>}
           </div>

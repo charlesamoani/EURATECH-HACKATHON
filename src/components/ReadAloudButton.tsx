@@ -6,9 +6,8 @@ import { cn } from "@/lib/cn";
 import { useLang, useT } from "@/store/hooks";
 
 /** Uses the browser speech API. Hidden when no voice exists for the language. */
-export function ReadAloudButton({ text, className, lang: forced }: { text: string; className?: string; lang?: "en" | "fr" }) {
-  const ui = useLang();
-  const lang = forced ?? ui;
+export function ReadAloudButton({ text, className }: { text: string; className?: string }) {
+  const lang = useLang();
   const t = useT();
   const [available, setAvailable] = useState(false);
   const [speaking, setSpeaking] = useState(false);

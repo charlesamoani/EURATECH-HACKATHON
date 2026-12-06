@@ -5,7 +5,7 @@
 import type { PictogramName } from "@/lib/contracts";
 import type { ReactNode } from "react";
 
-const A = "var(--on-dark-soft)"; // accent fill
+const A = "var(--encre-clair)"; // accent fill
 
 const shapes: Record<PictogramName, ReactNode> = {
   document: (
@@ -189,7 +189,7 @@ export function Pictogram({ name, size = 48, className = "", title }: { name: Pi
       width={size}
       height={size}
       fill="none"
-      stroke="var(--ink)"
+      stroke="var(--nuit)"
       strokeWidth={2.4}
       strokeLinecap="round"
       strokeLinejoin="round"

@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque } from "next/font/google";
 import { brand } from "@/config/brand";
 import { HtmlSettings } from "@/components/HtmlSettings";
-import { DemoProvider } from "@/components/Demo";
 import "./globals.css";
 
 // Downloaded at build time and self-hosted by next/font: no runtime font requests.
@@ -21,14 +20,14 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
 };
 
-export const viewport: Viewport = { themeColor: brand.colours.ink, width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: brand.colours.nuit, width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" dir="ltr" className={`${display.variable} ${body.variable}`}>
       <body className="min-h-dvh">
         <HtmlSettings />
-        <DemoProvider demo={process.env.DEMO_MODE === "true"}>{children}</DemoProvider>
+        {children}
       </body>
     </html>
   );

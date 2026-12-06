@@ -11,12 +11,12 @@ import { ReportProblemCard } from "./ReportProblem";
 import { cn } from "@/lib/cn";
 
 const TONE: Record<Insight["tone"], string> = {
-  detour: "border-warn bg-warn/10",
-  warn: "border-bad/30 bg-bad/5",
+  detour: "border-or bg-or/10",
+  warn: "border-rouge/30 bg-rouge/5",
   good: "border-ok/30 bg-ok/5",
-  info: "border-field-line/40 bg-encre/5",
+  info: "border-encre-clair/40 bg-encre/5",
 };
-const DOT: Record<Insight["tone"], string> = { detour: "bg-warn", warn: "bg-bad", good: "bg-ok", info: "bg-encre" };
+const DOT: Record<Insight["tone"], string> = { detour: "bg-or", warn: "bg-rouge", good: "bg-ok", info: "bg-encre" };
 
 export function InsightsPanel({ className }: { className?: string }) {
   const t = useT();
@@ -37,16 +37,16 @@ export function InsightsPanel({ className }: { className?: string }) {
       }),
     );
   return (
-    <section aria-labelledby="insights" className={cn("rounded-[var(--radius-card)] border border-rule bg-white p-5", className)}>
+    <section aria-labelledby="insights" className={cn("rounded-[var(--radius-card)] border border-brume bg-white p-5", className)}>
       <div className="flex items-center gap-3">
-        <span className="grid size-10 place-items-center rounded-2xl bg-ink text-warn">
+        <span className="grid size-10 place-items-center rounded-2xl bg-nuit text-or">
           <Lightbulb size={20} aria-hidden />
         </span>
         <div>
           <h2 id="insights" className="font-display text-xl font-bold">
             {t("insights.title")}
           </h2>
-          <p className="text-[13px] text-ink-soft">{t("insights.lead")}</p>
+          <p className="text-[13px] text-graphite">{t("insights.lead")}</p>
         </div>
       </div>
       <ul className="mt-4 grid gap-3">
@@ -56,12 +56,12 @@ export function InsightsPanel({ className }: { className?: string }) {
             <>
               <span className="relative shrink-0">
                 <Pictogram name={i.icon} size={36} />
-                <span className={cn("absolute -right-1 -top-1 size-3 rounded-sm ring-2 ring-white", DOT[i.tone])} aria-hidden />
+                <span className={cn("absolute -right-1 -top-1 size-3 rounded-full ring-2 ring-white", DOT[i.tone])} aria-hidden />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block font-semibold text-ink">{t(i.title, vars)}</span>
-                <span className="mt-0.5 block text-[14px] text-ink-soft">
-                  <span className="font-semibold text-ink/70">{t("insights.why")}: </span>
+                <span className="block font-semibold text-nuit">{t(i.title, vars)}</span>
+                <span className="mt-0.5 block text-[14px] text-graphite">
+                  <span className="font-semibold text-nuit/70">{t("insights.why")}: </span>
                   {t(i.body, vars)}
                 </span>
               </span>
@@ -69,7 +69,7 @@ export function InsightsPanel({ className }: { className?: string }) {
             </>
           );
           return (
-            <li key={i.id} className="" style={{ animationDelay: `${n * 60}ms` }}>
+            <li key={i.id} className="anim-pop-in-b" style={{ animationDelay: `${n * 60}ms` }}>
               {i.href ? (
                 <Link href={i.href} className={cn("group flex items-start gap-3 rounded-2xl border p-3.5 transition-colors hover:border-encre", TONE[i.tone])}>
                   {body}
@@ -84,7 +84,7 @@ export function InsightsPanel({ className }: { className?: string }) {
           <ReportProblemCard compact />
         </li>
       </ul>
-      {list.some((i) => i.id === "french-docs" || i.id === "translate") && <p className="mt-3 text-[12px] text-ink-soft">{t("insights.rules")}</p>}
+      {list.some((i) => i.id === "french-docs" || i.id === "translate") && <p className="mt-3 text-[12px] text-graphite">{t("insights.rules")}</p>}
     </section>
   );
 }

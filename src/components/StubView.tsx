@@ -16,15 +16,15 @@ export function StubView() {
   const t = useT();
   return (
     <div className="mx-auto max-w-2xl py-6 text-center">
-      <div className="mx-auto grid size-28 place-items-center rounded-sm bg-white shadow-sm">
+      <div className="mx-auto grid size-28 place-items-center rounded-full bg-white shadow-sm">
         <Pictogram name="question" size={72} />
       </div>
       <h1 className="mt-6 font-display text-4xl font-extrabold">{t("stub.title")}</h1>
-      <p className="mt-3 text-lg text-ink-soft">{t("stub.sub")}</p>
+      <p className="mt-3 text-lg text-graphite">{t("stub.sub")}</p>
       <ul className="mt-8 space-y-2 text-left">
         {LINKS.map((l) => (
           <li key={l.url}>
-            <a href={l.url} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-between gap-3 rounded-[var(--radius-card)] border border-rule bg-white px-5 font-semibold text-ink hover:border-field-line">
+            <a href={l.url} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-between gap-3 rounded-[var(--radius-card)] border border-brume bg-white px-5 font-semibold text-nuit hover:border-encre-clair">
               {l.label} <ExternalLink size={16} className="text-encre" aria-hidden />
             </a>
           </li>

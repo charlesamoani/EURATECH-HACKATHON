@@ -46,8 +46,8 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       aria-pressed={on}
       onClick={onClick}
       className={cn(
-        "min-h-9 rounded-sm border-2 px-3 text-[14px] font-semibold transition-colors",
-        on ? "border-encre bg-encre text-white" : "border-rule bg-white text-ink hover:border-field-line",
+        "min-h-9 rounded-full border-2 px-3 text-[14px] font-semibold transition-colors",
+        on ? "border-encre bg-encre text-white" : "border-brume bg-white text-nuit hover:border-encre-clair",
       )}
     >
       {children}
@@ -112,12 +112,12 @@ export function ReportProblemSheet({ onClose, presetStepId }: { onClose: () => v
       ref={ref}
       onClose={onClose}
       aria-labelledby="report-title"
-      className="m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-t-3xl bg-white p-0 backdrop:bg-ink/60 sm:m-auto sm:max-w-xl sm:rounded-3xl"
+      className="m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-t-3xl bg-white p-0 backdrop:bg-nuit/60 sm:m-auto sm:max-w-xl sm:rounded-3xl"
     >
       <div className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-3">
-          <div className="grid size-12 place-items-center rounded-2xl bg-warn/20 ring-4 ring-warn/10">
-            <Route className="text-ink" aria-hidden />
+          <div className="grid size-12 place-items-center rounded-2xl bg-or/20 ring-4 ring-or/10">
+            <Route className="text-nuit" aria-hidden />
           </div>
           <button type="button" onClick={onClose} aria-label={t("report.cancel")} className={buttonVariants({ variant: "ghost", size: "icon" })}>
             <X aria-hidden />
@@ -129,7 +129,7 @@ export function ReportProblemSheet({ onClose, presetStepId }: { onClose: () => v
 
         {!reading ? (
           <>
-            <p className="mt-2 text-[16px] text-ink-soft">{t("report.lead")}</p>
+            <p className="mt-2 text-[16px] text-graphite">{t("report.lead")}</p>
             <label htmlFor="report-text" className="sr-only">
               {t("report.title")}
             </label>
@@ -143,7 +143,7 @@ export function ReportProblemSheet({ onClose, presetStepId }: { onClose: () => v
               rows={4}
               maxLength={1200}
               placeholder={t("report.placeholder")}
-              className="mt-4 w-full resize-none rounded-2xl border-2 border-rule bg-paper p-4 text-[16px] text-ink outline-none transition-colors focus:border-encre focus:bg-white"
+              className="mt-4 w-full resize-none rounded-2xl border-2 border-brume bg-papier p-4 text-[16px] text-nuit outline-none transition-colors focus:border-encre focus:bg-white"
             />
             <div className="mt-3 flex flex-wrap gap-2">
               {examples.map((k) => (
@@ -151,20 +151,20 @@ export function ReportProblemSheet({ onClose, presetStepId }: { onClose: () => v
                   key={k}
                   type="button"
                   onClick={() => setText(t(k))}
-                  className="min-h-9 rounded-sm border border-dashed border-field-line bg-white px-3 text-[13px] font-semibold text-encre hover:bg-encre/5"
+                  className="min-h-9 rounded-full border border-dashed border-encre-clair bg-white px-3 text-[13px] font-semibold text-encre hover:bg-encre/5"
                 >
                   {t(k)}
                 </button>
               ))}
             </div>
-            <p className="mt-4 text-[13px] text-ink-soft">{t("report.private")}</p>
+            <p className="mt-4 text-[13px] text-graphite">{t("report.private")}</p>
             <button type="button" disabled={busy || text.trim().length < 3} onClick={() => understand(text)} className={cn(buttonVariants({ size: "lg" }), "mt-4 w-full")}>
               <Sparkles size={18} aria-hidden /> {busy ? t("report.reading") : t("report.read")}
             </button>
           </>
         ) : reading.legalDecision ? (
           <div className="mt-4 space-y-4">
-            <p className="rounded-2xl border-2 border-bad/30 bg-bad/5 p-4 text-[16px] font-semibold text-ink">{t("report.legal")}</p>
+            <p className="rounded-2xl border-2 border-rouge/30 bg-rouge/5 p-4 text-[16px] font-semibold text-nuit">{t("report.legal")}</p>
             <HandOffBlock />
             <button type="button" onClick={() => setReading(null)} className={buttonVariants({ variant: "secondary" })}>
               <ArrowLeft size={16} aria-hidden /> {t("report.back")}
@@ -174,19 +174,19 @@ export function ReportProblemSheet({ onClose, presetStepId }: { onClose: () => v
           <div className="mt-4 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-display text-lg font-extrabold">{t("report.understood")}</p>
-              <span className="inline-flex items-center gap-1.5 rounded-sm bg-paper px-2.5 py-1 text-[12px] font-semibold text-ink-soft">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-papier px-2.5 py-1 text-[12px] font-semibold text-graphite">
                 {source === "ai" ? <Sparkles size={12} aria-hidden /> : <Cpu size={12} aria-hidden />}
                 {source === "ai" ? t("report.by.ai") : t("report.by.local")}
               </span>
             </div>
-            <p className="-mt-3 text-[14px] text-ink-soft">{t("report.fix")}</p>
+            <p className="-mt-3 text-[14px] text-graphite">{t("report.fix")}</p>
 
             <fieldset>
-              <legend className="mb-2 text-[13px] font-bold text-ink-soft">{t("report.step")}</legend>
+              <legend className="mb-2 text-[13px] font-bold uppercase tracking-wide text-graphite">{t("report.step")}</legend>
               <select
                 value={reading.stepId ?? ""}
                 onChange={(e) => set({ stepId: e.target.value || null })}
-                className="min-h-11 w-full rounded-xl border-2 border-rule bg-white px-3 text-[15px] font-semibold text-ink focus:border-encre"
+                className="min-h-11 w-full rounded-xl border-2 border-brume bg-white px-3 text-[15px] font-semibold text-nuit focus:border-encre"
               >
                 <option value="">{t("report.pickstep")}</option>
                 {candidates.map((s) => (
@@ -198,7 +198,7 @@ export function ReportProblemSheet({ onClose, presetStepId }: { onClose: () => v
             </fieldset>
 
             <fieldset>
-              <legend className="mb-2 text-[13px] font-bold text-ink-soft">{t("report.kind")}</legend>
+              <legend className="mb-2 text-[13px] font-bold uppercase tracking-wide text-graphite">{t("report.kind")}</legend>
               <div className="flex flex-wrap gap-2">
                 {IssueKind.options.map((k) => (
                   <Chip key={k} on={reading.kind === k} onClick={() => set({ kind: k })}>
@@ -211,7 +211,7 @@ export function ReportProblemSheet({ onClose, presetStepId }: { onClose: () => v
             {reading.kind === "doc_rejected" && (
               <>
                 <fieldset>
-                  <legend className="mb-2 text-[13px] font-bold text-ink-soft">{t("report.doc")}</legend>
+                  <legend className="mb-2 text-[13px] font-bold uppercase tracking-wide text-graphite">{t("report.doc")}</legend>
                   <div className="flex flex-wrap gap-2">
                     {IssueDoc.options.map((d) => (
                       <Chip key={d} on={reading.doc === d} onClick={() => set({ doc: d })}>
@@ -221,7 +221,7 @@ export function ReportProblemSheet({ onClose, presetStepId }: { onClose: () => v
                   </div>
                 </fieldset>
                 <fieldset>
-                  <legend className="mb-2 text-[13px] font-bold text-ink-soft">{t("report.reason")}</legend>
+                  <legend className="mb-2 text-[13px] font-bold uppercase tracking-wide text-graphite">{t("report.reason")}</legend>
                   <div className="flex flex-wrap gap-2">
                     {IssueReason.options.map((r) => (
                       <Chip key={r} on={reading.reason === r} onClick={() => set({ reason: r })}>
@@ -234,23 +234,23 @@ export function ReportProblemSheet({ onClose, presetStepId }: { onClose: () => v
             )}
 
             {preview.length > 0 && (
-              <div className="rounded-2xl border-2 border-dashed border-warn bg-warn/5 p-4">
-                <p className="mb-3 flex items-center gap-2 text-[13px] font-bold text-ink">
+              <div className="rounded-2xl border-2 border-dashed border-or bg-or/5 p-4">
+                <p className="mb-3 flex items-center gap-2 text-[13px] font-bold uppercase tracking-wide text-nuit">
                   <Route size={14} aria-hidden /> {t("report.preview")}
                 </p>
                 <ol className="space-y-2">
                   {preview.map((s, i) => (
-                    <li key={s.id} className="flex items-center gap-3" style={{ animationDelay: `${i * 70}ms` }}>
-                      <span className="grid size-9 shrink-0 place-items-center rounded-sm bg-warn font-display text-sm font-extrabold text-ink">{i + 1}</span>
+                    <li key={s.id} className="anim-slide-right flex items-center gap-3" style={{ animationDelay: `${i * 70}ms` }}>
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-or font-display text-sm font-extrabold text-nuit">{i + 1}</span>
                       <Pictogram name={s.icon} size={28} />
-                      <span className="text-[15px] font-semibold text-ink">{pickCopy(s.title, mode)}</span>
+                      <span className="text-[15px] font-semibold text-nuit">{pickCopy(s.title, mode)}</span>
                     </li>
                   ))}
                   {stalled && (
                     <li className="flex items-center gap-3 opacity-70">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-sm border-2 border-dashed border-rule text-sm">→</span>
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-dashed border-brume text-sm">→</span>
                       <Pictogram name={stalled.icon} size={28} />
-                      <span className="text-[15px] font-semibold text-ink-soft">{pickCopy(stalled.title, mode)}</span>
+                      <span className="text-[15px] font-semibold text-graphite">{pickCopy(stalled.title, mode)}</span>
                     </li>
                   )}
                 </ol>
@@ -282,16 +282,16 @@ export function ReportProblemCard({ presetStepId, compact }: { presetStepId?: st
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          "  group flex w-full items-center gap-3 rounded-[var(--radius-card)] border-2 border-dashed border-warn bg-white text-left",
+          "press press-white group flex w-full items-center gap-3 rounded-[var(--radius-card)] border-2 border-dashed border-or bg-white text-left",
           compact ? "p-3" : "p-4",
         )}
       >
-        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-warn/20 transition-transform group-hover:rotate-[-6deg]">
-          <Route className="text-ink" size={20} aria-hidden />
+        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-or/20 transition-transform group-hover:rotate-[-6deg]">
+          <Route className="text-nuit" size={20} aria-hidden />
         </span>
         <span className="min-w-0">
-          <span className="block font-display text-[17px] font-extrabold text-ink">{t("report.cta")}</span>
-          {!compact && <span className="block text-[14px] text-ink-soft">{t("report.cta.d")}</span>}
+          <span className="block font-display text-[17px] font-extrabold text-nuit">{t("report.cta")}</span>
+          {!compact && <span className="block text-[14px] text-graphite">{t("report.cta.d")}</span>}
         </span>
       </button>
       {open && <ReportProblemSheet onClose={() => setOpen(false)} presetStepId={presetStepId} />}

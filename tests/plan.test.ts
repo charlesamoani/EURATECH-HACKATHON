@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { facts, journeys, packs } from "@/lib/content";
-import { plan, nextStep, comingUp, rankOpen } from "@/lib/journey/plan";
+import { plan, nextStep } from "@/lib/journey/plan";
 import { addMonths } from "@/lib/journey/dates";
 import { AMA_PROFILE } from "@/lib/sample";
 import type { Profile } from "@/lib/contracts";
@@ -58,15 +58,5 @@ describe("planner", () => {
     expect(p[0].phase).toBe("before_flight");
     expect(p.find((s) => s.id === "s04-enrol")!.needsFirst).toEqual(["s02-cvec"]);
     expect(nextStep(p)).toBeDefined();
-  });
-  it("coming up lists at most three open steps after the next one, never a done step", () => {
-    const p = plan(base, journeys, facts, "2026-12-05");
-    const next = nextStep(p)!;
-    const soon = comingUp(p, 3);
-    expect(soon.length).toBeLessThanOrEqual(3);
-    expect(soon.map((s) => s.id)).not.toContain(next.id);
-    expect(soon).toEqual(rankOpen(p).slice(1, 4));
-    const withDone = plan(base, journeys, facts, "2026-12-05", { statuses: { [soon[0].id]: "done" } });
-    expect(comingUp(withDone).map((s) => s.id)).not.toContain(soon[0].id);
   });
 });

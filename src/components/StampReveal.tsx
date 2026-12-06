@@ -31,7 +31,7 @@ export function StampReveal({
     <div className={cn("@container flex w-full flex-col items-center text-center", className)}>
       <div className={cn("relative max-w-full", text)}>
         <span
-          className={cn("stamp", dark ? "text-on-dark-soft" : "text-encre", play && "anim-stamp")}
+          className={cn("stamp uppercase", dark ? "text-encre-clair" : "text-encre", play && "anim-stamp")}
           style={{ fontSize: fit }}
           aria-label={french}
         >
@@ -40,17 +40,17 @@ export function StampReveal({
         {play && (
           <span
             aria-hidden
-            className={cn(" pointer-events-none absolute inset-[-14px] rounded-2xl border-4", dark ? "border-field-line" : "border-encre")}
+            className={cn("anim-ink pointer-events-none absolute inset-[-14px] rounded-2xl border-4", dark ? "border-encre-clair" : "border-encre")}
           />
         )}
       </div>
-      <p className={cn("mt-7 font-display font-bold", size === "md" ? "text-xl" : "text-2xl sm:text-3xl", dark ? "text-white" : "text-ink", play && "anim-rise ")}>
+      <p className={cn("mt-7 font-display font-bold", size === "md" ? "text-xl" : "text-2xl sm:text-3xl", dark ? "text-white" : "text-nuit", play && "anim-rise delay-3")}>
         <span className="mr-2 opacity-70" aria-hidden>
           ≈
         </span>
-        <span className={cn("highlight", play && " ")}>{plain}</span>
+        <span className={cn("highlight", play && "highlight-sweep delay-3")}>{plain}</span>
       </p>
-      {caption && <div className={cn("mt-3 text-[15px]", dark ? "text-on-dark-soft" : "text-ink-soft", play && "anim-rise ")}>{caption}</div>}
+      {caption && <div className={cn("mt-3 text-[15px]", dark ? "text-encre-clair" : "text-graphite", play && "anim-rise delay-4")}>{caption}</div>}
     </div>
   );
 }

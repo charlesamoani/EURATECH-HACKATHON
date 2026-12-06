@@ -131,10 +131,7 @@ Choices made where the brief left room. The simpler option was taken each time.
 - Steps in the "before the flight" phase get no due date once the person has arrived.
 - shadcn-style primitives (button variants) are hand-written with `cva`; the shadcn CLI was not used.
 - Country flags are shown as two-letter code badges, not emoji, for consistent rendering.
-- The app header holds only the logo, the language switch and a Menu button, as the redesign brief says. The menu is a sheet (a native `<dialog>`) with Today, Path, Words, Me and, under "Tools", Check my documents and Read a letter. The side rail, the bottom bar and the header mode switch are gone; instruction style is set on Me.
-- Today shows one dark card (next step, its date, one Start button, the one progress ring), then "Coming up" (the next three open steps in the same order the planner uses for the next step, `comingUp` in `plan.ts`), then "All steps" folded in a `<details>` (open by default in Expert mode). The date is the step's due date from the planner, written as people read it ("14 January 2027", "14 janvier 2027"); a step without one says "No fixed date".
-- What Today used to hold moved: "Why this path", "Cachet noticed" and the optional profile questions are on the Path page; Pre-Flight Check and Letters are in the menu. Phase stamps, the "Bring this" box and the word chips on Today were dropped: the brief asks for one card and one ring.
-- `StepRow` is now a form row: a box to tick (with `aria-pressed`) and a link to the step with its date. The dense expert row with an inline expander is gone; Expert mode opens the step card like Standard and keeps its own shorter copy.
+- Pre-Flight Check and Letter Scanner live in the desktop rail and on Today; the mobile bottom bar keeps four items (Today, Path, Words, Me).
 - Two generic steps were added: `s09b-transport` and `s10b-housing-aid` (the CAF claim), so non-Lille users get a version of those steps.
 - Unsupported journeys (Worker, Family) go to `/not-covered` with hand-off contacts.
 - Academic year rolls over on 1 September.
@@ -146,13 +143,7 @@ Choices made where the brief left room. The simpler option was taken each time.
 - Prisma is pinned to 7.10.1 (stable). The `latest` tag on npm points at an 8.0 release candidate.
 - Prisma uses node-postgres (`@prisma/adapter-pg`) over Neon's pooled URL, which suits Vercel's Node runtime.
 - Rate counters fail open to in-memory counters if the database is unreachable, so a database outage does not take the app down.
-- The visual theme follows `docs/design-system.md` (paper, ink, encre, one pink highlighter mark). Cachet is not a government service, so it never uses the Marianne block, the "République française" mark, a tricolour band or official logos.
-- Redesign tokens live in `src/styles/tokens.css` and are mapped into Tailwind in `app/globals.css`, which clears Tailwind's default palette so only design-system colours exist. Light status tints (`ok-bg`, `warn-bg`, `bad-bg`) are not in the brief; they are derived from the three status colours and always sit behind the status word and icon.
-- The UI language works before onboarding: the store keeps `uiLanguage`, and the switch in the header sets it (and the profile's language once there is one).
-- Landing hero: the headline, sub and buttons follow the language of the country picked on the sheet (English for Ghana, French for Senegal, Côte d'Ivoire, Cameroon), as the brief says "picking a country rebuilds the sheet and the headline". The rest of the page follows the language switch.
-- Landing sheet: the translation row is struck through only when the country rules say certificates usually come in French (Senegal, Côte d'Ivoire). Cameroon's rule is "depends", so its row stays and says the language of its documents is still to check, matching the app's own rule. The notes under the rows carry no figures, because the fact values are written in English only.
-- Landing pair: "AMELI ≈ NHIS" shows only because the Ghana pack has a sourced line for it. The other three countries show "being checked".
-- The footer's school link was replaced by France Services, which serves everyone, not only students. "Demo data, fictional people" shows when `DEMO_MODE=true`, read once in the root layout.
+- The visual theme moved to bleu, blanc, rouge. Cachet is not a government service, so it never uses the Marianne block, the "République française" mark or official logos.
 - No points, levels, streaks or confetti. Progress is shown plainly: "3 of 12 steps done" and "Next: <step>". A finished step is enough; rewards made the app feel like a game when the subject is a residence permit. The visit-day list that fed the streak is no longer stored; old saved data with it is dropped on import.
 - The Path follows a lesson-map layout: phase sections with a centred title and a fold button, nodes alternating around the centre with a card on the outer side, dashed curves between them. On a phone the nodes zigzag on the left and the cards line up on the right. A step with unmet dependencies shows a lock but can still be opened.
 - Step images are original SVG scenes (`StepArt`), not photos: photos would need licences and loading from a third party, which rule 4 forbids. A self-hosted image per step can replace them later.

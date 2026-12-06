@@ -2,7 +2,7 @@
 import { use } from "react";
 import Link from "next/link";
 import { useMode, usePlan, useT } from "@/store/hooks";
-import { StepCard, StepScreen } from "@/components/StepViews";
+import { StepCard, StepRow, StepScreen } from "@/components/StepViews";
 import { WorkPlannerCard } from "@/components/WorkPlannerCard";
 import { ShortStayCard } from "@/components/ShortStayCard";
 import { ReportProblemCard } from "@/components/ReportProblem";
@@ -17,7 +17,7 @@ export default function StepPage({ params }: { params: Promise<{ stepId: string 
   if (!step)
     return (
       <div className="py-16 text-center">
-        <p className="text-lg text-ink-soft">{t("step.missing")}</p>
+        <p className="text-lg text-graphite">{t("step.missing")}</p>
         <Link href="/app/path" className="mt-4 inline-block font-semibold text-encre hover:underline">
           {t("nav.path")}
         </Link>
@@ -33,8 +33,12 @@ export default function StepPage({ params }: { params: Promise<{ stepId: string 
     <div className="space-y-6">
       {mode === "guided" ? (
         <StepScreen step={step} index={index} total={steps.length} />
-      ) : (
+      ) : mode === "standard" ? (
         <StepCard step={step} />
+      ) : (
+        <ul className="overflow-hidden rounded-[var(--radius-card)] border border-brume bg-white">
+          <StepRow step={step} defaultOpen />
+        </ul>
       )}
       {extra}
       {step.origin !== "recovery" && step.status !== "done" && !step.infoOnly && (

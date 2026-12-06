@@ -41,8 +41,6 @@ const Persisted = z.object({
   profilingDismissed: z.boolean(),
   /** Problems the person reported. They reroute the plan. Device only. */
   issues: z.array(Issue).default([]),
-  /** Interface language before a profile exists (landing, onboarding). */
-  uiLanguage: z.enum(["en", "fr"]).default("en"),
 });
 type Persisted = z.infer<typeof Persisted>;
 
@@ -80,7 +78,6 @@ const empty: Persisted = {
   recentWords: [],
   profilingDismissed: false,
   issues: [],
-  uiLanguage: "en",
 };
 
 const pick = (s: AppState): Persisted => ({
@@ -94,7 +91,6 @@ const pick = (s: AppState): Persisted => ({
   recentWords: s.recentWords,
   profilingDismissed: s.profilingDismissed,
   issues: s.issues,
-  uiLanguage: s.uiLanguage,
 });
 
 export const useAppStore = create<AppState>()(
@@ -153,16 +149,13 @@ export const useAppStore = create<AppState>()(
       loadSample: () =>
         set({
           ...empty,
-          profile: { ...AMA_PROFILE, language: get().profile?.language ?? get().uiLanguage ?? "en" },
+          profile: { ...AMA_PROFILE, language: get().profile?.language ?? "en" },
           statuses: { ...AMA_STATUSES },
           profilingDismissed: true,
           planVersion: get().planVersion + 1,
         }),
       setMode: (uiMode) => get().patchProfile({ uiMode }),
-      setLanguage: (language) => {
-        set({ uiLanguage: language });
-        if (get().profile) get().patchProfile({ language });
-      },
+      setLanguage: (language) => get().patchProfile({ language }),
     }),
     {
       name: "cachet",

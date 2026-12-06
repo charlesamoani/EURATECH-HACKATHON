@@ -10,7 +10,7 @@ import { buttonVariants } from "@/components/ui/button";
 export default function HelpPage() {
   const t = useT();
   return (
-    <div className="min-h-dvh bg-paper">
+    <div className="min-h-dvh bg-papier">
       <header className="mx-auto max-w-3xl px-5 py-5">
         <Link href="/">
           <Logo />
@@ -18,7 +18,7 @@ export default function HelpPage() {
       </header>
       <main id="main" className="mx-auto max-w-3xl px-5 pb-16 pt-6">
         <h1 className="font-display text-4xl font-extrabold">{t("help.title")}</h1>
-        <p className="mt-3 text-xl text-ink-soft">{t("help.sub")}</p>
+        <p className="mt-3 text-xl text-graphite">{t("help.sub")}</p>
         <div className="mt-8">
           <HandOffBlock />
         </div>
