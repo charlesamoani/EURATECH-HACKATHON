@@ -93,6 +93,16 @@ const URGENCY_RANK: Record<PlanStep["urgency"], number> = { overdue: 0, hard_soo
 
 /** The most urgent step that is not finished. Ready steps (no needsFirst) win ties. */
 export function nextStep(steps: PlanStep[]): PlanStep | undefined {
+  return rankOpen(steps)[0];
+}
+
+/** The steps that follow the next one, in the same order (Today's "Coming up"). */
+export function comingUp(steps: PlanStep[], max = 3): PlanStep[] {
+  return rankOpen(steps).slice(1, 1 + max);
+}
+
+/** Open steps, most urgent first. */
+export function rankOpen(steps: PlanStep[]): PlanStep[] {
   // A paused step waits for its detour; the detour steps carry its urgency.
   const open = steps.filter((s) => s.status !== "done" && s.status !== "checked" && !s.pausedBy);
   return [...open].sort((a, b) => {
@@ -107,7 +117,7 @@ export function nextStep(steps: PlanStep[]): PlanStep | undefined {
     if (a.dueDate && !b.dueDate) return -1;
     if (!a.dueDate && b.dueDate) return 1;
     return steps.indexOf(a) - steps.indexOf(b);
-  })[0];
+  });
 }
 
 export function upcomingDeadlines(steps: PlanStep[], max = 3): PlanStep[] {

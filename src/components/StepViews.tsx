@@ -5,20 +5,19 @@
  */
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Check, ChevronDown, Clock, ExternalLink, MapPin, RotateCcw, ScanSearch, Undo2, Info, Lock } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ChevronRight, Clock, ExternalLink, MapPin, RotateCcw, ScanSearch, Undo2, Info, Lock } from "lucide-react";
 import type { PlanStep, StepStatus } from "@/lib/contracts";
 import { useAppStore } from "@/store/useAppStore";
-import { pickCopy, pickList, usePlan, useT } from "@/store/hooks";
+import { pickCopy, pickList, useLang, useMode, usePlan, useT } from "@/store/hooks";
 import { DetourNote } from "./DetourNote";
 import { WhyForYou } from "./WhyForYou";
 import { Pictogram } from "./Pictogram";
-import { DueChip, SourceChip, StampChip } from "./Chips";
+import { DueChip, SourceChip } from "./Chips";
 import { WordChip } from "./Words";
 import { ReadAloudButton } from "./ReadAloudButton";
 import { buttonVariants } from "./ui/button";
 import { cn } from "@/lib/cn";
-import { formatDate } from "@/lib/journey/dates";
-import { glossary } from "@/lib/content";
+import { formatDate, formatLongDate } from "@/lib/journey/dates";
 import { LinkedText, linkAll } from "./TermLink";
 
 function useNeedsTitles(ids: string[], mode: "guided" | "standard" | "expert"): string {
@@ -343,70 +342,37 @@ export function StepCard({ step, headingLevel = 1 }: { step: PlanStep; headingLe
   );
 }
 
-/* ---------------- Expert: one dense row ---------------- */
+/* ---------------- A step in a list: a form row with a box to tick ---------------- */
 
-export function StepRow({ step, defaultOpen = false }: { step: PlanStep; defaultOpen?: boolean }) {
-  const [open, setOpen] = useState(defaultOpen);
+export function StepRow({ step }: { step: PlanStep }) {
+  const t = useT();
+  const mode = useMode();
+  const lang = useLang();
   const { done, toggle } = useStatus(step);
-  const mode = "expert";
-  const src = step.factsToShow[0];
-  const termsFirst = step.words
-    .map((w) => glossary.find((g) => g.id === w))
-    .filter(Boolean)
-    .map((g) => g!.fr);
-  const rowHow = pickList(step.how, mode);
-  const [whyLinks, ...howLinks] = linkAll([pickCopy(step.why, mode), ...rowHow]);
+  const title = pickCopy(step.title, mode);
   return (
-    <li className="border-b border-rule last:border-b-0">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 font-mono text-[13px] sm:flex-nowrap">
-        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex min-h-9 min-w-0 flex-1 items-center gap-3 text-left">
-          <ChevronDown size={16} className={cn("shrink-0 text-ink-mute transition-transform", open && "rotate-180")} aria-hidden />
-          <span className="w-14 shrink-0 text-ink-mute">{step.id.split("-")[0]}</span>
-          <span className={cn("truncate font-sans text-[15px] font-bold text-ink", done && "text-ink-mute line-through")}>{pickCopy(step.title, mode)}</span>
-        </button>
-        <span className="w-24 shrink-0 text-ink-soft">{step.dueDate ?? "—"}</span>
-        <span className="shrink-0">
-          {step.dueDate ? <DueChip dueDate={step.dueDate} urgency={step.urgency} className="font-sans text-xs" /> : <span className="text-ink-mute">—</span>}
+    <li className="flex items-center gap-2 border-b border-grid-line pl-2 pr-3 last:border-b-0 sm:pl-3">
+      <button
+        type="button"
+        onClick={toggle}
+        aria-pressed={done}
+        aria-label={`${done ? t("step.undo") : t("step.mark")}: ${title}`}
+        className="grid size-11 shrink-0 place-items-center rounded-sm"
+      >
+        <span className={cn("grid size-6 place-items-center rounded-xs border-2", done ? "border-encre bg-encre text-white" : "border-field-line bg-sheet")}>
+          {done && <Check size={16} strokeWidth={3} aria-hidden />}
         </span>
-        <span className="hidden w-40 shrink-0 truncate text-ink-soft md:block">{src ? `${src.sourceLabel ?? ""}` : "—"}</span>
-        <span className="flex shrink-0 gap-1 font-sans">
-          {step.where.url && (
-            <a href={step.where.url} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "secondary", size: "sm" })}>
-              Open
-            </a>
-          )}
-          <button type="button" onClick={toggle} aria-pressed={done} className={buttonVariants({ variant: done ? "secondary" : "primary", size: "sm" })}>
-            {done ? "Undo" : "Done"}
-          </button>
+      </button>
+      <Link href={`/app/step/${step.id}`} className="group flex min-h-16 min-w-0 flex-1 items-center gap-3 py-3">
+        <span className="min-w-0 flex-1">
+          <span className={cn("block font-semibold text-ink group-hover:text-encre", done && "text-ink-mute line-through")}>{title}</span>
+          <span className="block text-[15px] text-ink-mute">
+            {done ? t("ui.done") : step.dueDate ? t("today.due", { date: formatLongDate(step.dueDate, lang) }) : t("today.nodate")}
+          </span>
         </span>
-      </div>
-      {open && (
-        <div className="anim-rise space-y-3 bg-paper/70 px-4 pb-4 pl-12 pt-1 text-[14px]">
-          {termsFirst.length > 0 && (
-            <p className="flex flex-wrap gap-1">
-              {termsFirst.map((x) => (
-                <StampChip key={x}>{x}</StampChip>
-              ))}
-            </p>
-          )}
-          <p className="text-ink-soft">
-            <LinkedText segs={whyLinks} />
-          </p>
-          <WhyForYou step={step} />
-          <ul className="list-inside list-disc text-ink">
-            {rowHow.map((h, i) => (
-              <li key={h}>
-                <LinkedText segs={howLinks[i]} />
-              </li>
-            ))}
-          </ul>
-          {step.bring.length > 0 && <p className="text-ink-soft">Bring: {step.bring.map((b) => b.label).join(" · ")}</p>}
-          <FactsBlock step={step} compact />
-          <Link href={`/app/step/${step.id}`} className="inline-flex items-center gap-1 font-semibold text-encre hover:underline">
-            Details <ArrowRight size={14} aria-hidden />
-          </Link>
-        </div>
-      )}
+        {!done && <DueChip dueDate={step.dueDate} urgency={step.urgency} className="hidden md:inline-flex" />}
+        <ChevronRight size={20} aria-hidden className="shrink-0 text-ink-mute group-hover:text-encre" />
+      </Link>
     </li>
   );
 }

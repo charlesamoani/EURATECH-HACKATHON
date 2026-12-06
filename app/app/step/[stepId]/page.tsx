@@ -2,7 +2,7 @@
 import { use } from "react";
 import Link from "next/link";
 import { useMode, usePlan, useT } from "@/store/hooks";
-import { StepCard, StepRow, StepScreen } from "@/components/StepViews";
+import { StepCard, StepScreen } from "@/components/StepViews";
 import { WorkPlannerCard } from "@/components/WorkPlannerCard";
 import { ShortStayCard } from "@/components/ShortStayCard";
 import { ReportProblemCard } from "@/components/ReportProblem";
@@ -33,12 +33,8 @@ export default function StepPage({ params }: { params: Promise<{ stepId: string 
     <div className="space-y-6">
       {mode === "guided" ? (
         <StepScreen step={step} index={index} total={steps.length} />
-      ) : mode === "standard" ? (
-        <StepCard step={step} />
       ) : (
-        <ul className="overflow-hidden rounded-[var(--radius-card)] border border-rule bg-white">
-          <StepRow step={step} defaultOpen />
-        </ul>
+        <StepCard step={step} />
       )}
       {extra}
       {step.origin !== "recovery" && step.status !== "done" && !step.infoOnly && (

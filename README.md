@@ -131,7 +131,10 @@ Choices made where the brief left room. The simpler option was taken each time.
 - Steps in the "before the flight" phase get no due date once the person has arrived.
 - shadcn-style primitives (button variants) are hand-written with `cva`; the shadcn CLI was not used.
 - Country flags are shown as two-letter code badges, not emoji, for consistent rendering.
-- Pre-Flight Check and Letter Scanner live in the desktop rail and on Today; the mobile bottom bar keeps four items (Today, Path, Words, Me).
+- The app header holds only the logo, the language switch and a Menu button, as the redesign brief says. The menu is a sheet (a native `<dialog>`) with Today, Path, Words, Me and, under "Tools", Check my documents and Read a letter. The side rail, the bottom bar and the header mode switch are gone; instruction style is set on Me.
+- Today shows one dark card (next step, its date, one Start button, the one progress ring), then "Coming up" (the next three open steps in the same order the planner uses for the next step, `comingUp` in `plan.ts`), then "All steps" folded in a `<details>` (open by default in Expert mode). The date is the step's due date from the planner, written as people read it ("14 January 2027", "14 janvier 2027"); a step without one says "No fixed date".
+- What Today used to hold moved: "Why this path", "Cachet noticed" and the optional profile questions are on the Path page; Pre-Flight Check and Letters are in the menu. Phase stamps, the "Bring this" box and the word chips on Today were dropped: the brief asks for one card and one ring.
+- `StepRow` is now a form row: a box to tick (with `aria-pressed`) and a link to the step with its date. The dense expert row with an inline expander is gone; Expert mode opens the step card like Standard and keeps its own shorter copy.
 - Two generic steps were added: `s09b-transport` and `s10b-housing-aid` (the CAF claim), so non-Lille users get a version of those steps.
 - Unsupported journeys (Worker, Family) go to `/not-covered` with hand-off contacts.
 - Academic year rolls over on 1 September.

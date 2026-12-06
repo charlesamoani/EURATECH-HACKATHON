@@ -480,5 +480,18 @@
   "footer.help": "France Services: free help near you",
   "landing.sheet.r2.depends": "To check: it depends on the region that issued the certificate.",
   "nav.main": "Main",
-  "nav.menu": "Menu"
+  "nav.menu": "Menu",
+  "today.q": "What do I do now?",
+  "today.due": "Before {date}",
+  "today.nodate": "No fixed date",
+  "today.coming": "Coming up",
+  "today.coming.none": "Nothing else is waiting for now.",
+  "today.all": "All steps ({n})",
+  "today.alldone": "Every step is done. Keep your papers together and check the official page before each renewal.",
+  "nav.tools": "Tools",
+  "nav.check.long": "Check my documents",
+  "nav.letter.long": "Read a letter",
+  "nav.home": "Cachet, home page",
+  "nav.open": "Open the menu",
+  "path.more": "To sharpen your plan"
 }

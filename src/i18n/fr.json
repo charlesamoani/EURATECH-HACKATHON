@@ -480,5 +480,18 @@
   "footer.help": "France Services : aide gratuite près de chez vous",
   "landing.sheet.r2.depends": "À vérifier : cela dépend de la région qui a délivré l'acte.",
   "nav.main": "Principal",
-  "nav.menu": "Menu"
+  "nav.menu": "Menu",
+  "today.q": "Que faire maintenant ?",
+  "today.due": "Avant le {date}",
+  "today.nodate": "Pas de date fixe",
+  "today.coming": "À venir",
+  "today.coming.none": "Rien d'autre n'attend pour l'instant.",
+  "today.all": "Toutes les étapes ({n})",
+  "today.alldone": "Toutes les étapes sont faites. Gardez vos papiers ensemble et consultez la page officielle avant chaque renouvellement.",
+  "nav.tools": "Outils",
+  "nav.check.long": "Relire mes documents",
+  "nav.letter.long": "Lire un courrier",
+  "nav.home": "Cachet, page d'accueil",
+  "nav.open": "Ouvrir le menu",
+  "path.more": "Pour affiner votre plan"
 }
