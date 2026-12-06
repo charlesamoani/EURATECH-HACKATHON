@@ -180,7 +180,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <span className={cn("grid h-8 w-12 place-items-center rounded-full transition-all", isActive(href) && "-translate-y-0.5 bg-encre text-white shadow-[0_3px_0_var(--encre-deep)]")}>
                   <Icon size={20} aria-hidden />
                 </span>
-                {t(key)}
+                {key === "nav.ask" ? t("nav.ask.short") : t(key)}
               </Link>
             </li>
           ))}

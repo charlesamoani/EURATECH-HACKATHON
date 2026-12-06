@@ -11,8 +11,10 @@ import { stripAccents } from "../engine/fuzzy";
 import { compare } from "../country/intel";
 import { countryName } from "../countries";
 import { civilDocsInFrench } from "../countryDocs";
+import { matchTopics } from "./topics";
+import { personalSnippets, type PlanSummary } from "./context";
 
-export type SnippetKind = "term" | "compare" | "nocompare" | "step" | "fact" | "country-docs";
+export type SnippetKind = "topic" | "mine" | "term" | "compare" | "nocompare" | "step" | "fact" | "country-docs";
 
 export type Snippet = {
   /** Stable id: "term:caf", "step:s06-vlsts", "fact:vlsts.deadline"... */
@@ -33,6 +35,8 @@ export type RetrieveContext = {
   journey?: JourneyId;
   nationality?: string;
   locale?: "en" | "fr";
+  /** The person's plan, only when they let Ask Cachet AI use it. */
+  plan?: PlanSummary;
 };
 
 const STOP = new Set(
@@ -111,8 +115,18 @@ export function retrieve(question: string, ctx: RetrieveContext = {}): Snippet[]
     if (!out.some((x) => x.id === s.id)) out.push(s);
   };
 
-  // 1. Glossary terms named in the question.
+  // 0. Everyday topics: a short orientation and the official page.
+  const topicHits = matchTopics(q);
+  for (const t of topicHits)
+    add({ id: `topic:${t.id}`, kind: "topic", ref: t.id, text: `${t.title.en}: ${t.text}`, sourceUrl: t.sourceUrl, sourceLabel: t.sourceLabel, checkedOn: t.checkedOn });
+
+  // 1. Glossary terms named in the question, then those the topics lean on.
   const terms = matchTerms(q);
+  for (const t of topicHits)
+    for (const id of t.terms) {
+      const g = glossary.find((x) => x.id === id);
+      if (g && !terms.some((x) => x.id === id) && terms.length < 5) terms.push(g);
+    }
   for (const t of terms) add({ id: `term:${t.id}`, kind: "term", ref: t.id, text: `${t.fr}: ${t.plain.standard}` });
 
   // 2. The country comparison for each term, or an honest "no comparison".
@@ -139,29 +153,39 @@ export function retrieve(question: string, ctx: RetrieveContext = {}): Snippet[]
     }
   }
 
-  // 3. Steps: the person's journey first, then any journey.
+  // 3. Steps: only the person's own journey when it has a match (another journey's
+  // step, such as a student one for a worker, would be about someone else); any journey otherwise.
   const termIds = terms.map((t) => t.id);
   const own = ctx.journey ? journeys[ctx.journey]?.steps ?? [] : [];
-  const ranked = [...own.map((s) => ({ s, own: true })), ...allSteps().filter((s) => !own.includes(s)).map((s) => ({ s, own: false }))]
-    .map(({ s, own }) => ({ s, score: scoreStep(s, words, termIds) + (own ? 1 : 0) }))
-    .filter((x) => x.score >= 3)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3);
+  const rank = (steps: Step[]) =>
+    steps
+      .map((s) => ({ s, score: scoreStep(s, words, termIds) }))
+      .filter((x) => x.score >= 3)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3);
+  const ownRanked = rank(own);
+  const ranked = ownRanked.length ? ownRanked : rank(allSteps());
   for (const { s } of ranked)
     add({ id: `step:${s.id}`, kind: "step", ref: s.id, text: stepText(s), sourceUrl: s.where.url, sourceLabel: s.where.label });
 
-  // 4. Facts cited by those steps, then facts whose statement matches the question.
+  // 3b. The person's own plan: where they are on the matched steps, and more when asked.
+  for (const p of personalSnippets(q, ctx.plan, ranked.map((r) => r.s.id))) add(p);
+
+  // 4. Facts the topics cite, facts cited by those steps, then facts whose statement matches the question.
   const factIds = new Set<string>();
+  for (const t of topicHits) for (const f of t.facts) factIds.add(f);
   for (const { s } of ranked) for (const f of s.facts) factIds.add(f);
-  for (const f of facts) {
-    const st = new Set(tokens(f.statement));
-    const hits = words.filter((w) => st.has(w)).length;
-    if (hits >= 2) factIds.add(f.id);
-  }
+  // The loose match only when no topic or step answered: two shared words is weak evidence.
+  if (!topicHits.length && !ranked.length)
+    for (const f of facts) {
+      const st = new Set(tokens(f.statement));
+      const hits = words.filter((w) => st.has(w)).length;
+      if (hits >= 2) factIds.add(f.id);
+    }
   let nFacts = 0;
   for (const id of factIds) {
     const f = getFact(id);
-    if (!f || nFacts >= 4) continue;
+    if (!f || nFacts >= 6) continue;
     nFacts++;
     const figure = showFigure(f) ? ` Figure: ${factDisplay(f)}.` : " The figure is still being checked: see the official page.";
     add({ id: `fact:${f.id}`, kind: "fact", ref: f.id, text: `${f.statement}${figure}`, sourceUrl: f.sourceUrl, sourceLabel: f.sourceLabel, checkedOn: f.checkedOn });

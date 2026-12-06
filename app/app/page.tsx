@@ -15,6 +15,7 @@ import { formatDate } from "@/lib/journey/dates";
 import { countryPacks, journeys } from "@/lib/content";
 import { countryName } from "@/lib/countries";
 import { StubView } from "@/components/StubView";
+import { AskCard } from "@/components/AskCard";
 import { InsightsPanel } from "@/components/Insights";
 import { PathInThreeLines } from "@/components/WhyForYou";
 import { PlanChangeCard, StatusSummary } from "@/components/PlanChangeCard";
@@ -266,6 +267,8 @@ export default function TodayPage() {
             {countryPacks[profile.nationality] ? t("words.closest", { country }) : t("nav.words")} <ArrowRight size={14} aria-hidden />
           </Link>
         </section>
+
+        <AskCard />
 
         <Link href="/app/map" className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-brume bg-white p-5 hover:border-encre-clair">
           <Pictogram name="building" size={44} />

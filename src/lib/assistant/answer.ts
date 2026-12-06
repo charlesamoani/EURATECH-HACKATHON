@@ -11,6 +11,7 @@ import { z } from "zod";
 import { findBanned } from "../safety/copyLint";
 import { scanRedFlags } from "../safety/redflags";
 import type { Snippet } from "./retrieve";
+import { PlanSummary, STATUS_CLAIMS } from "./context";
 
 export const ASSISTANT_LANGS = ["en", "fr", "es", "ar", "zh", "pt"] as const;
 
@@ -22,7 +23,13 @@ export const AssistantIn = z.object({
     nationality: z.string().length(2).optional(),
     arrival: z.enum(["before", "arrived"]).optional(),
     permitNow: z.string().max(40).optional(),
+    /** Lille or elsewhere in France. The free-text town is never sent. */
+    region: z.enum(["lille", "other"]).optional(),
   }),
+  /** The plan as step ids and statuses, only when the person lets Ask Cachet AI use it. */
+  plan: PlanSummary.optional(),
+  /** Titles of earlier conversations, only when conversation memory is on. */
+  earlier: z.array(z.string().max(80)).max(3).default([]),
   language: z.enum(ASSISTANT_LANGS).default("en"),
   /** The last turns, short, for follow-up questions. */
   history: z.array(z.object({ role: z.enum(["user", "assistant"]), text: z.string().max(600) })).max(4).default([]),
@@ -70,6 +77,7 @@ export function checkAnswer(raw: unknown, snippets: Pick<Snippet, "id" | "text">
   if (findBanned(all).length) return { ok: false, reason: "banned word" };
   if (scanRedFlags(all).length) return { ok: false, reason: "red-flag term" };
   if (DECISIONS.some((r) => r.test(all))) return { ok: false, reason: "decision about the case" };
+  if (STATUS_CLAIMS.some((r) => r.test(all))) return { ok: false, reason: "guess about the person's status" };
   return { ok: true, out: { ...out, cites } };
 }
 

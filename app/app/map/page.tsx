@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Clock, ExternalLink, Loader2, LocateFixed, MapPin, Navigation, Phone, Search } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { useT } from "@/store/hooks";
@@ -33,6 +33,14 @@ export default function MapPage() {
   const [state, setState] = useState<State>({ phase: "idle" });
   const [geoNote, setGeoNote] = useState("");
   const [picked, setPicked] = useState<string | null>(null);
+
+  // A category asked for by a link (Ask Cachet AI action cards: /app/map?cat=cpam) is switched on.
+  useEffect(() => {
+    const c = new URLSearchParams(window.location.search).get("cat");
+    if (!c || !(PLACE_CAT_IDS as string[]).includes(c)) return;
+    const id = window.setTimeout(() => setCats((cs) => (cs.includes(c as PlaceCat) ? cs : [c as PlaceCat, ...cs])), 0);
+    return () => window.clearTimeout(id);
+  }, []);
 
   const load = async (g: Geo, cs: PlaceCat[]) => {
     setWhere(g);

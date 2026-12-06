@@ -1,16 +1,34 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Bot, Loader2, MessageSquarePlus, RotateCcw, Sparkles, Trash2 } from "lucide-react";
+import {
+  ArrowRight,
+  Brain,
+  ClipboardCheck,
+  ExternalLink,
+  Loader2,
+  MapPinned,
+  MessageSquarePlus,
+  PhoneCall,
+  RotateCcw,
+  Sparkles,
+  Trash2,
+  UserRound,
+} from "lucide-react";
 import { useAppStore, type ChatMessage } from "@/store/useAppStore";
 import { pickCopy, useMode, usePlan, useT } from "@/store/hooks";
-import { allSteps, glossary } from "@/lib/content";
+import { allSteps, glossary, journeys, packs } from "@/lib/content";
 import { getFact, toShown } from "@/lib/facts";
 import { retrieve, snippetsById, type RetrieveContext, type Snippet } from "@/lib/assistant/retrieve";
 import { ASSISTANT_LANGS, followUpsFor, redFlagQuestion } from "@/lib/assistant/answer";
 import { requestAiAnswer } from "@/lib/assistant/request";
+import { summarisePlan, type PlanSummary } from "@/lib/assistant/context";
+import { topicById } from "@/lib/assistant/topics";
+import { actionsFor, type ActionCard } from "@/lib/assistant/actions";
+import { listingById } from "@/lib/services/data";
 import { fetchRuntimeConfig } from "@/lib/upload";
 import { explainAvailable } from "@/lib/words/explain";
+import { countryName } from "@/lib/countries";
 import { EqStatusChip, SourceChip } from "@/components/Chips";
 import { HandOffBlock } from "@/components/HandOffBlock";
 import { ConsentSheet } from "@/components/ConsentSheet";
@@ -20,15 +38,46 @@ import type { Profile } from "@/lib/contracts";
 
 const newId = () => `m-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 
-function contextOf(p: Profile | null): RetrieveContext {
-  return { journey: p?.journey, nationality: p?.nationality, locale: p?.language ?? "en" };
+/** The categories offered as one-tap questions on an empty conversation. */
+const CATS = ["admin", "health", "housing", "money", "work", "tax", "transport", "family", "emergency"] as const;
+
+function contextOf(p: Profile | null, useProfile: boolean, plan: PlanSummary | undefined): RetrieveContext {
+  if (!p || !useProfile) return { locale: p?.language ?? "en" };
+  return { journey: p.journey, nationality: p.nationality === "ZZ" ? undefined : p.nationality, locale: p.language, plan };
 }
 
-/** One piece of the answer, drawn from the registry: a word, a comparison, a step, a fact. */
+/** One piece of the answer, drawn from the registry or from the person's own plan. */
 function SnippetView({ s }: { s: Snippet }) {
   const t = useT();
   const mode = useMode();
   const plan = usePlan();
+  const lang = useAppStore((st) => st.profile?.language ?? "en");
+  if (s.kind === "topic") {
+    const topic = topicById(s.ref);
+    if (!topic) return null;
+    return (
+      <li className="rounded-xl border-l-4 border-encre bg-papier p-4">
+        <p className="text-sm font-semibold text-none">{t(`ask.cat.${topic.category}`)}</p>
+        <p className="mt-0.5 font-display text-lg font-bold text-nuit">{topic.title[lang]}</p>
+        <p className="mt-1 text-[15px] text-graphite">{topic.text}</p>
+        {topic.sourceUrl && (
+          <a href={topic.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-encre hover:underline">
+            {t("ask.official", { site: topic.sourceLabel ?? "" })} <ExternalLink size={13} aria-hidden />
+          </a>
+        )}
+      </li>
+    );
+  }
+  if (s.kind === "mine") {
+    return (
+      <li className="rounded-xl border border-encre/30 bg-white p-4">
+        <p className="flex items-center gap-1.5 text-sm font-semibold text-encre">
+          <UserRound size={14} aria-hidden /> {t("ask.kind.mine")}
+        </p>
+        <p className="mt-1 text-[15px] text-nuit">{s.text}</p>
+      </li>
+    );
+  }
   if (s.kind === "term") {
     const term = glossary.find((g) => g.id === s.ref);
     if (!term) return null;
@@ -77,7 +126,6 @@ function SnippetView({ s }: { s: Snippet }) {
       </li>
     );
   }
-  // fact
   const f = getFact(s.ref);
   if (!f) return null;
   return (
@@ -88,6 +136,91 @@ function SnippetView({ s }: { s: Snippet }) {
         <SourceChip fact={toShown(f)} />
       </div>
     </li>
+  );
+}
+
+/** What the person can do next, chosen by fixed rules from the answer's sources. */
+function ActionCards({ cards }: { cards: ActionCard[] }) {
+  const t = useT();
+  const mode = useMode();
+  if (!cards.length) return null;
+  const base = "group flex min-h-14 items-center gap-3 rounded-xl border-2 border-brume bg-white p-3 text-left hover:border-encre";
+  return (
+    <div>
+      <p className="text-sm font-bold uppercase tracking-wide text-none">{t("ask.actions")}</p>
+      <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+        {cards.map((c) => {
+          if (c.kind === "emergency")
+            return (
+              <li key="emergency" className="sm:col-span-2">
+                <p className="flex items-center gap-3 rounded-xl border-2 border-bad bg-bad-bg p-3 font-semibold text-bad">
+                  <PhoneCall size={20} aria-hidden /> {t("ask.action.emergency")}
+                </p>
+              </li>
+            );
+          if (c.kind === "step") {
+            const s = allSteps().find((x) => x.id === c.stepId);
+            if (!s) return null;
+            return (
+              <li key={`step-${c.stepId}`}>
+                <Link href={`/app/step/${c.stepId}`} className={base}>
+                  <ArrowRight size={18} className="shrink-0 text-encre" aria-hidden />
+                  <span>
+                    <span className="block text-xs font-semibold text-none">{t("ask.action.step")}</span>
+                    <span className="font-semibold text-nuit">{pickCopy(s.title, mode)}</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          }
+          if (c.kind === "map")
+            return (
+              <li key={`map-${c.cat}`}>
+                <Link href={`/app/map?cat=${c.cat}`} className={base}>
+                  <MapPinned size={18} className="shrink-0 text-encre" aria-hidden />
+                  <span>
+                    <span className="block text-xs font-semibold text-none">{t("ask.action.map")}</span>
+                    <span className="font-semibold text-nuit">{t(`map.cat.${c.cat}` as Parameters<typeof t>[0])}</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          if (c.kind === "check")
+            return (
+              <li key={`check-${c.packId}`}>
+                <Link href={`/app/check/${c.packId}`} className={base}>
+                  <ClipboardCheck size={18} className="shrink-0 text-encre" aria-hidden />
+                  <span>
+                    <span className="block text-xs font-semibold text-none">{t("ask.action.check")}</span>
+                    <span className="font-semibold text-nuit">{packs[c.packId]?.title}</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          const l = listingById(c.listingId);
+          if (!l) return null;
+          return (
+            <li key={`svc-${c.listingId}`}>
+              {c.external ? (
+                <a href={l.url} target="_blank" rel="noopener noreferrer" className={base}>
+                  <ExternalLink size={18} className="shrink-0 text-encre" aria-hidden />
+                  <span>
+                    <span className="block text-xs font-semibold text-none">{t("ask.action.site")}</span>
+                    <span className="font-semibold text-nuit">{l.name}</span>
+                    <span className="sr-only"> {t("services.newtab")}</span>
+                  </span>
+                </a>
+              ) : (
+                <Link href="/app/services" className={base}>
+                  <ExternalLink size={18} className="shrink-0 text-encre" aria-hidden />
+                  <span className="font-semibold text-nuit">{l.name}</span>
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 
@@ -119,7 +252,9 @@ function AnswerView({ m, ctx, onAsk, onAi, onRetry, aiState }: {
   aiState: "unknown" | "off" | "needs-consent" | "on";
 }) {
   const t = useT();
+  const plan = usePlan();
   const snippets = useMemo(() => (m.question ? snippetsById(m.question, ctx, m.snippetIds) : []), [m.question, ctx, m.snippetIds]);
+  const cards = useMemo(() => actionsFor(snippets, ctx.journey, plan.map((p) => p.id)), [snippets, ctx.journey, plan]);
 
   if (m.mode === "handoff") {
     return (
@@ -142,7 +277,7 @@ function AnswerView({ m, ctx, onAsk, onAi, onRetry, aiState }: {
   }
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {m.mode === "ai" ? (
         <div className="rounded-xl border border-brume bg-white p-4">
           <p className="flex items-center gap-1.5 text-sm font-semibold text-warn">
@@ -151,8 +286,10 @@ function AnswerView({ m, ctx, onAsk, onAi, onRetry, aiState }: {
           <p className="mt-2 whitespace-pre-line text-[16px] text-nuit">{m.text}</p>
         </div>
       ) : (
-        <p className="text-[16px] text-nuit">{t("ask.rules.intro", { n: snippets.length })}</p>
+        <p className="text-[16px] text-nuit">{snippets.length === 1 ? t("ask.rules.intro.one") : t("ask.rules.intro", { n: snippets.length })}</p>
       )}
+
+      <ActionCards cards={cards} />
 
       <div>
         <p className="text-sm font-bold uppercase tracking-wide text-none">{t(m.mode === "ai" ? "ask.ai.sources" : "ask.rules.sources")}</p>
@@ -184,11 +321,76 @@ function AnswerView({ m, ctx, onAsk, onAi, onRetry, aiState }: {
   );
 }
 
+/** What Ask Cachet AI knows and uses, with the switches. The profile is edited on the Me page only. */
+function ContextPanel({ planSize, memoryTitles }: { planSize: number; memoryTitles: string[] }) {
+  const t = useT();
+  const p = useAppStore((s) => s.profile);
+  const prefs = useAppStore((s) => s.assistantPrefs);
+  const setPrefs = useAppStore((s) => s.setAssistantPrefs);
+  if (!p) return null;
+  const lang = p.language;
+  const notGiven = t("ask.ctx.notgiven");
+  const rows: [string, string][] = [
+    [t("ask.ctx.country"), p.nationality === "ZZ" ? notGiven : countryName(p.nationality, lang)],
+    [t("ask.ctx.town"), p.city ?? notGiven],
+    [t("ask.ctx.situation"), journeys[p.journey]?.title.standard ?? notGiven],
+    [t("ask.ctx.arrival"), p.arrival === "arrived" ? t("ask.ctx.arrived") : t("ask.ctx.before")],
+    [t("ask.ctx.permit"), t(`ask.permit.${p.permitNow}`)],
+    [t("ask.ctx.plan"), t("ask.ctx.plan.v", { n: planSize })],
+  ];
+  return (
+    <section aria-labelledby="ask-ctx" className="rounded-2xl border border-brume bg-white p-4">
+      <h2 id="ask-ctx" className="flex items-center gap-2 font-display text-lg font-bold">
+        <UserRound size={18} className="text-encre" aria-hidden /> {t("ask.ctx.title")}
+      </h2>
+      <label className="mt-3 flex items-start gap-3">
+        <input type="checkbox" checked={prefs.useProfile} onChange={(e) => setPrefs({ useProfile: e.target.checked })} className="mt-1 size-5 accent-[var(--color-encre)]" />
+        <span className="text-[15px] text-nuit">{t("ask.ctx.use")}</span>
+      </label>
+      {prefs.useProfile ? (
+        <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+          {rows.map(([k, v]) => (
+            <div key={k} className="contents">
+              <dt className="text-none">{k}</dt>
+              <dd className="font-semibold text-nuit">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p className="mt-2 text-sm text-graphite">{t("ask.ctx.off")}</p>
+      )}
+      <p className="mt-2 text-sm text-graphite">{t("ask.ctx.never")}</p>
+      <Link href="/app/me" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-encre hover:underline">
+        {t("ask.ctx.correct")} <ArrowRight size={13} aria-hidden />
+      </Link>
+
+      <div className="mt-4 border-t border-brume pt-3">
+        <label className="flex items-start gap-3">
+          <input type="checkbox" checked={prefs.memory} onChange={(e) => setPrefs({ memory: e.target.checked })} className="mt-1 size-5 accent-[var(--color-encre)]" />
+          <span>
+            <span className="flex items-center gap-1.5 text-[15px] font-semibold text-nuit">
+              <Brain size={15} className="text-encre" aria-hidden /> {t("ask.mem.title")}
+            </span>
+            <span className="block text-sm text-graphite">{t("ask.mem.what")}</span>
+          </span>
+        </label>
+        {prefs.memory && (
+          <p className="mt-2 text-sm text-graphite">
+            {memoryTitles.length ? t("ask.mem.now", { list: memoryTitles.map((x) => `“${x}”`).join(", ") }) : t("ask.mem.empty")}
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export default function AskPage() {
   const t = useT();
   const mode = useMode();
   const plan = usePlan();
   const profile = useAppStore((s) => s.profile);
+  const reports = useAppStore((s) => s.reports);
+  const prefs = useAppStore((s) => s.assistantPrefs);
   const conversations = useAppStore((s) => s.conversations);
   const consentOn = useAppStore((s) => s.assistantConsentOn);
   const { startConversation, addMessage, updateMessage, deleteConversation, clearConversations, setAssistantConsent } = useAppStore.getState();
@@ -199,10 +401,13 @@ export default function AskPage() {
   const [consentFor, setConsentFor] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
+  const asked = useRef(false);
 
-  const ctx = useMemo(() => contextOf(profile), [profile]);
+  const summary = useMemo(() => summarisePlan(plan, reports), [plan, reports]);
+  const ctx = useMemo(() => contextOf(profile, prefs.useProfile, summary), [profile, prefs.useProfile, summary]);
   const locale = profile?.language ?? "en";
   const active = conversations.find((c) => c.id === activeId) ?? null;
+  const earlier = useMemo(() => (prefs.memory ? conversations.filter((c) => c.id !== activeId).slice(0, 3).map((c) => c.title) : []), [prefs.memory, conversations, activeId]);
 
   useEffect(() => {
     fetchRuntimeConfig()
@@ -221,12 +426,16 @@ export default function AskPage() {
   };
   const frOf = (id: string) => glossary.find((g) => g.id === id)?.fr;
 
+  const catQuestions = CATS.map((c) => t(`ask.cat.${c}.q`));
+
   /** Ask the AI to reword the answer already shown. Keeps the list answer on any failure. */
   const runAi = async (cid: string, mid: string) => {
-    const conv = useAppStore.getState().conversations.find((c) => c.id === cid);
+    const st = useAppStore.getState();
+    const conv = st.conversations.find((c) => c.id === cid);
     const m = conv?.messages.find((x) => x.id === mid);
     if (!conv || !m?.question) return;
-    const p = useAppStore.getState().profile;
+    const p = st.profile;
+    const use = st.assistantPrefs.useProfile && !!p;
     const lang = p && (ASSISTANT_LANGS as readonly string[]).includes(p.explainLanguage) ? p.explainLanguage : (p?.language ?? "en");
     const idx = conv.messages.findIndex((x) => x.id === mid);
     const history = conv.messages
@@ -238,7 +447,11 @@ export default function AskPage() {
     updateMessage(cid, mid, { aiNote: undefined });
     const out = await requestAiAnswer({
       question: m.question,
-      situation: { journey: p?.journey, nationality: p?.nationality, arrival: p?.arrival, permitNow: p?.permitNow },
+      situation: use
+        ? { journey: p.journey, nationality: p.nationality === "ZZ" ? undefined : p.nationality, arrival: p.arrival, permitNow: p.permitNow, region: p.region }
+        : {},
+      plan: use ? summary : undefined,
+      earlier: st.assistantPrefs.memory ? st.conversations.filter((c) => c.id !== cid).slice(0, 3).map((c) => c.title) : [],
       language: lang,
       history,
     });
@@ -263,7 +476,7 @@ export default function AskPage() {
     }
     const snippets = retrieve(question, ctx);
     if (!snippets.length) {
-      addMessage(cid, { id: mid, role: "assistant", text: "", at: now, question, mode: "nothing", snippetIds: [], followUps: starters.slice(0, 3) });
+      addMessage(cid, { id: mid, role: "assistant", text: "", at: now, question, mode: "nothing", snippetIds: [], followUps: catQuestions.slice(0, 3) });
       return;
     }
     addMessage(cid, {
@@ -279,36 +492,102 @@ export default function AskPage() {
     if (aiState === "on") await runAi(cid, mid);
   };
 
-  // Starters come from the person's own next steps, then a few common words.
+  // A question handed over from the Today page (?q=...), asked once.
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get("q");
+    if (!v || v.trim().length < 2) return;
+    const id = window.setTimeout(() => {
+      if (asked.current) return;
+      asked.current = true;
+      window.history.replaceState(null, "", "/app/ask");
+      void ask(v);
+    }, 0);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const next = plan.find((s) => s.status !== "done" && !s.infoOnly);
   const starters = useMemo(() => {
-    const next = plan.filter((s) => s.status !== "done" && s.origin !== "letter").slice(0, 2);
-    const fromPlan = next.map((s) => t("ask.starter.step", { title: pickCopy(s.title, mode) }));
-    return [...fromPlan, t("ask.starter.caf"), t("ask.starter.ameli"), t("ask.starter.bank")];
+    const open = plan.filter((s) => s.status !== "done" && !s.infoOnly && s.origin !== "letter").slice(0, 2);
+    return open.map((s) => t("ask.starter.step", { title: pickCopy(s.title, mode) }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plan, mode, locale]);
+  const last = prefs.memory ? conversations.find((c) => c.id !== activeId) : undefined;
 
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{t("ask.title")}</h1>
-        <p className="mt-1 text-lg text-graphite">{t("ask.sub")}</p>
+      <header className="relative overflow-hidden rounded-2xl bg-nuit p-5 text-white sm:p-7">
+        <p className="flex items-center gap-2 text-sm font-semibold text-white/70">
+          <Sparkles size={15} aria-hidden /> {t("ask.kicker")}
+        </p>
+        <h1 className="mt-1 font-display text-3xl font-extrabold text-white sm:text-4xl">{t("ask.title")}</h1>
+        <p className="mt-1 max-w-2xl text-lg text-white/85">{t("ask.sub")}</p>
+        <p className="mt-3 max-w-2xl text-sm text-white/70">{t("ask.how")}</p>
       </header>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         <section aria-label={t("ask.thread")} className="space-y-4">
-          <div className="space-y-4 rounded-2xl border border-brume bg-white p-4 sm:p-6" aria-live="polite">
+          <div className="space-y-5 rounded-2xl border border-brume bg-white p-4 sm:p-6" aria-live="polite">
             {!active || active.messages.length === 0 ? (
-              <div>
-                <p className="text-lg text-graphite">{t("ask.empty")}</p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {starters.map((s) => (
-                    <li key={s}>
-                      <button type="button" onClick={() => ask(s)} className="min-h-11 rounded-full bg-papier px-4 text-left font-semibold text-nuit hover:bg-brume">
-                        {s}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
+              <div className="space-y-5">
+                <div>
+                  <p className="font-display text-xl font-bold text-nuit">{t("ask.welcome.title")}</p>
+                  {profile && prefs.useProfile ? (
+                    <p className="mt-1 text-[16px] text-graphite">
+                      {t("ask.welcome.known", {
+                        situation: journeys[profile.journey]?.title.standard ?? "",
+                        where: profile.city ?? (profile.region === "lille" ? "Lille" : t("ask.welcome.france")),
+                      })}
+                    </p>
+                  ) : (
+                    <p className="mt-1 text-[16px] text-graphite">{t("ask.welcome.generic")}</p>
+                  )}
+                  {profile && prefs.useProfile && next && (
+                    <p className="mt-2 rounded-xl bg-papier px-4 py-3 text-[15px] text-nuit">
+                      <span className="font-semibold">{t("ask.welcome.next")}</span> {pickCopy(next.title, mode)}
+                      {next.dueDate ? ` · ${t("ask.welcome.due", { date: next.dueDate })}` : ""}
+                    </p>
+                  )}
+                  {last && (
+                    <button type="button" onClick={() => setActiveId(last.id)} className="mt-2 text-left text-[15px] font-semibold text-encre hover:underline">
+                      {t("ask.welcome.last", { title: last.title })}
+                    </button>
+                  )}
+                </div>
+                {starters.length > 0 && (
+                  <div>
+                    <p className="text-sm font-bold uppercase tracking-wide text-none">{t("ask.starters.plan")}</p>
+                    <ul className="mt-2 flex flex-wrap gap-2">
+                      {starters.map((s) => (
+                        <li key={s}>
+                          <button type="button" onClick={() => ask(s)} className="min-h-11 rounded-full bg-papier px-4 text-left font-semibold text-nuit hover:bg-brume">
+                            {s}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <div>
+                  <p className="text-sm font-bold uppercase tracking-wide text-none">{t("ask.starters.life")}</p>
+                  <ul className="mt-2 grid gap-2 sm:grid-cols-3">
+                    {CATS.map((c, i) => (
+                      <li key={c}>
+                        <button
+                          type="button"
+                          onClick={() => ask(catQuestions[i])}
+                          className={cn(
+                            "flex h-full min-h-14 w-full flex-col items-start rounded-xl border-2 px-3 py-2 text-left hover:border-encre",
+                            c === "emergency" ? "border-bad/40 bg-bad-bg" : "border-brume bg-white",
+                          )}
+                        >
+                          <span className={cn("text-xs font-bold uppercase tracking-wide", c === "emergency" ? "text-bad" : "text-encre")}>{t(`ask.cat.${c}`)}</span>
+                          <span className="text-[15px] font-semibold text-nuit">{catQuestions[i]}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             ) : (
               active.messages.map((m) =>
@@ -318,8 +597,8 @@ export default function AskPage() {
                   </div>
                 ) : (
                   <div key={m.id} className="flex gap-3">
-                    <span className="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-brume text-encre" aria-hidden>
-                      <Bot size={16} />
+                    <span className="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-nuit font-display text-sm font-extrabold text-white" aria-hidden>
+                      C
                     </span>
                     <div className="min-w-0 flex-1">
                       <AnswerView
@@ -348,7 +627,7 @@ export default function AskPage() {
               e.preventDefault();
               ask(q);
             }}
-            className="rounded-2xl border-2 border-brume bg-white p-2 focus-within:border-encre"
+            className="sticky bottom-20 rounded-2xl border-2 border-brume bg-white p-2 shadow-sm focus-within:border-encre lg:bottom-4"
           >
             <label htmlFor="ask-q" className="sr-only">
               {t("ask.label")}
@@ -432,6 +711,7 @@ export default function AskPage() {
               )}
             </section>
           )}
+          <ContextPanel planSize={summary.steps.length} memoryTitles={earlier} />
           <p className="px-1 text-sm text-none">{t("ask.notlegal")}</p>
           {consentOn && (
             <button type="button" onClick={() => setAssistantConsent(false)} className="px-1 text-left text-sm font-semibold text-encre hover:underline">
@@ -444,7 +724,7 @@ export default function AskPage() {
       {consentFor && active && (
         <ConsentSheet
           title="ask.consent.title"
-          items={["ask.consent.what", "ask.consent.who", "ask.consent.keep", "ask.consent.wrong"]}
+          items={["ask.consent.what", "ask.consent.plan", "ask.consent.who", "ask.consent.keep", "ask.consent.wrong"]}
           yes="ask.consent.yes"
           no="ask.consent.no"
           onAccept={() => {

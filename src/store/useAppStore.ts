@@ -3,6 +3,7 @@
  * The only client state. Persisted to localStorage on this device.
  * No accounts, no server copy. Export, import and erase are here.
  */
+import { DEFAULT_ASSISTANT_PREFS, type AssistantPrefs } from "@/lib/assistant/context";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { z } from "zod";
@@ -81,6 +82,8 @@ const Persisted = z.object({
   conversations: z.array(Conversation).max(30).default([]),
   /** When the person agreed that assistant questions may go to the AI service. */
   assistantConsentOn: z.string().optional(),
+  /** Ask Cachet AI: use the profile and plan in answers (on by default, stays on the device unless the AI is used), and conversation memory (off by default). */
+  assistantPrefs: z.object({ useProfile: z.boolean(), memory: z.boolean() }).default(DEFAULT_ASSISTANT_PREFS),
   lastChange: PlanChangeSchema.optional(),
 });
 type Persisted = z.infer<typeof Persisted>;
@@ -110,6 +113,7 @@ type Actions = {
   deleteConversation: (id: string) => void;
   clearConversations: () => void;
   setAssistantConsent: (on: boolean) => void;
+  setAssistantPrefs: (p: Partial<AssistantPrefs>) => void;
   dismissChange: () => void;
 };
 
@@ -128,6 +132,7 @@ const empty: Persisted = {
   issues: [],
   conversations: [],
   assistantConsentOn: undefined,
+  assistantPrefs: DEFAULT_ASSISTANT_PREFS,
   lastChange: undefined,
 };
 
@@ -144,6 +149,7 @@ const pick = (s: AppState): Persisted => ({
   issues: s.issues,
   conversations: s.conversations,
   assistantConsentOn: s.assistantConsentOn,
+  assistantPrefs: s.assistantPrefs,
   lastChange: s.lastChange,
 });
 
@@ -238,6 +244,7 @@ export const useAppStore = create<AppState>()(
       clearConversations: () => set({ conversations: [] }),
       dismissChange: () => set({ lastChange: undefined }),
       setAssistantConsent: (on) => set({ assistantConsentOn: on ? new Date().toISOString().slice(0, 10) : undefined }),
+      setAssistantPrefs: (p) => set({ assistantPrefs: { ...get().assistantPrefs, ...p } }),
     }),
     {
       name: "cachet",

@@ -3,6 +3,8 @@
  * The answer is only shown if the server's checks passed; any failure keeps the
  * answer built from the list, so a person always gets something with sources.
  */
+import type { PlanSummary } from "./context";
+
 export type AiOutcome =
   | { kind: "ok"; answer: string; cites: string[]; followUps: string[] }
   /** The server has AI answers switched off (no key, or demo mode): 503. */
@@ -16,7 +18,9 @@ export type AiOutcome =
 
 export type AiRequest = {
   question: string;
-  situation: { journey?: string; nationality?: string; arrival?: string; permitNow?: string };
+  situation: { journey?: string; nationality?: string; arrival?: string; permitNow?: string; region?: "lille" | "other" };
+  plan?: PlanSummary;
+  earlier?: string[];
   language: string;
   history: { role: "user" | "assistant"; text: string }[];
 };

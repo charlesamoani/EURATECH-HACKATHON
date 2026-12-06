@@ -1,0 +1,438 @@
+{
+  "topics": [
+    {
+      "id": "health-cover",
+      "category": "health",
+      "title": {
+        "en": "Health cover",
+        "fr": "Couverture santé"
+      },
+      "keys": [
+        "health insurance",
+        "health cover",
+        "healthcare",
+        "health care",
+        "social security",
+        "assurance maladie",
+        "securite sociale",
+        "sickness insurance",
+        "medical insurance",
+        "couverture sante"
+      ],
+      "text": "Health cover in France has two layers. The Assurance Maladie, run locally by the CPAM, pays a share of most care for people who live in France (this is the PUMa). A complementary cover, the mutuelle, pays part or all of the rest; people with a low income can ask for the Complémentaire santé solidaire. Students and workers join in different ways: the steps in your plan say how.",
+      "terms": [
+        "securite-sociale",
+        "puma",
+        "mutuelle",
+        "complementaire-sante-solidaire"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34308",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "placeCat": "cpam",
+      "services": [
+        "ameli"
+      ]
+    },
+    {
+      "id": "doctor",
+      "category": "health",
+      "title": {
+        "en": "Finding a doctor",
+        "fr": "Trouver un médecin"
+      },
+      "keys": [
+        "doctor",
+        "find a doctor",
+        "gp",
+        "general practitioner",
+        "family doctor",
+        "medecin",
+        "médecin",
+        "see a doctor"
+      ],
+      "text": "Choose a médecin traitant, a regular doctor, and declare them to the Assurance Maladie. Seeing your médecin traitant first, before a specialist, keeps your refunds at the normal rate; outside this path you are refunded less, with some exceptions.",
+      "terms": [
+        "medecin-traitant"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F163",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "services": [
+        "ameli"
+      ]
+    },
+    {
+      "id": "carte-vitale",
+      "category": "health",
+      "title": {
+        "en": "Carte Vitale",
+        "fr": "Carte Vitale"
+      },
+      "keys": [
+        "carte vitale",
+        "vitale card",
+        "health card",
+        "vitale"
+      ],
+      "text": "The carte Vitale holds what a doctor or a pharmacy needs to have your care refunded. Showing it means you do not have to send paper claim forms (feuilles de soins). It comes after you are registered with the Assurance Maladie.",
+      "terms": [
+        "carte-vitale"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.ameli.fr/assure/remboursements/etre-bien-rembourse/carte-vitale",
+      "sourceLabel": "ameli.fr",
+      "checkedOn": "2026-12-06",
+      "placeCat": "cpam",
+      "services": [
+        "ameli"
+      ]
+    },
+    {
+      "id": "emergency",
+      "category": "emergency",
+      "title": {
+        "en": "Emergency numbers",
+        "fr": "Numéros d'urgence"
+      },
+      "keys": [
+        "emergency",
+        "ambulance",
+        "fire brigade",
+        "firefighters",
+        "urgence",
+        "urgences",
+        "samu",
+        "pompiers",
+        "emergency number",
+        "call for help"
+      ],
+      "text": "In an emergency, call one of the short numbers below. The official page lists them, with a text-message option for people who are deaf or hard of hearing.",
+      "terms": [],
+      "facts": [
+        "emergency.samu",
+        "emergency.fire",
+        "emergency.police",
+        "emergency.eu",
+        "emergency.deaf"
+      ],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "id": "housing-aid",
+      "category": "housing",
+      "title": {
+        "en": "Help with rent",
+        "fr": "Aide au logement"
+      },
+      "keys": [
+        "housing aid",
+        "housing help",
+        "help with rent",
+        "rent help",
+        "housing benefit",
+        "aide au logement",
+        "aides au logement",
+        "pay my rent"
+      ],
+      "text": "The CAF can help with rent through housing aid; the APL is the most common. The claim is made online on caf.fr once you have a lease or a room. The amount depends on your income, your rent and where you live.",
+      "terms": [
+        "apl"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F12006",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "placeCat": "caf",
+      "services": [
+        "caf"
+      ]
+    },
+    {
+      "id": "deposit",
+      "category": "housing",
+      "title": {
+        "en": "Renting and the deposit",
+        "fr": "Location et caution"
+      },
+      "keys": [
+        "deposit",
+        "security deposit",
+        "landlord",
+        "rent a flat",
+        "rent an apartment",
+        "renting",
+        "lease",
+        "bail",
+        "caution",
+        "rental deposit"
+      ],
+      "text": "When you rent, the landlord can ask for a deposit, often called the caution. It is paid back when you leave, minus costs the landlord can justify. A garant is something else: a person or a scheme that pays the rent if you cannot. Read the lease (bail) before you sign it.",
+      "terms": [
+        "caution"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F31269",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "id": "bank",
+      "category": "money",
+      "title": {
+        "en": "Opening a bank account",
+        "fr": "Ouvrir un compte bancaire"
+      },
+      "keys": [
+        "bank account",
+        "open a bank account",
+        "bank",
+        "banking",
+        "rib",
+        "compte bancaire",
+        "banque",
+        "account details"
+      ],
+      "text": "A French bank account gives you a RIB, the account details that employers, the CAF and landlords ask for. If banks refuse to open an account for you, the Banque de France can name a bank that must open a basic one: this is the droit au compte.",
+      "terms": [
+        "rib",
+        "droit-au-compte"
+      ],
+      "facts": []
+    },
+    {
+      "id": "work",
+      "category": "work",
+      "title": {
+        "en": "Finding work",
+        "fr": "Trouver un emploi"
+      },
+      "keys": [
+        "job",
+        "find a job",
+        "find work",
+        "looking for work",
+        "employment",
+        "emploi",
+        "job seeker",
+        "unemployed",
+        "chomage",
+        "work in france"
+      ],
+      "text": "France Travail is the public employment service: you can register as a job seeker, look at offers and get support. Whether you may work, and how much, depends on your residence permit: check the steps in your plan before you sign a contract.",
+      "terms": [],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17556",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "placeCat": "france_travail",
+      "services": [
+        "france-travail"
+      ]
+    },
+    {
+      "id": "tax",
+      "category": "tax",
+      "title": {
+        "en": "Income tax",
+        "fr": "Impôt sur le revenu"
+      },
+      "keys": [
+        "tax",
+        "taxes",
+        "income tax",
+        "tax return",
+        "impots",
+        "impôts",
+        "declaration de revenus",
+        "declare my income"
+      ],
+      "text": "Income tax is declared once a year, for the income of the year before, on impots.gouv.fr. If you have never declared in France, start from the official page or ask your local tax office (SIP).",
+      "terms": [
+        "impots"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F358",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "placeCat": "sip",
+      "services": [
+        "impots"
+      ]
+    },
+    {
+      "id": "driving",
+      "category": "transport",
+      "title": {
+        "en": "Driving in France",
+        "fr": "Conduire en France"
+      },
+      "keys": [
+        "driving licence",
+        "driving license",
+        "drive in france",
+        "driving",
+        "driver",
+        "permis de conduire",
+        "permis"
+      ],
+      "text": "Whether you can drive in France with a foreign licence, and for how long, depends on the country that issued it and on your situation. Licences from outside Europe can sometimes be exchanged for a French one, through the ANTS website.",
+      "terms": [
+        "permis-de-conduire"
+      ],
+      "facts": [
+        "driving.licence"
+      ],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1460",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "services": [
+        "ants-permis"
+      ]
+    },
+    {
+      "id": "school",
+      "category": "family",
+      "title": {
+        "en": "School for your children",
+        "fr": "École pour vos enfants"
+      },
+      "keys": [
+        "school",
+        "enrol my child",
+        "enroll my child",
+        "children school",
+        "my child",
+        "my children",
+        "ecole",
+        "école",
+        "inscription scolaire"
+      ],
+      "text": "To enrol a child in a public primary school, you first register with the town hall (mairie), which tells you which school; then the school confirms the enrolment.",
+      "terms": [],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1865",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "placeCat": "mairie"
+    },
+    {
+      "id": "moving",
+      "category": "admin",
+      "title": {
+        "en": "Moving house",
+        "fr": "Déménager"
+      },
+      "keys": [
+        "change of address",
+        "change my address",
+        "new address",
+        "moving house",
+        "move house",
+        "i am moving",
+        "demenagement",
+        "déménagement",
+        "nouvelle adresse"
+      ],
+      "text": "When you move, tell each body that pays you or writes to you: the CAF, the Assurance Maladie, the tax office, France Travail and your bank. Your residence permit carries your address too: update it on the ANEF website.",
+      "terms": [],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14128",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "services": [
+        "anef"
+      ]
+    },
+    {
+      "id": "visa-vs-permit",
+      "category": "admin",
+      "title": {
+        "en": "Visa or residence permit?",
+        "fr": "Visa ou titre de séjour ?"
+      },
+      "keys": [
+        "visa or residence permit",
+        "difference between a visa",
+        "visa and a residence permit",
+        "visa vs",
+        "titre de sejour",
+        "titre de séjour",
+        "residence permit",
+        "carte de sejour",
+        "carte de séjour"
+      ],
+      "text": "A long-stay visa lets you enter France. Some long-stay visas (the VLS-TS) also count as your first residence permit once you validate them online. A residence permit (titre de séjour or carte de séjour) is issued in France and renewed there, mostly online through ANEF.",
+      "terms": [],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F15924",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "services": [
+        "anef"
+      ]
+    },
+    {
+      "id": "permit-renewal",
+      "category": "admin",
+      "title": {
+        "en": "Renewing a residence permit",
+        "fr": "Renouveler un titre de séjour"
+      },
+      "keys": [
+        "renew my residence permit",
+        "renew my permit",
+        "permit expires",
+        "permit is expiring",
+        "expires soon",
+        "expire soon",
+        "renewal",
+        "renouvellement",
+        "renouveler"
+      ],
+      "text": "Ask for the renewal before your current permit ends: for most permits the request is made online on ANEF. Your plan shows a date only where an official source gives one. If your permit has already ended, talk to a person (France Services or an association) before you do anything else.",
+      "terms": [],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F15924",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "placeCat": "prefecture",
+      "services": [
+        "anef",
+        "france-services"
+      ]
+    },
+    {
+      "id": "help-in-person",
+      "category": "everyday",
+      "title": {
+        "en": "Help in person",
+        "fr": "Aide en personne"
+      },
+      "keys": [
+        "help with paperwork",
+        "someone to help",
+        "help in person",
+        "france services",
+        "online procedure",
+        "i need help",
+        "talk to someone"
+      ],
+      "text": "France Services desks help with online procedures for several administrations, in person, in towns across France. Associations such as La Cimade help foreigners with their rights.",
+      "terms": [],
+      "facts": [],
+      "sourceUrl": "https://www.france-services.gouv.fr/",
+      "sourceLabel": "france-services.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "placeCat": "france_services",
+      "services": [
+        "france-services",
+        "la-cimade"
+      ]
+    }
+  ]
+}

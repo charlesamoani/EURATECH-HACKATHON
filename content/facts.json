@@ -618,5 +618,55 @@
     "checkedOn": "2026-12-06",
     "checkedBy": "research pass on service-public.gouv.fr, unreviewed",
     "confidence": "official"
+  },
+  {
+    "id": "emergency.samu",
+    "statement": "Medical emergency (SAMU)",
+    "value": "15",
+    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+    "sourceLabel": "service-public.gouv.fr",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "Official page read on 2026-12-06; not reviewed by a person",
+    "confidence": "official"
+  },
+  {
+    "id": "emergency.fire",
+    "statement": "Fire, accident or danger (pompiers)",
+    "value": "18",
+    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+    "sourceLabel": "service-public.gouv.fr",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "Official page read on 2026-12-06; not reviewed by a person",
+    "confidence": "official"
+  },
+  {
+    "id": "emergency.police",
+    "statement": "To report a crime in progress (Police secours)",
+    "value": "17",
+    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+    "sourceLabel": "service-public.gouv.fr",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "Official page read on 2026-12-06; not reviewed by a person",
+    "confidence": "official"
+  },
+  {
+    "id": "emergency.eu",
+    "statement": "European emergency number, from any phone",
+    "value": "112",
+    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+    "sourceLabel": "service-public.gouv.fr",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "Official page read on 2026-12-06; not reviewed by a person",
+    "confidence": "official"
+  },
+  {
+    "id": "emergency.deaf",
+    "statement": "Emergency number for people who are deaf or hard of hearing, by text message",
+    "value": "114",
+    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+    "sourceLabel": "service-public.gouv.fr",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "Official page read on 2026-12-06; not reviewed by a person",
+    "confidence": "official"
   }
 ]

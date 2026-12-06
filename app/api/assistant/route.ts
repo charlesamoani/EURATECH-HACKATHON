@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   if (g) return errorJson(g);
   const parsed = AssistantIn.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return errorJson({ status: 400, code: "BAD_REQUEST", message: "The request was not understood." });
-  const { question, situation, language, history } = parsed.data;
+  const { question, situation, language, history, plan, earlier } = parsed.data;
 
   if (redFlagQuestion(question).length) return errorJson({ status: 422, code: "RED_FLAG", message: "This needs a person, not an AI." });
   if (process.env.DEMO_MODE === "true" && process.env.AI_TIER !== "paid") {
@@ -24,15 +24,22 @@ export async function POST(req: Request) {
   if (!aiConfigured()) return errorJson({ status: 503, code: "NOT_CONFIGURED", message: "AI is not configured on this server." });
 
   const journey = JourneyId.safeParse(situation.journey).success ? (situation.journey as JourneyId) : undefined;
-  const snippets = retrieve(question, { journey, nationality: situation.nationality, locale: language === "fr" ? "fr" : "en" });
+  const snippets = retrieve(question, { journey, nationality: situation.nationality, locale: language === "fr" ? "fr" : "en", plan });
   // Nothing in the list: say so without spending a model call.
   if (!snippets.length) return Response.json({ answer: null, cites: [], followUps: [], unsure: true, snippetIds: [] });
 
   const payload = {
     language,
     question,
-    situation: { journey, homeCountry: situation.nationality, arrived: situation.arrival === "arrived", permit: situation.permitNow },
+    situation: {
+      journey,
+      homeCountry: situation.nationality === "ZZ" ? undefined : situation.nationality,
+      arrived: situation.arrival === undefined ? undefined : situation.arrival === "arrived",
+      permit: situation.permitNow,
+      area: situation.region === "lille" ? "Lille" : situation.region === "other" ? "elsewhere in France" : undefined,
+    },
     turns: history.slice(-4),
+    earlierConversations: earlier,
     snippets: snippets.map((s) => ({ id: s.id, text: s.text })),
   };
   try {
