@@ -14,7 +14,8 @@ describe("everyday topics", () => {
       for (const id of t.terms) expect(glossary.some((g) => g.id === id), `${t.id} term ${id}`).toBe(true);
       for (const id of t.facts) expect(facts.some((f) => f.id === id), `${t.id} fact ${id}`).toBe(true);
       for (const id of t.services) expect(listingById(id), `${t.id} listing ${id}`).toBeTruthy();
-      expect(t.text).not.toMatch(/\d/);
+      expect(t.text.en).not.toMatch(/\d/);
+      expect(t.text.fr).not.toMatch(/\d/);
       if (t.sourceUrl) expect(t.checkedOn).toBeTruthy();
     }
   });

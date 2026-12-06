@@ -4,6 +4,7 @@
  * No accounts, no server copy. Export, import and erase are here.
  */
 import { DEFAULT_ASSISTANT_PREFS, type AssistantPrefs } from "@/lib/assistant/context";
+import { AddedTask, taskIdFor } from "@/lib/assistant/tasks";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { z } from "zod";
@@ -41,7 +42,9 @@ export const ChatMessage = z.object({
   at: z.string(),
   /** For an answer: the question it answers (snippets are rebuilt from it). */
   question: z.string().max(600).optional(),
-  mode: z.enum(["rules", "ai", "handoff", "nothing"]).optional(),
+  mode: z.enum(["rules", "ai", "handoff", "nothing", "medical"]).optional(),
+  /** What Cachet removed from the question before keeping it (a card number, an IBAN, a password). */
+  redacted: z.array(z.enum(["number", "iban", "secret"])).optional(),
   snippetIds: z.array(z.string()).default([]),
   followUps: z.array(z.string()).default([]),
   /** Why an AI answer is not shown: off, failed, refused by the checks, busy. */
@@ -57,6 +60,9 @@ export const PlanChangeSchema = z.object({
   removed: z.array(z.string()),
   moved: z.array(z.object({ id: z.string(), from: z.string().optional(), to: z.string().optional() })),
 });
+
+/** A conversation not used for this many days is deleted from the device. */
+export const CONVERSATION_DAYS = 90;
 
 export const Conversation = z.object({
   id: z.string(),
@@ -78,7 +84,9 @@ const Persisted = z.object({
   profilingDismissed: z.boolean(),
   /** Problems the person reported. They reroute the plan. Device only. */
   issues: z.array(Issue).default([]),
-  /** Assistant conversations. Device only; deleted with "Erase everything". */
+  /** Tasks the person added from Ask Cachet AI, by pressing "Add to my plan". */
+  addedTasks: z.array(AddedTask).max(40).default([]),
+  /** Assistant conversations. Device only; deleted with "Erase everything", and after CONVERSATION_DAYS without use. */
   conversations: z.array(Conversation).max(30).default([]),
   /** When the person agreed that assistant questions may go to the AI service. */
   assistantConsentOn: z.string().optional(),
@@ -114,6 +122,9 @@ type Actions = {
   clearConversations: () => void;
   setAssistantConsent: (on: boolean) => void;
   setAssistantPrefs: (p: Partial<AssistantPrefs>) => void;
+  addTask: (topicId: string) => void;
+  removeTask: (taskId: string) => void;
+  pruneConversations: (now?: Date) => void;
   dismissChange: () => void;
 };
 
@@ -130,6 +141,7 @@ const empty: Persisted = {
   recentWords: [],
   profilingDismissed: false,
   issues: [],
+  addedTasks: [],
   conversations: [],
   assistantConsentOn: undefined,
   assistantPrefs: DEFAULT_ASSISTANT_PREFS,
@@ -147,6 +159,7 @@ const pick = (s: AppState): Persisted => ({
   recentWords: s.recentWords,
   profilingDismissed: s.profilingDismissed,
   issues: s.issues,
+  addedTasks: s.addedTasks,
   conversations: s.conversations,
   assistantConsentOn: s.assistantConsentOn,
   assistantPrefs: s.assistantPrefs,
@@ -245,6 +258,23 @@ export const useAppStore = create<AppState>()(
       dismissChange: () => set({ lastChange: undefined }),
       setAssistantConsent: (on) => set({ assistantConsentOn: on ? new Date().toISOString().slice(0, 10) : undefined }),
       setAssistantPrefs: (p) => set({ assistantPrefs: { ...get().assistantPrefs, ...p } }),
+      addTask: (topicId) => {
+        const id = taskIdFor(topicId);
+        const cur = get().addedTasks ?? [];
+        if (cur.some((x) => x.id === id)) return;
+        set({ addedTasks: [...cur, { id, topicId, addedOn: todayISO() }].slice(-40), planVersion: get().planVersion + 1 });
+      },
+      removeTask: (taskId) => {
+        const statuses = { ...get().statuses };
+        delete statuses[taskId];
+        set({ addedTasks: (get().addedTasks ?? []).filter((x) => x.id !== taskId), statuses, planVersion: get().planVersion + 1 });
+      },
+      pruneConversations: (now = new Date()) => {
+        const limit = now.getTime() - CONVERSATION_DAYS * 86_400_000;
+        const lastUse = (c: Conversation) => Date.parse(c.messages.at(-1)?.at ?? c.createdOn);
+        const kept = get().conversations.filter((c) => lastUse(c) >= limit);
+        if (kept.length !== get().conversations.length) set({ conversations: kept });
+      },
     }),
     {
       name: "cachet",

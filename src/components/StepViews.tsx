@@ -348,7 +348,7 @@ export function StepCard({ step, headingLevel = 1 }: { step: PlanStep; headingLe
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-brume bg-papier/60 p-4 sm:px-7">
-        <p className="text-sm text-none">{t("step.closest")}</p>
+        {step.origin === "user" ? <span /> : <p className="text-sm text-none">{t("step.closest")}</p>}
         <PrimaryActions step={step} labels={{ open: t("step.open"), done: t("step.mark") }} />
       </div>
     </article>

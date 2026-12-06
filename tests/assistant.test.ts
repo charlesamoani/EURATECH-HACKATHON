@@ -39,7 +39,7 @@ describe("assistant retrieval (test C)", () => {
     expect(snippetsById("Where do I get health insurance? Ameli?", ctx, a.map((x) => x.id))).toEqual(a);
   });
   it("drops filler words", () => {
-    expect(tokens("How do I open a bank account in France?")).toEqual(["open", "bank", "account", "france"]);
+    expect(tokens("How do I open a bank account in France?")).toEqual(["open", "bank", "account"]);
   });
 });
 

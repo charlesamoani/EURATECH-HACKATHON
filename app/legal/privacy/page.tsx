@@ -11,6 +11,14 @@ export default function Privacy() {
       <ul>
         <li>Your answers (country, town, dates, situation), your plan and step statuses, what was read from your documents, your check results and your conversations with the assistant are stored in your browser (localStorage) on this device.</li>
         <li>There is no account and no cookie. You can export everything as a file, import it on another device, or erase it with Erase everything on the Me page.</li>
+        <li>
+          Conversations with Ask Cachet AI are deleted from this device after 90 days without use, and you can delete them one by one or all at once. Tasks you add to your plan from Ask Cachet AI
+          stay on this device with the rest of your plan; Ask Cachet AI only suggests them, and your plan changes only when you press the button.
+        </li>
+        <li>
+          If a question looks like it holds a card number, an IBAN, a long ID number or a password, that part is replaced by &quot;[removed]&quot; on your device before the question is saved or sent.
+          Cachet never needs them.
+        </li>
       </ul>
 
       <h2>What our server keeps</h2>
@@ -38,8 +46,11 @@ export default function Privacy() {
           read. Sample files are never sent: we use stored readings. While the service runs on a free key, only sample files are accepted.
         </li>
         <li>
-          <strong>An AI answer in Ask</strong>: only if you agree, your question and a short situation (journey, home country, whether you have arrived, your permit type) go to Gemini, with the
-          snippets the answer must use. Never your name or a document. Questions about a refusal, an order to leave or the police are never sent to a model.
+          <strong>An AI answer in Ask Cachet AI</strong>: only if you agree, your question and a short situation (journey, home country, whether you have arrived, your permit type, and
+          &quot;Lille&quot; or &quot;elsewhere in France&quot;, never your town) go to Gemini, with the snippets the answer must use. If &quot;Use my profile and plan&quot; is on, the ids and
+          statuses of your plan&apos;s steps and your last check&apos;s count of items to review go too; if &quot;Remember my earlier conversations&quot; is on, the titles of your last three
+          conversations. Never your name or a document. Questions about a refusal, an order to leave or the police, and medical questions, are never sent to a model. Answers from the list we use,
+          without AI, stay on your device.
         </li>
         <li>
           <strong>Offices near you</strong>: when you press Search, the town or postcode you typed goes from our server to the national geocoder (IGN), and the department and town code go to the

@@ -19,7 +19,10 @@
         "medical insurance",
         "couverture sante"
       ],
-      "text": "Health cover in France has two layers. The Assurance Maladie, run locally by the CPAM, pays a share of most care for people who live in France (this is the PUMa). A complementary cover, the mutuelle, pays part or all of the rest; people with a low income can ask for the Complémentaire santé solidaire. Students and workers join in different ways: the steps in your plan say how.",
+      "text": {
+        "en": "Health cover in France has two layers. The Assurance Maladie, run locally by the CPAM, pays a share of most care for people who live in France (this is the PUMa). A complementary cover, the mutuelle, pays part or all of the rest; people with a low income can ask for the Complémentaire santé solidaire. Students and workers join in different ways: the steps in your plan say how.",
+        "fr": "La couverture santé en France a deux niveaux. L'Assurance Maladie, gérée localement par la CPAM, prend en charge une part de la plupart des soins des personnes qui vivent en France (c'est la PUMa). Une complémentaire, la mutuelle, paie une partie ou la totalité du reste ; les personnes aux revenus modestes peuvent demander la Complémentaire santé solidaire. Étudiants et salariés s'inscrivent de façons différentes : les étapes de votre plan disent comment."
+      },
       "terms": [
         "securite-sociale",
         "puma",
@@ -33,7 +36,11 @@
       "placeCat": "cpam",
       "services": [
         "ameli"
-      ]
+      ],
+      "task": {
+        "en": "Set up your health cover",
+        "fr": "Mettre en place votre couverture santé"
+      }
     },
     {
       "id": "doctor",
@@ -44,15 +51,24 @@
       },
       "keys": [
         "doctor",
-        "find a doctor",
-        "gp",
-        "general practitioner",
+        "doctor near me",
         "family doctor",
+        "find a doctor",
+        "general practitioner",
+        "gp",
+        "health services near me",
+        "healthcare near me",
         "medecin",
+        "medecin pres de chez moi",
         "médecin",
+        "nearby doctor",
+        "nearby healthcare",
         "see a doctor"
       ],
-      "text": "Choose a médecin traitant, a regular doctor, and declare them to the Assurance Maladie. Seeing your médecin traitant first, before a specialist, keeps your refunds at the normal rate; outside this path you are refunded less, with some exceptions.",
+      "text": {
+        "en": "Choose a médecin traitant, a regular doctor, and declare them to the Assurance Maladie. Seeing your médecin traitant first, before a specialist, keeps your refunds at the normal rate; outside this path you are refunded less, with some exceptions. The Assurance Maladie's health directory lists doctors near you.",
+        "fr": "Choisissez un médecin traitant, votre médecin habituel, et déclarez-le à l'Assurance Maladie. Consulter d'abord votre médecin traitant, avant un spécialiste, maintient vos remboursements au taux normal ; hors de ce parcours, vous êtes moins remboursé, avec quelques exceptions. L'annuaire santé de l'Assurance Maladie liste les médecins près de chez vous."
+      },
       "terms": [
         "medecin-traitant"
       ],
@@ -61,8 +77,13 @@
       "sourceLabel": "service-public.gouv.fr",
       "checkedOn": "2026-12-06",
       "services": [
-        "ameli"
-      ]
+        "ameli",
+        "annuaire-sante"
+      ],
+      "task": {
+        "en": "Choose and declare a médecin traitant",
+        "fr": "Choisir et déclarer un médecin traitant"
+      }
     },
     {
       "id": "carte-vitale",
@@ -77,7 +98,10 @@
         "health card",
         "vitale"
       ],
-      "text": "The carte Vitale holds what a doctor or a pharmacy needs to have your care refunded. Showing it means you do not have to send paper claim forms (feuilles de soins). It comes after you are registered with the Assurance Maladie.",
+      "text": {
+        "en": "The carte Vitale holds what a doctor or a pharmacy needs to have your care refunded. Showing it means you do not have to send paper claim forms (feuilles de soins). It comes after you are registered with the Assurance Maladie.",
+        "fr": "La carte Vitale contient ce dont un médecin ou une pharmacie a besoin pour que vos soins soient remboursés. En la présentant, vous n'avez pas à envoyer de feuilles de soins papier. Elle arrive après votre inscription à l'Assurance Maladie."
+      },
       "terms": [
         "carte-vitale"
       ],
@@ -88,7 +112,11 @@
       "placeCat": "cpam",
       "services": [
         "ameli"
-      ]
+      ],
+      "task": {
+        "en": "Get your carte Vitale",
+        "fr": "Obtenir votre carte Vitale"
+      }
     },
     {
       "id": "emergency",
@@ -109,7 +137,10 @@
         "emergency number",
         "call for help"
       ],
-      "text": "In an emergency, call one of the short numbers below. The official page lists them, with a text-message option for people who are deaf or hard of hearing.",
+      "text": {
+        "en": "In an emergency, call one of the short numbers below. The official page lists them, with a text-message option for people who are deaf or hard of hearing.",
+        "fr": "En cas d'urgence, appelez l'un des numéros courts ci-dessous. La page officielle les liste, avec une option par SMS pour les personnes sourdes ou malentendantes."
+      },
       "terms": [],
       "facts": [
         "emergency.samu",
@@ -137,9 +168,16 @@
         "housing benefit",
         "aide au logement",
         "aides au logement",
-        "pay my rent"
+        "pay my rent",
+        "help with my rent",
+        "aide pour le loyer",
+        "aider pour le loyer",
+        "aide au loyer"
       ],
-      "text": "The CAF can help with rent through housing aid; the APL is the most common. The claim is made online on caf.fr once you have a lease or a room. The amount depends on your income, your rent and where you live.",
+      "text": {
+        "en": "The CAF can help with rent through housing aid; the APL is the most common. The claim is made online on caf.fr once you have a lease or a room. The amount depends on your income, your rent and where you live.",
+        "fr": "La CAF peut aider à payer le loyer avec une aide au logement ; l'APL est la plus courante. La demande se fait en ligne sur caf.fr dès que vous avez un bail ou une chambre. Le montant dépend de vos revenus, de votre loyer et du lieu où vous vivez."
+      },
       "terms": [
         "apl"
       ],
@@ -150,7 +188,11 @@
       "placeCat": "caf",
       "services": [
         "caf"
-      ]
+      ],
+      "task": {
+        "en": "Ask the CAF for housing aid",
+        "fr": "Demander une aide au logement à la CAF"
+      }
     },
     {
       "id": "deposit",
@@ -162,16 +204,17 @@
       "keys": [
         "deposit",
         "security deposit",
-        "landlord",
         "rent a flat",
         "rent an apartment",
         "renting",
-        "lease",
-        "bail",
         "caution",
-        "rental deposit"
+        "rental deposit",
+        "deposit back"
       ],
-      "text": "When you rent, the landlord can ask for a deposit, often called the caution. It is paid back when you leave, minus costs the landlord can justify. A garant is something else: a person or a scheme that pays the rent if you cannot. Read the lease (bail) before you sign it.",
+      "text": {
+        "en": "When you rent, the landlord can ask for a deposit, often called the caution. It is paid back when you leave, minus costs the landlord can justify. A garant is something else: a person or a scheme that pays the rent if you cannot. Read the lease (bail) before you sign it.",
+        "fr": "Quand vous louez, le propriétaire peut demander un dépôt, souvent appelé la caution. Il vous est rendu à votre départ, moins les frais que le propriétaire peut justifier. Un garant, c'est autre chose : une personne ou un dispositif qui paie le loyer si vous ne pouvez pas. Lisez le bail avant de le signer."
+      },
       "terms": [
         "caution"
       ],
@@ -188,21 +231,35 @@
         "fr": "Ouvrir un compte bancaire"
       },
       "keys": [
-        "bank account",
-        "open a bank account",
+        "account details",
         "bank",
+        "bank account",
+        "bank refused",
         "banking",
-        "rib",
-        "compte bancaire",
         "banque",
-        "account details"
+        "compte bancaire",
+        "droit au compte",
+        "iban",
+        "open a bank account",
+        "refus de compte",
+        "rib"
       ],
-      "text": "A French bank account gives you a RIB, the account details that employers, the CAF and landlords ask for. If banks refuse to open an account for you, the Banque de France can name a bank that must open a basic one: this is the droit au compte.",
+      "text": {
+        "en": "A French bank account gives you a RIB, the account details (with the IBAN) that employers, the CAF and landlords ask for. If banks refuse to open an account for you, the Banque de France can name a bank that must open one with the basic services: this is the droit au compte. Never give your card code, passwords or full card number to anyone who asks by message or phone.",
+        "fr": "Un compte bancaire français vous donne un RIB, les coordonnées du compte (avec l'IBAN) que demandent employeurs, CAF et propriétaires. Si les banques refusent de vous ouvrir un compte, la Banque de France peut désigner une banque qui doit vous en ouvrir un, avec les services de base : c'est le droit au compte. Ne donnez jamais votre code de carte, vos mots de passe ou votre numéro de carte complet à quelqu'un qui le demande par message ou par téléphone."
+      },
       "terms": [
         "rib",
         "droit-au-compte"
       ],
-      "facts": []
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2417",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "task": {
+        "en": "Open a French bank account",
+        "fr": "Ouvrir un compte bancaire français"
+      }
     },
     {
       "id": "work",
@@ -221,9 +278,13 @@
         "job seeker",
         "unemployed",
         "chomage",
-        "work in france"
+        "can i work in france",
+        "working in france"
       ],
-      "text": "France Travail is the public employment service: you can register as a job seeker, look at offers and get support. Whether you may work, and how much, depends on your residence permit: check the steps in your plan before you sign a contract.",
+      "text": {
+        "en": "France Travail is the public employment service: you can register as a job seeker, look at offers and get support. Whether you may work, and how much, depends on your residence permit: check the steps in your plan before you sign a contract.",
+        "fr": "France Travail est le service public de l'emploi : vous pouvez vous inscrire comme demandeur d'emploi, consulter des offres et être accompagné. Le droit de travailler, et pour combien d'heures, dépend de votre titre de séjour : regardez les étapes de votre plan avant de signer un contrat."
+      },
       "terms": [],
       "facts": [],
       "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17556",
@@ -232,7 +293,11 @@
       "placeCat": "france_travail",
       "services": [
         "france-travail"
-      ]
+      ],
+      "task": {
+        "en": "Register with France Travail",
+        "fr": "Vous inscrire à France Travail"
+      }
     },
     {
       "id": "tax",
@@ -249,9 +314,14 @@
         "impots",
         "impôts",
         "declaration de revenus",
-        "declare my income"
+        "declare my income",
+        "impot sur le revenu",
+        "impot"
       ],
-      "text": "Income tax is declared once a year, for the income of the year before, on impots.gouv.fr. If you have never declared in France, start from the official page or ask your local tax office (SIP).",
+      "text": {
+        "en": "Income tax is declared once a year, for the income of the year before, on impots.gouv.fr. If you have never declared in France, start from the official page or ask your local tax office (SIP).",
+        "fr": "L'impôt sur le revenu se déclare une fois par an, pour les revenus de l'année précédente, sur impots.gouv.fr. Si vous n'avez jamais déclaré en France, partez de la page officielle ou demandez à votre service des impôts (SIP)."
+      },
       "terms": [
         "impots"
       ],
@@ -262,7 +332,11 @@
       "placeCat": "sip",
       "services": [
         "impots"
-      ]
+      ],
+      "task": {
+        "en": "Declare your income",
+        "fr": "Déclarer vos revenus"
+      }
     },
     {
       "id": "driving",
@@ -280,7 +354,10 @@
         "permis de conduire",
         "permis"
       ],
-      "text": "Whether you can drive in France with a foreign licence, and for how long, depends on the country that issued it and on your situation. Licences from outside Europe can sometimes be exchanged for a French one, through the ANTS website.",
+      "text": {
+        "en": "Whether you can drive in France with a foreign licence, and for how long, depends on the country that issued it and on your situation. Licences from outside Europe can sometimes be exchanged for a French one, through the ANTS website.",
+        "fr": "Pouvoir conduire en France avec un permis étranger, et pendant combien de temps, dépend du pays qui l'a délivré et de votre situation. Les permis obtenus hors d'Europe peuvent parfois être échangés contre un permis français, sur le site de l'ANTS."
+      },
       "terms": [
         "permis-de-conduire"
       ],
@@ -292,7 +369,11 @@
       "checkedOn": "2026-12-06",
       "services": [
         "ants-permis"
-      ]
+      ],
+      "task": {
+        "en": "Check what your driving licence allows",
+        "fr": "Faire le point sur votre permis de conduire"
+      }
     },
     {
       "id": "school",
@@ -312,13 +393,20 @@
         "école",
         "inscription scolaire"
       ],
-      "text": "To enrol a child in a public primary school, you first register with the town hall (mairie), which tells you which school; then the school confirms the enrolment.",
+      "text": {
+        "en": "To enrol a child in a public primary school, you first register with the town hall (mairie), which tells you which school; then the school confirms the enrolment.",
+        "fr": "Pour inscrire un enfant dans une école primaire publique, vous l'inscrivez d'abord à la mairie, qui vous indique l'école ; puis l'école confirme l'inscription."
+      },
       "terms": [],
       "facts": [],
       "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1865",
       "sourceLabel": "service-public.gouv.fr",
       "checkedOn": "2026-12-06",
-      "placeCat": "mairie"
+      "placeCat": "mairie",
+      "task": {
+        "en": "Enrol your child at school",
+        "fr": "Inscrire votre enfant à l'école"
+      }
     },
     {
       "id": "moving",
@@ -336,9 +424,15 @@
         "i am moving",
         "demenagement",
         "déménagement",
-        "nouvelle adresse"
+        "nouvelle adresse",
+        "demenage",
+        "je demenage",
+        "demenager"
       ],
-      "text": "When you move, tell each body that pays you or writes to you: the CAF, the Assurance Maladie, the tax office, France Travail and your bank. Your residence permit carries your address too: update it on the ANEF website.",
+      "text": {
+        "en": "When you move, tell each body that pays you or writes to you: the CAF, the Assurance Maladie, the tax office, France Travail and your bank. Your residence permit carries your address too: update it on the ANEF website.",
+        "fr": "Quand vous déménagez, prévenez chaque organisme qui vous verse de l'argent ou vous écrit : la CAF, l'Assurance Maladie, les impôts, France Travail et votre banque. Votre titre de séjour porte aussi votre adresse : mettez-la à jour sur le site de l'ANEF."
+      },
       "terms": [],
       "facts": [],
       "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14128",
@@ -346,7 +440,11 @@
       "checkedOn": "2026-12-06",
       "services": [
         "anef"
-      ]
+      ],
+      "task": {
+        "en": "Update your address everywhere",
+        "fr": "Mettre à jour votre adresse partout"
+      }
     },
     {
       "id": "visa-vs-permit",
@@ -366,7 +464,10 @@
         "carte de sejour",
         "carte de séjour"
       ],
-      "text": "A long-stay visa lets you enter France. Some long-stay visas (the VLS-TS) also count as your first residence permit once you validate them online. A residence permit (titre de séjour or carte de séjour) is issued in France and renewed there, mostly online through ANEF.",
+      "text": {
+        "en": "A long-stay visa lets you enter France. Some long-stay visas (the VLS-TS) also count as your first residence permit once you validate them online. A residence permit (titre de séjour or carte de séjour) is issued in France and renewed there, mostly online through ANEF.",
+        "fr": "Un visa long séjour vous permet d'entrer en France. Certains visas long séjour (le VLS-TS) valent aussi premier titre de séjour une fois validés en ligne. Un titre de séjour (ou carte de séjour) est délivré et renouvelé en France, le plus souvent en ligne sur l'ANEF."
+      },
       "terms": [],
       "facts": [],
       "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F15924",
@@ -394,7 +495,10 @@
         "renouvellement",
         "renouveler"
       ],
-      "text": "Ask for the renewal before your current permit ends: for most permits the request is made online on ANEF. Your plan shows a date only where an official source gives one. If your permit has already ended, talk to a person (France Services or an association) before you do anything else.",
+      "text": {
+        "en": "Ask for the renewal before your current permit ends: for most permits the request is made online on ANEF. Your plan shows a date only where an official source gives one. If your permit has already ended, talk to a person (France Services or an association) before you do anything else.",
+        "fr": "Demandez le renouvellement avant la fin de votre titre actuel : pour la plupart des titres, la demande se fait en ligne sur l'ANEF. Votre plan n'affiche une date que si une source officielle en donne une. Si votre titre a déjà pris fin, parlez à une personne (France Services ou une association) avant toute autre démarche."
+      },
       "terms": [],
       "facts": [],
       "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F15924",
@@ -404,7 +508,11 @@
       "services": [
         "anef",
         "france-services"
-      ]
+      ],
+      "task": {
+        "en": "Prepare your permit renewal",
+        "fr": "Préparer le renouvellement de votre titre"
+      }
     },
     {
       "id": "help-in-person",
@@ -420,9 +528,15 @@
         "france services",
         "online procedure",
         "i need help",
-        "talk to someone"
+        "talk to someone",
+        "aide en personne",
+        "aider en personne",
+        "quelqu un pour m aider"
       ],
-      "text": "France Services desks help with online procedures for several administrations, in person, in towns across France. Associations such as La Cimade help foreigners with their rights.",
+      "text": {
+        "en": "France Services desks help with online procedures for several administrations, in person, in towns across France. Associations such as La Cimade help foreigners with their rights.",
+        "fr": "Les espaces France Services aident en personne pour les démarches en ligne de plusieurs administrations, dans des villes partout en France. Des associations comme La Cimade aident les personnes étrangères dans leurs droits."
+      },
       "terms": [],
       "facts": [],
       "sourceUrl": "https://www.france-services.gouv.fr/",
@@ -432,6 +546,835 @@
       "services": [
         "france-services",
         "la-cimade"
+      ]
+    },
+    {
+      "id": "gp-specialist",
+      "category": "health",
+      "title": {
+        "en": "Doctor or specialist?",
+        "fr": "Généraliste ou spécialiste ?"
+      },
+      "keys": [
+        "specialist",
+        "specialists",
+        "general practitioner",
+        "gp",
+        "generaliste",
+        "specialiste",
+        "medecin generaliste",
+        "parcours de soins",
+        "referral",
+        "see a specialist"
+      ],
+      "text": {
+        "en": "A general practitioner (médecin généraliste) treats most everyday health problems and is usually your médecin traitant. A specialist (spécialiste) works on one area, such as the skin or the heart. Normally your médecin traitant sees you first and refers you to a specialist; a few specialists can be seen directly, and the official page says which. Cachet cannot say which doctor you need for a symptom: ask a doctor or a pharmacist.",
+        "fr": "Un médecin généraliste soigne la plupart des problèmes de santé courants et est en général votre médecin traitant. Un spécialiste s'occupe d'un domaine, comme la peau ou le cœur. Normalement, votre médecin traitant vous voit d'abord et vous oriente vers un spécialiste ; quelques spécialistes peuvent être consultés directement, et la page officielle dit lesquels. Cachet ne peut pas dire quel médecin consulter pour un symptôme : demandez à un médecin ou à un pharmacien."
+      },
+      "terms": [
+        "medecin-traitant",
+        "ordonnance"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F163",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "services": [
+        "annuaire-sante"
+      ]
+    },
+    {
+      "id": "housing-search",
+      "category": "housing",
+      "title": {
+        "en": "Finding a home",
+        "fr": "Trouver un logement"
+      },
+      "keys": [
+        "accommodation",
+        "find accommodation",
+        "looking for accommodation",
+        "housing",
+        "find a flat",
+        "find an apartment",
+        "flat",
+        "apartment",
+        "logement",
+        "trouver un logement",
+        "appartement",
+        "colocation",
+        "flatshare",
+        "hlm",
+        "social housing",
+        "logement social",
+        "somewhere to live"
+      ],
+      "text": {
+        "en": "Homes are rented from private landlords, through agencies, in shared flats (colocation) or as social housing (HLM), which you ask for with one single request. Students can also ask for a room in a CROUS residence. The ADIL, a neutral housing information service, answers questions about leases, rents and your rights; in the Lille area it is the ADIL du Nord et du Pas-de-Calais. Be wary of anyone who asks for money before you have visited the home.",
+        "fr": "On loue un logement auprès de propriétaires privés, d'agences, en colocation ou en logement social (HLM), que l'on demande par une demande unique. Les étudiants peuvent aussi demander une chambre en résidence CROUS. L'ADIL, un service d'information neutre sur le logement, répond aux questions sur les baux, les loyers et vos droits ; dans la région de Lille, c'est l'ADIL du Nord et du Pas-de-Calais. Méfiez-vous de quiconque demande de l'argent avant que vous ayez visité le logement."
+      },
+      "terms": [
+        "bail",
+        "caution",
+        "garant",
+        "crous"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.anil.org/adil-59-62/le-parcours-locatif/",
+      "sourceLabel": "anil.org",
+      "checkedOn": "2026-12-06",
+      "services": [
+        "adil-59-62"
+      ],
+      "task": {
+        "en": "Look for a home",
+        "fr": "Chercher un logement"
+      }
+    },
+    {
+      "id": "guarantor-visale",
+      "category": "housing",
+      "title": {
+        "en": "Guarantor and Visale",
+        "fr": "Garant et Visale"
+      },
+      "keys": [
+        "guarantor",
+        "garant",
+        "visale",
+        "caution solidaire",
+        "personne garante",
+        "need a guarantor",
+        "no guarantor"
+      ],
+      "text": {
+        "en": "Many landlords ask for a guarantor (garant): a person who agrees to pay the rent if you do not. If you have no one in France, Visale, run by Action Logement, can act as your guarantor at no cost if you are eligible. You ask for it online on visale.fr before you sign the lease, then give the landlord the document it issues. Who can get it depends on your age, your situation and the rent: the official page sets the conditions.",
+        "fr": "Beaucoup de propriétaires demandent un garant : une personne qui s'engage à payer le loyer si vous ne le payez pas. Si vous n'avez personne en France, Visale, d'Action Logement, peut se porter garant sans frais si vous remplissez les conditions. Vous le demandez en ligne sur visale.fr avant de signer le bail, puis vous donnez au propriétaire le document délivré. Les conditions dépendent de votre âge, de votre situation et du loyer : la page officielle les fixe."
+      },
+      "terms": [
+        "garant",
+        "visale",
+        "caution"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33453",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "services": [],
+      "task": {
+        "en": "Ask for Visale before signing a lease",
+        "fr": "Demander Visale avant de signer un bail"
+      }
+    },
+    {
+      "id": "landlord-docs",
+      "category": "housing",
+      "title": {
+        "en": "Documents a landlord can ask for",
+        "fr": "Documents que le propriétaire peut demander"
+      },
+      "keys": [
+        "landlord documents",
+        "documents landlord",
+        "documents do landlords",
+        "documents for renting",
+        "documents to rent",
+        "rental file",
+        "dossier de location",
+        "dossier locataire",
+        "rental application",
+        "landlord ask for",
+        "documents does a landlord",
+        "proprietaire peut il demander",
+        "documents un proprietaire",
+        "documents proprietaire"
+      ],
+      "text": {
+        "en": "A law sets the list of documents a private landlord may ask from a tenant and from a guarantor: proof of identity, of your current home, of your work or studies, and of your income. A landlord may not ask for documents outside that list, such as a bank statement; the official page gives the full list of what is allowed and what is not.",
+        "fr": "Un texte fixe la liste des documents qu'un propriétaire privé peut demander au locataire et au garant : justificatifs d'identité, de domicile actuel, d'activité professionnelle ou d'études, et de ressources. Le propriétaire ne peut pas demander de documents hors de cette liste, comme un relevé de compte bancaire ; la page officielle donne la liste complète de ce qui est permis et de ce qui ne l'est pas."
+      },
+      "terms": [
+        "justificatif-de-domicile",
+        "quittance-de-loyer",
+        "fiche-de-paie",
+        "garant"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1169",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "services": [],
+      "task": {
+        "en": "Prepare your rental file",
+        "fr": "Préparer votre dossier de location"
+      }
+    },
+    {
+      "id": "lease-check",
+      "category": "housing",
+      "title": {
+        "en": "Before you sign a lease",
+        "fr": "Avant de signer un bail"
+      },
+      "keys": [
+        "rental contract",
+        "lease",
+        "sign a lease",
+        "signing a lease",
+        "before signing",
+        "bail",
+        "contrat de location",
+        "etat des lieux",
+        "inventory of fixtures",
+        "move in inspection",
+        "tenancy agreement"
+      ],
+      "text": {
+        "en": "Read the whole lease (bail) before you sign: the rent and charges, how long it lasts, the deposit and the notice you must give to leave. When you get the keys, you and the landlord fill in the état des lieux together, a written record of the state of each room; read it carefully, because it is compared with the one done when you leave. The official pages say what a lease must contain.",
+        "fr": "Lisez tout le bail avant de signer : le loyer et les charges, la durée, le dépôt et le préavis à donner pour partir. À la remise des clés, vous faites l'état des lieux avec le propriétaire, un document écrit qui décrit l'état de chaque pièce ; relisez-le avec soin, car il sera comparé à celui fait à votre départ. Les pages officielles disent ce qu'un bail doit contenir."
+      },
+      "terms": [
+        "bail",
+        "etat-des-lieux",
+        "charges-locatives",
+        "preavis"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F920",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "services": [],
+      "task": {
+        "en": "Read the lease before signing",
+        "fr": "Relire le bail avant de signer"
+      }
+    },
+    {
+      "id": "energy-bill",
+      "category": "everyday",
+      "title": {
+        "en": "Electricity, gas and other bills",
+        "fr": "Électricité, gaz et autres factures"
+      },
+      "keys": [
+        "electricity bill",
+        "electricity",
+        "gas bill",
+        "energy bill",
+        "utility bills",
+        "utility bill",
+        "utilities",
+        "facture d electricite",
+        "facture electricite",
+        "facture de gaz",
+        "linky",
+        "meter reading",
+        "releve de compteur",
+        "water bill"
+      ],
+      "text": {
+        "en": "An electricity or gas bill has a fixed part, the subscription, and a part that depends on what you use, worked out from your meter readings; taxes are added on top. Some bills use an estimate: you can send your own meter reading to be billed on what you really used. The site of the national energy ombudsman, an independent public body, explains each line of a bill and how to compare offers.",
+        "fr": "Une facture d'électricité ou de gaz a une part fixe, l'abonnement, et une part qui dépend de votre consommation, calculée à partir des relevés du compteur ; des taxes s'y ajoutent. Certaines factures reposent sur une estimation : vous pouvez envoyer votre propre relevé pour être facturé sur votre vraie consommation. Le site du médiateur national de l'énergie, une autorité publique indépendante, explique chaque ligne d'une facture et comment comparer les offres."
+      },
+      "terms": [
+        "facture"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.energie-info.fr/fiche_pratique/les-differents-elements-de-ma-facture/",
+      "sourceLabel": "energie-info.fr",
+      "checkedOn": "2026-12-06",
+      "services": []
+    },
+    {
+      "id": "cards",
+      "category": "money",
+      "title": {
+        "en": "Bank cards",
+        "fr": "Cartes bancaires"
+      },
+      "keys": [
+        "debit card",
+        "credit card",
+        "bank card",
+        "carte bancaire",
+        "carte de credit",
+        "carte de debit",
+        "deferred debit",
+        "debit differe",
+        "card payment"
+      ],
+      "text": {
+        "en": "With a debit card, payments leave your account straight away (immediate debit) or once a month (deferred debit). A credit card can also let you pay later with a loan, which has a cost. Some firms, such as car rental companies, ask for a credit card. Never give your card code or its security code to anyone who asks by phone, message or email.",
+        "fr": "Avec une carte de débit, les paiements sont débités tout de suite (débit immédiat) ou une fois par mois (débit différé). Une carte de crédit peut aussi permettre de payer plus tard avec un crédit, qui a un coût. Certaines entreprises, comme les loueurs de voitures, demandent une carte de crédit. Ne donnez jamais le code de votre carte ni son cryptogramme à quelqu'un qui le demande par téléphone, message ou e-mail."
+      },
+      "terms": [
+        "carte-bancaire"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.mesquestionsdargent.fr/comptes-moyens-de-paiement/carte-bancaire",
+      "sourceLabel": "mesquestionsdargent.fr",
+      "checkedOn": "2026-12-06",
+      "services": []
+    },
+    {
+      "id": "bank-fees",
+      "category": "money",
+      "title": {
+        "en": "Bank fees, overdraft and transfers",
+        "fr": "Frais bancaires, découvert et virements"
+      },
+      "keys": [
+        "bank fees",
+        "banking fees",
+        "frais bancaires",
+        "overdraft",
+        "bank overdraft",
+        "decouvert",
+        "transfer money",
+        "international transfer",
+        "send money abroad",
+        "money transfer",
+        "transfer money internationally",
+        "virement",
+        "virement international"
+      ],
+      "text": {
+        "en": "Banks charge for some services and for incidents, such as a payment refused because the account is empty. An overdraft (découvert) is a loan, even when the bank allows it, so it costs money. A transfer is made with the receiver's IBAN: check it carefully, because the bank follows the IBAN even if a character is wrong. For a transfer abroad, compare the fees and the exchange rate before you send. The Banque de France's site explains each kind of fee.",
+        "fr": "Les banques facturent certains services et les incidents, comme un paiement refusé faute d'argent sur le compte. Un découvert est un crédit, même autorisé : il coûte de l'argent. Un virement se fait avec l'IBAN du bénéficiaire : vérifiez-le bien, car la banque suit l'IBAN même si un caractère est faux. Pour un virement vers l'étranger, comparez les frais et le taux de change avant d'envoyer. Le site de la Banque de France explique chaque type de frais."
+      },
+      "terms": [
+        "rib"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.mesquestionsdargent.fr/comptes-moyens-de-paiement/frais-bancaires",
+      "sourceLabel": "mesquestionsdargent.fr",
+      "checkedOn": "2026-12-06",
+      "services": []
+    },
+    {
+      "id": "contracts",
+      "category": "work",
+      "title": {
+        "en": "CDI and CDD",
+        "fr": "CDI et CDD"
+      },
+      "keys": [
+        "cdi",
+        "cdd",
+        "employment contract",
+        "work contract",
+        "contrat de travail",
+        "permanent contract",
+        "fixed term contract",
+        "temporary contract",
+        "my contract"
+      ],
+      "text": {
+        "en": "A CDI (contrat à durée indéterminée) is a contract with no end date: it is the normal way to hire in France. A CDD (contrat à durée déterminée) has an end date and may only be used for a specific, temporary task; it must be in writing and give its reason. Both can be full-time or part-time. Whether you may work, and for how many hours, also depends on your residence permit.",
+        "fr": "Le CDI (contrat à durée indéterminée) n'a pas de date de fin : c'est la forme normale d'embauche en France. Le CDD (contrat à durée déterminée) a une date de fin et ne peut servir que pour une tâche précise et temporaire ; il doit être écrit et indiquer son motif. Les deux peuvent être à temps plein ou à temps partiel. Le droit de travailler, et pour combien d'heures, dépend aussi de votre titre de séjour."
+      },
+      "terms": [
+        "cdi",
+        "cdd",
+        "contrat-de-travail",
+        "autorisation-de-travail"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1906",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "services": []
+    },
+    {
+      "id": "payslip",
+      "category": "work",
+      "title": {
+        "en": "Your payslip",
+        "fr": "Votre bulletin de paie"
+      },
+      "keys": [
+        "payslip",
+        "pay slip",
+        "fiche de paie",
+        "bulletin de paie",
+        "bulletin de salaire",
+        "salary slip",
+        "gross salary",
+        "net salary",
+        "salaire brut",
+        "salaire net",
+        "explain my payslip"
+      ],
+      "text": {
+        "en": "A payslip (bulletin de paie or fiche de paie) shows your gross pay, the social contributions taken from it, the net pay you receive, the net pay before income tax and the tax withheld at source, your hours and your paid leave. It also names your collective agreement (convention collective). Keep your payslips: they prove your income and your rights. If an amount looks wrong, ask your employer first.",
+        "fr": "Le bulletin de paie (ou fiche de paie) indique votre salaire brut, les cotisations sociales prélevées, le net que vous recevez, le net avant impôt et l'impôt prélevé à la source, vos heures et vos congés payés. Il mentionne aussi votre convention collective. Gardez vos bulletins : ils prouvent vos revenus et vos droits. Si un montant vous semble faux, demandez d'abord à votre employeur."
+      },
+      "terms": [
+        "fiche-de-paie"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F559",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "services": []
+    },
+    {
+      "id": "work-rights",
+      "category": "work",
+      "title": {
+        "en": "Your rights at work",
+        "fr": "Vos droits au travail"
+      },
+      "keys": [
+        "employment rights",
+        "rights at work",
+        "work rights",
+        "workers rights",
+        "rights as an employee",
+        "droits du salarie",
+        "labour law",
+        "labor law",
+        "code du travail",
+        "basic employment rights"
+      ],
+      "text": {
+        "en": "Employees in France have rights set by the Code du travail and by the collective agreement of their sector: at least the minimum wage, limits on working hours, paid leave, and protection against discrimination. The Code du travail numérique, the Ministry of Labour's site, answers questions for your sector. For a dispute, the labour inspectorate or a trade union can advise you.",
+        "fr": "Les salariés en France ont des droits fixés par le Code du travail et par la convention collective de leur secteur : au moins le salaire minimum, des limites au temps de travail, des congés payés et une protection contre les discriminations. Le Code du travail numérique, le site du ministère du Travail, répond aux questions pour votre secteur. En cas de litige, l'inspection du travail ou un syndicat peut vous conseiller."
+      },
+      "terms": [
+        "contrat-de-travail"
+      ],
+      "facts": [],
+      "sourceUrl": "https://code.travail.gouv.fr/",
+      "sourceLabel": "code.travail.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "services": []
+    },
+    {
+      "id": "job-interview",
+      "category": "work",
+      "title": {
+        "en": "Job interviews",
+        "fr": "Entretiens d'embauche"
+      },
+      "keys": [
+        "job interview",
+        "interview",
+        "entretien d embauche",
+        "entretien de recrutement",
+        "prepare for an interview",
+        "french job interview"
+      ],
+      "text": {
+        "en": "Before a job interview, find out about the company and prepare short, concrete examples of what you have done. Practise presenting yourself in a few minutes, and prepare questions to ask, such as the next steps of the recruitment. France Travail's site has advice, and its advisers can help you prepare.",
+        "fr": "Avant un entretien d'embauche, renseignez-vous sur l'entreprise et préparez des exemples courts et concrets de ce que vous avez fait. Entraînez-vous à vous présenter en quelques minutes et préparez des questions à poser, comme les prochaines étapes du recrutement. Le site de France Travail donne des conseils, et ses conseillers peuvent vous aider à vous préparer."
+      },
+      "terms": [],
+      "facts": [],
+      "sourceUrl": "https://www.francetravail.fr/candidat/vos-recherches/preparer-votre-candidature/entretien/entretien-embauche-pose-question.html",
+      "sourceLabel": "francetravail.fr",
+      "checkedOn": "2026-12-06",
+      "services": [
+        "france-travail"
+      ]
+    },
+    {
+      "id": "alternance",
+      "category": "education",
+      "title": {
+        "en": "Alternance (work and study)",
+        "fr": "L'alternance"
+      },
+      "keys": [
+        "alternance",
+        "apprenticeship",
+        "apprentissage",
+        "work study",
+        "contrat de professionnalisation",
+        "contrat d apprentissage",
+        "alternant"
+      ],
+      "text": {
+        "en": "Alternance mixes study at a school with paid work in a company, under an employment contract: an apprenticeship contract (contrat d'apprentissage) or a professionalisation contract (contrat de professionnalisation). You need both a place on a course and an employer. For a foreign student, working in alternance also depends on your residence permit: look at it before you sign.",
+        "fr": "L'alternance associe des études dans un établissement et un travail payé en entreprise, avec un contrat de travail : un contrat d'apprentissage ou un contrat de professionnalisation. Il faut à la fois une place en formation et un employeur. Pour un étudiant étranger, travailler en alternance dépend aussi de votre titre de séjour : regardez-le avant de signer."
+      },
+      "terms": [
+        "contrat-de-travail",
+        "autorisation-de-travail"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F39004",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "services": [],
+      "task": {
+        "en": "Look for an alternance",
+        "fr": "Chercher une alternance"
+      }
+    },
+    {
+      "id": "internship",
+      "category": "education",
+      "title": {
+        "en": "Internships",
+        "fr": "Les stages"
+      },
+      "keys": [
+        "internship",
+        "internships",
+        "find an internship",
+        "stage",
+        "stagiaire",
+        "internship agreement",
+        "convention de stage",
+        "traineeship"
+      ],
+      "text": {
+        "en": "An internship (stage) is part of a course of study: it needs an internship agreement (convention de stage) signed by you, your school and the host organisation. An intern is not an employee, but beyond a certain length the host must pay a minimum allowance (gratification): the official page gives the rules. To find one, start with your school's careers service, job sites and your network.",
+        "fr": "Un stage fait partie d'un cursus : il faut une convention de stage signée par vous, votre établissement et l'organisme d'accueil. Un stagiaire n'est pas un salarié, mais au-delà d'une certaine durée l'organisme doit verser une gratification minimale : la page officielle en donne les règles. Pour en trouver un, commencez par le service des stages de votre établissement, les sites d'offres et votre réseau."
+      },
+      "terms": [
+        "convention-de-stage"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16734",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "services": [],
+      "task": {
+        "en": "Find an internship",
+        "fr": "Trouver un stage"
+      }
+    },
+    {
+      "id": "university",
+      "category": "education",
+      "title": {
+        "en": "French universities and degrees",
+        "fr": "Universités et diplômes en France"
+      },
+      "keys": [
+        "university",
+        "universities",
+        "french university system",
+        "higher education",
+        "universite",
+        "licence degree",
+        "licence universitaire",
+        "master",
+        "masters",
+        "master s degree",
+        "doctorate",
+        "doctorat",
+        "lmd",
+        "ects",
+        "bachelor",
+        "grande ecole"
+      ],
+      "text": {
+        "en": "French higher education follows the LMD system: licence (a bachelor's degree), master and doctorat, counted in ECTS credits that are recognised across Europe. Universities, grandes écoles and specialised schools each set their own admission rules. Campus France, the public agency for international students, explains the degrees and how to apply.",
+        "fr": "L'enseignement supérieur français suit le système LMD : licence, master et doctorat, comptés en crédits ECTS reconnus en Europe. Universités, grandes écoles et écoles spécialisées fixent chacune leurs règles d'admission. Campus France, l'agence publique pour les étudiants internationaux, explique les diplômes et comment candidater."
+      },
+      "terms": [
+        "diplome",
+        "inscription"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.campusfrance.org/en/French-degrees-LMD-equivalences",
+      "sourceLabel": "campusfrance.org",
+      "checkedOn": "2026-12-06",
+      "services": []
+    },
+    {
+      "id": "crous",
+      "category": "education",
+      "title": {
+        "en": "CROUS and student services",
+        "fr": "Le CROUS et les services aux étudiants"
+      },
+      "keys": [
+        "crous",
+        "student services",
+        "student residence",
+        "student restaurant",
+        "resto u",
+        "student grant",
+        "scholarship",
+        "student housing",
+        "dossier social etudiant",
+        "bourse etudiante"
+      ],
+      "text": {
+        "en": "The CROUS are the public student-life bodies: they run student residences and restaurants, and pay grants based on social criteria. Grants and rooms are asked for through the Dossier social étudiant on messervices.etudiant.gouv.fr. Your university also has services for health, disability and international students.",
+        "fr": "Les CROUS sont les organismes publics de la vie étudiante : ils gèrent les résidences et les restaurants universitaires, et versent les bourses sur critères sociaux. Bourse et logement se demandent avec le Dossier social étudiant sur messervices.etudiant.gouv.fr. Votre université a aussi des services de santé, de handicap et pour les étudiants internationaux."
+      },
+      "terms": [
+        "crous",
+        "bourse-sur-criteres-sociaux",
+        "dossier-social-etudiant"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.etudiant.gouv.fr/fr/crous",
+      "sourceLabel": "etudiant.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "placeCat": "crous",
+      "services": [
+        "cvec"
+      ],
+      "task": {
+        "en": "Make your CROUS request",
+        "fr": "Faire votre demande au CROUS"
+      }
+    },
+    {
+      "id": "public-transport",
+      "category": "transport",
+      "title": {
+        "en": "Public transport",
+        "fr": "Transports en commun"
+      },
+      "keys": [
+        "public transport",
+        "transport",
+        "metro",
+        "tram",
+        "bus",
+        "ilevia",
+        "pass pass",
+        "transport subscription",
+        "travel card",
+        "abonnement",
+        "transports en commun",
+        "navigo"
+      ],
+      "text": {
+        "en": "In the Lille metropole, the metro, trams and buses are run by ilévia. A personal Pass Pass card holds your subscription, and most subscriptions also cover TER trains between stations of the metropole. Reduced fares exist for young people and for some incomes, with conditions; you can subscribe online, by post or at an ilévia agency. Outside the Lille area, ask your town's transport network.",
+        "fr": "Dans la métropole lilloise, le métro, le tram et les bus sont gérés par ilévia. Une carte Pass Pass personnelle porte votre abonnement, et la plupart des abonnements couvrent aussi les TER entre les gares de la métropole. Des tarifs réduits existent pour les jeunes et selon les revenus, sous conditions ; vous pouvez vous abonner en ligne, par courrier ou en agence ilévia. Hors de la métropole lilloise, renseignez-vous auprès du réseau de votre ville."
+      },
+      "terms": [
+        "pass-pass",
+        "ter"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.ilevia.fr/cms/institutionnel/les-offres-4-25-ans",
+      "sourceLabel": "ilevia.fr",
+      "checkedOn": "2026-12-06",
+      "services": [],
+      "task": {
+        "en": "Get a transport subscription",
+        "fr": "Prendre un abonnement de transport"
+      }
+    },
+    {
+      "id": "recycling",
+      "category": "everyday",
+      "title": {
+        "en": "Rubbish and recycling",
+        "fr": "Déchets et tri"
+      },
+      "keys": [
+        "recycling",
+        "recycle",
+        "sorting waste",
+        "rubbish",
+        "waste",
+        "garbage",
+        "trash",
+        "bins",
+        "bin",
+        "tri",
+        "dechets",
+        "poubelle",
+        "yellow bin",
+        "bac jaune"
+      ],
+      "text": {
+        "en": "In the Lille metropole, all packaging and paper go in the yellow bin or bag, emptied but not washed; glass goes to a glass bank, never in the yellow bin. Other household waste goes in the grey bin, and some towns have a brown bin for food waste. Collection days depend on your street: the metropole's site gives them. Elsewhere, your town hall has the rules.",
+        "fr": "Dans la métropole lilloise, tous les emballages et papiers vont dans le bac ou sac jaune, vidés mais pas lavés ; le verre va au point d'apport volontaire, jamais dans le bac jaune. Les autres ordures vont dans le bac gris, et certaines communes ont un bac marron pour les déchets alimentaires. Les jours de collecte dépendent de votre rue : le site de la métropole les donne. Ailleurs, votre mairie a les règles."
+      },
+      "terms": [],
+      "facts": [],
+      "sourceUrl": "https://www.lillemetropole.fr/trier-mes-dechets",
+      "sourceLabel": "lillemetropole.fr",
+      "checkedOn": "2026-12-06",
+      "placeCat": "mairie",
+      "services": []
+    },
+    {
+      "id": "tax-notice",
+      "category": "tax",
+      "title": {
+        "en": "Your tax notice",
+        "fr": "Votre avis d'impôt"
+      },
+      "keys": [
+        "avis d imposition",
+        "avis d impot",
+        "tax notice",
+        "tax assessment",
+        "notice of assessment",
+        "tax bill",
+        "letter from the tax office"
+      ],
+      "text": {
+        "en": "The avis d'impôt (or avis d'imposition) is the document the tax office sends after you declare your income. It shows the income declared, your reference tax income and the tax due, if any; you get one even when you pay no tax. Landlords, banks and the CAF often ask for it, so keep it. It is in your space on impots.gouv.fr. For any other letter from the tax office, use the Letter Scanner.",
+        "fr": "L'avis d'impôt (ou avis d'imposition) est le document que l'administration fiscale envoie après votre déclaration de revenus. Il indique les revenus déclarés, votre revenu fiscal de référence et l'impôt à payer, s'il y en a ; vous en recevez un même sans impôt à payer. Propriétaires, banques et CAF le demandent souvent : gardez-le. Il se trouve dans votre espace sur impots.gouv.fr. Pour tout autre courrier des impôts, utilisez le lecteur de courrier."
+      },
+      "terms": [
+        "avis-d-imposition",
+        "numero-fiscal"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F99",
+      "sourceLabel": "service-public.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "placeCat": "sip",
+      "services": [
+        "impots"
+      ]
+    },
+    {
+      "id": "benefits",
+      "category": "money",
+      "title": {
+        "en": "Benefits you could ask for",
+        "fr": "Les aides à demander"
+      },
+      "keys": [
+        "benefits",
+        "social benefits",
+        "aides",
+        "aides sociales",
+        "what benefits",
+        "which benefits",
+        "financial help",
+        "allowance",
+        "allocations",
+        "prime d activite",
+        "rsa",
+        "family benefits",
+        "allocations familiales"
+      ],
+      "text": {
+        "en": "Benefits in France come from several bodies: the CAF (housing aid, family benefits, prime d'activité), the Assurance Maladie, France Travail and your town's social centre (CCAS). The official simulator on mesdroitssociaux.gouv.fr gives an estimate of what you could ask for; it is not a decision. Each body decides under its own rules, and some benefits depend on your residence permit and on how long you have lived in France.",
+        "fr": "Les aides en France viennent de plusieurs organismes : la CAF (aide au logement, prestations familiales, prime d'activité), l'Assurance Maladie, France Travail et le centre communal d'action sociale (CCAS). Le simulateur officiel de mesdroitssociaux.gouv.fr donne une estimation de ce que vous pourriez demander ; ce n'est pas une décision. Chaque organisme décide selon ses règles, et certaines aides dépendent de votre titre de séjour et de la durée de votre résidence en France."
+      },
+      "terms": [
+        "caf",
+        "prime-d-activite",
+        "ccas"
+      ],
+      "facts": [],
+      "sourceUrl": "https://www.mesdroitssociaux.gouv.fr/simulateurs",
+      "sourceLabel": "mesdroitssociaux.gouv.fr",
+      "checkedOn": "2026-12-06",
+      "placeCat": "caf",
+      "services": [
+        "caf"
+      ],
+      "task": {
+        "en": "Estimate the benefits you could ask for",
+        "fr": "Estimer les aides que vous pourriez demander"
+      }
+    },
+    {
+      "id": "first-steps",
+      "category": "admin",
+      "title": {
+        "en": "Your first steps in France",
+        "fr": "Vos premières démarches en France"
+      },
+      "keys": [
+        "just arrived",
+        "first steps",
+        "arrived in france",
+        "newcomer",
+        "new in france",
+        "what should i do first",
+        "do first",
+        "settling in",
+        "premieres demarches",
+        "je viens d arriver",
+        "par quoi commencer",
+        "que faire en arrivant",
+        "premieres etapes",
+        "arrivee en france"
+      ],
+      "text": {
+        "en": "In the first weeks, most newcomers sort out their right to stay (for example by validating a long-stay visa), open a bank account, register for health cover and find a home; students also pay the CVEC. The order and the dates depend on your situation: Cachet's plan sets them for you, with an official source for each step.",
+        "fr": "Dans les premières semaines, la plupart des personnes qui arrivent règlent leur droit au séjour (par exemple en validant un visa long séjour), ouvrent un compte bancaire, s'inscrivent à l'Assurance Maladie et cherchent un logement ; les étudiants paient aussi la CVEC. L'ordre et les dates dépendent de votre situation : le plan de Cachet les fixe pour vous, avec une source officielle pour chaque étape."
+      },
+      "terms": [
+        "vls-ts",
+        "rib",
+        "cvec"
+      ],
+      "facts": [],
+      "services": []
+    },
+    {
+      "id": "french-admin",
+      "category": "admin",
+      "title": {
+        "en": "How French administration works",
+        "fr": "Comment fonctionne l'administration"
+      },
+      "keys": [
+        "french administration",
+        "administration",
+        "bureaucracy",
+        "administrative system",
+        "understand french administration",
+        "who does what",
+        "which office"
+      ],
+      "text": {
+        "en": "French administration is split between bodies that each handle one area: the préfecture for residence permits, the CAF for family and housing aid, the Assurance Maladie (CPAM) for health, France Travail for work, the tax office for taxes, and the town hall (mairie) for civil matters and schools. Most procedures are online, often with a FranceConnect login; France Services desks help in person.",
+        "fr": "L'administration française est partagée entre des organismes qui gèrent chacun un domaine : la préfecture pour les titres de séjour, la CAF pour les aides familiales et au logement, l'Assurance Maladie (CPAM) pour la santé, France Travail pour l'emploi, les impôts pour la fiscalité et la mairie pour l'état civil et les écoles. La plupart des démarches se font en ligne, souvent avec FranceConnect ; les espaces France Services aident en personne."
+      },
+      "terms": [
+        "prefecture",
+        "caf",
+        "cpam",
+        "mairie",
+        "franceconnect"
+      ],
+      "facts": [],
+      "placeCat": "france_services",
+      "services": [
+        "france-services"
+      ]
+    },
+    {
+      "id": "family-steps",
+      "category": "family",
+      "title": {
+        "en": "Steps for a family",
+        "fr": "Démarches pour une famille"
+      },
+      "keys": [
+        "my family",
+        "our family",
+        "family steps",
+        "relocating with family",
+        "moving with my family",
+        "with my children",
+        "en famille",
+        "ma famille"
+      ],
+      "text": {
+        "en": "For a family, the usual first steps are health cover for each person, school for the children through the town hall, and family benefits from the CAF. Each adult's residence permit is a separate procedure. Cachet's family plan lists the steps for your situation, in order.",
+        "fr": "Pour une famille, les premières démarches sont en général la couverture santé de chaque personne, l'école des enfants par la mairie et les prestations familiales de la CAF. Le titre de séjour de chaque adulte est une démarche à part. Le plan famille de Cachet liste les étapes pour votre situation, dans l'ordre."
+      },
+      "terms": [
+        "caf",
+        "mairie",
+        "livret-de-famille"
+      ],
+      "facts": [],
+      "placeCat": "caf",
+      "services": [
+        "caf"
       ]
     }
   ]
