@@ -55,10 +55,10 @@ export default function MePage() {
           )}
           {p.arrivalDate && row(p.arrival === "before" ? "Arriving" : "Arrived", formatDate(p.arrivalDate))}
           {p.permitExpiry && row("Permit ends", formatDate(p.permitExpiry))}
-          {row("City", p.region === "lille" ? "Lille" : "Elsewhere in France")}
+          {row("City", p.city ?? (p.region === "lille" ? "Lille" : "Elsewhere in France"))}
         </dl>
         <div id="journey" className="mt-4 flex flex-wrap gap-2">
-          {(["student-arrival", "student-to-work"] as JourneyId[]).map((j) => (
+          {(Object.keys(journeys) as JourneyId[]).filter((j) => journeys[j].depth !== "stub").map((j) => (
             <button
               key={j}
               type="button"

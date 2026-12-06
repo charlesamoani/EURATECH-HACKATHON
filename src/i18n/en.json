@@ -40,9 +40,9 @@
   "onb.q2.protection": "Seeking protection",
   "onb.q2.protection.d": "Asylum or refugee status",
   "onb.q2.work": "Work",
-  "onb.q2.work.d": "A job that is not after French studies",
+  "onb.q2.work.d": "A job as an employee",
   "onb.q2.family": "Family",
-  "onb.q2.family.d": "Joining family in France",
+  "onb.q2.family.d": "Joining family, or living in France with my family",
   "onb.q3": "Which country are you from?",
   "onb.q3.search": "Search for your country",
   "onb.q3.pack": "We have a Words guide for {country}.",
@@ -506,5 +506,11 @@
   "cat.family": "families",
   "cat.entrepreneur": "entrepreneurs",
   "cat.refugee": "refugees",
-  "cat.all": "everyone on this procedure"
+  "cat.all": "everyone on this procedure",
+  "onb.q2.business": "Start a business",
+  "onb.q2.business.d": "Self-employed, company founder or liberal profession",
+  "onb.permit.vlsts_other": "Long-stay visa (VLS-TS) for work, family or business",
+  "onb.skip": "Skip this question",
+  "onb.q5.city": "Your city or postcode (optional)",
+  "onb.q5.city.hint": "Used on this device to find offices near you. Not sent anywhere unless you search the map."
 }

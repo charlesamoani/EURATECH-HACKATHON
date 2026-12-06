@@ -21,7 +21,7 @@ import { Pictogram } from "@/components/Pictogram";
 import { useToday } from "@/store/hooks";
 import { Mascot } from "@/components/game/Mascot";
 
-type Choice = "study" | "work_after" | "short" | "protection" | "work" | "family";
+type Choice = "study" | "work_after" | "short" | "protection" | "work" | "family" | "business";
 type Where = "before" | "recent" | "longer";
 type Draft = {
   language: Language;
@@ -32,6 +32,7 @@ type Draft = {
   permitNow?: PermitNow;
   permitExpiry?: string;
   region?: "lille" | "other";
+  city?: string;
   uiMode?: UiMode;
   largeText: boolean;
   readAloud: boolean;
@@ -45,8 +46,10 @@ const JOURNEY: Record<Choice, JourneyId> = {
   protection: "refugee-first-steps",
   work: "worker",
   family: "family",
+  business: "founder",
 };
-const CHOICE_ICON = { study: "school", work_after: "laptop", short: "plane", protection: "shield", work: "building", family: "people" } as const;
+const STUDY_CHOICES: Choice[] = ["study", "work_after"];
+const CHOICE_ICON = { study: "school", work_after: "laptop", short: "plane", protection: "shield", work: "building", family: "people", business: "euro" } as const;
 
 function OptionCard({
   selected,
@@ -167,7 +170,10 @@ export default function StartPage() {
   }, [query, draft.language]);
 
   const needsPermit = draft.where !== undefined && draft.where !== "before" && !isRefugee;
-  const permitOptions: PermitNow[] = eu ? ["not_applicable", "not_sure"] : ["vlsts_student", "residence_permit", "short_stay_visa", "none_or_expired", "not_sure"];
+  const isStudy = !!draft.choice && STUDY_CHOICES.includes(draft.choice);
+  const permitOptions: PermitNow[] = eu
+    ? ["not_applicable", "not_sure"]
+    : [isStudy ? "vlsts_student" : "vlsts_other", "residence_permit", "short_stay_visa", "none_or_expired", "not_sure"];
 
   const canNext = [
     true,
@@ -178,12 +184,18 @@ export default function StartPage() {
     !!draft.uiMode,
   ][step];
 
+  /** Questions after the journey can be skipped: the plan then shows no dates that depend on them. */
+  const canSkip = step >= 2;
+  function skip() {
+    if (step === 2) set({ nationality: undefined });
+    if (step === 3) set({ where: undefined, arrivalDate: undefined, permitNow: undefined, permitExpiry: undefined });
+    if (step === 4) set({ region: undefined, city: undefined });
+    if (step === 5) set({ uiMode: undefined });
+    if (step < 5) setStep(step + 1);
+    else finish();
+  }
+
   function next() {
-    if (step === 1 && (draft.choice === "work" || draft.choice === "family")) {
-      localStorage.removeItem(KEY);
-      router.push(`/not-covered?j=${JOURNEY[draft.choice]}`);
-      return;
-    }
     if (step === 3 && draft.permitNow === "none_or_expired") {
       // Safe exit: store nothing.
       localStorage.removeItem(KEY);
@@ -197,13 +209,15 @@ export default function StartPage() {
   function finish() {
     const p: Profile = {
       journey: JOURNEY[draft.choice ?? "study"],
-      nationality: draft.nationality ?? "GH",
+      // "ZZ" is the standard code for "unknown region": no country comparison is shown.
+      nationality: draft.nationality ?? "ZZ",
       euEeaCh: eu,
       arrival: draft.where === "before" ? "before" : "arrived",
       arrivalDate: draft.arrivalDate,
-      permitNow: isRefugee ? "not_applicable" : draft.where === "before" ? (eu ? "not_applicable" : "vlsts_student") : draft.permitNow ?? "not_sure",
+      permitNow: isRefugee ? "not_applicable" : draft.where === "before" ? (eu ? "not_applicable" : isStudy ? "vlsts_student" : "vlsts_other") : draft.permitNow ?? "not_sure",
       permitExpiry: draft.permitExpiry || undefined,
-      region: draft.region ?? "lille",
+      region: draft.region ?? "other",
+      city: draft.city?.trim() || undefined,
       uiMode: draft.uiMode ?? "standard",
       largeText: draft.largeText,
       readAloud: draft.readAloud,
@@ -301,7 +315,7 @@ export default function StartPage() {
           )}
 
           {step === 1 &&
-            (["study", "work_after", "short", "protection", "work", "family"] as Choice[]).map((c, i) => (
+            (["study", "work_after", "work", "family", "business", "short", "protection"] as Choice[]).map((c, i) => (
               <OptionCard
                 key={c}
                 index={i}
@@ -409,7 +423,7 @@ export default function StartPage() {
                       </div>
                     </fieldset>
                   )}
-                  {needsPermit && (draft.permitNow === "vlsts_student" || draft.permitNow === "residence_permit") && (
+                  {needsPermit && (draft.permitNow === "vlsts_student" || draft.permitNow === "vlsts_other" || draft.permitNow === "residence_permit") && (
                     <label className="block">
                       <span className="font-semibold text-nuit">{t("onb.q4.expiry")}</span>
                       <input
@@ -429,6 +443,22 @@ export default function StartPage() {
             <>
               <OptionCard index={0} selected={draft.region === "lille"} onSelect={() => set({ region: "lille" })} title={t("onb.q5.lille")} desc={t("onb.q5.lille.d")} icon={<Pictogram name="bus" size={40} />} />
               <OptionCard index={1} selected={draft.region === "other"} onSelect={() => set({ region: "other" })} title={t("onb.q5.other")} desc={t("onb.q5.other.d")} icon={<Pictogram name="building" size={40} />} />
+              <div className="rounded-[var(--radius-card)] border border-brume bg-white p-4">
+                <label htmlFor="onb-city" className="font-semibold text-nuit">
+                  {t("onb.q5.city")}
+                </label>
+                <p id="onb-city-hint" className="mt-0.5 text-sm text-graphite">
+                  {t("onb.q5.city.hint")}
+                </p>
+                <input
+                  id="onb-city"
+                  aria-describedby="onb-city-hint"
+                  value={draft.city ?? ""}
+                  onChange={(e) => set({ city: e.target.value.slice(0, 80) })}
+                  autoComplete="address-level2"
+                  className="mt-2 h-12 w-full rounded-[var(--radius-btn)] border-2 border-brume px-3 text-nuit outline-none focus:border-encre"
+                />
+              </div>
             </>
           )}
 
@@ -477,6 +507,11 @@ export default function StartPage() {
               {t("onb.back")}
             </button>
             <span className="hidden text-sm text-none md:block">{canNext ? t("onb.hint.enter") : ""}</span>
+            {canSkip && (
+              <button type="button" onClick={skip} className="min-h-11 px-2 font-semibold text-encre underline-offset-2 hover:underline">
+                {t("onb.skip")}
+              </button>
+            )}
             <button
               type="button"
               disabled={!canNext}
@@ -554,7 +589,7 @@ function PlanCard({ draft, step, t }: { draft: Draft; step: number; t: (k: I18nK
       active: step === 2,
     },
     { label: t("onb.card.arrival"), value: draft.arrivalDate ? formatDate(draft.arrivalDate, locale) : undefined, active: step === 3 },
-    { label: t("onb.card.city"), value: draft.region ? t(draft.region === "lille" ? "onb.q5.lille" : "onb.q5.other") : undefined, active: step === 4 },
+    { label: t("onb.card.city"), value: draft.city?.trim() || (draft.region ? t(draft.region === "lille" ? "onb.q5.lille" : "onb.q5.other") : undefined), active: step === 4 },
     { label: t("onb.card.mode"), value: draft.uiMode ? t(`onb.q6.${draft.uiMode}` as I18nKey) : undefined, active: step === 5 },
   ];
   const stamps = [

@@ -512,5 +512,111 @@
     "checkedBy": "Article text read on Légifrance; not reviewed by a lawyer",
     "confidence": "official",
     "note": "Other rules may allow work for some receipts: read the mention printed on yours."
+  },
+  {
+    "id": "worker.vlsts.deadline",
+    "statement": "A long-stay visa marked \"salarié\" (VLS-TS) must be confirmed online within 3 months of arrival, with a tax to pay.",
+    "value": "3 months after arrival",
+    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F15898",
+    "sourceLabel": "service-public.gouv.fr F15898",
+    "sourceDate": "2026-05-01",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "research pass on service-public.gouv.fr, unreviewed",
+    "confidence": "official",
+    "note": "The page says it is being updated after decree 2026-1001; re-check when it is."
+  },
+  {
+    "id": "salarie.conditions",
+    "statement": "The employee card needs a work authorisation and, for a first stay in France, a long-stay visa (VLS-TS) marked \"salarié\".",
+    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F15898",
+    "sourceLabel": "service-public.gouv.fr F15898",
+    "sourceDate": "2026-05-01",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "research pass on service-public.gouv.fr, unreviewed",
+    "confidence": "official"
+  },
+  {
+    "id": "salarie.card.window",
+    "statement": "After a VLS-TS \"salarié\", ask your préfecture for the residence card at the latest 2 months before the visa ends.",
+    "value": "at the latest 2 months before the visa ends",
+    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F15898",
+    "sourceLabel": "service-public.gouv.fr F15898",
+    "sourceDate": "2026-05-01",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "research pass on service-public.gouv.fr, unreviewed",
+    "confidence": "official"
+  },
+  {
+    "id": "cir.who",
+    "statement": "People with a temporary or multi-year card usually sign the republican integration contract (CIR). It includes French and civic training. Some people are exempt, for example after at least one year of higher education in France.",
+    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17048",
+    "sourceLabel": "service-public.gouv.fr F17048",
+    "sourceDate": "2026-06-26",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "research pass on service-public.gouv.fr, unreviewed",
+    "confidence": "official"
+  },
+  {
+    "id": "family.vlsts.validate",
+    "statement": "A spouse who joins through family reunification must confirm the long-stay visa online as soon as they enter France, and pay the tax.",
+    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F11166",
+    "sourceLabel": "service-public.gouv.fr F11166",
+    "sourceDate": "2026-12-01",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "research pass on service-public.gouv.fr, unreviewed",
+    "confidence": "official"
+  },
+  {
+    "id": "family.reunification.stay",
+    "statement": "To bring your spouse or children through family reunification, you must have lived in France for at least 18 months with a valid permit.",
+    "value": "18 months",
+    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F11166",
+    "sourceLabel": "service-public.gouv.fr F11166",
+    "sourceDate": "2026-12-01",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "research pass on service-public.gouv.fr, unreviewed",
+    "confidence": "official"
+  },
+  {
+    "id": "vpf.window",
+    "statement": "Ask to renew a \"vie privée et familiale\" card online between 4 months and 2 months before your document ends.",
+    "value": "4 to 2 months before it ends",
+    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2209",
+    "sourceLabel": "service-public.gouv.fr F2209",
+    "sourceDate": "2026-11-06",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "research pass on service-public.gouv.fr, unreviewed",
+    "confidence": "official"
+  },
+  {
+    "id": "entrepreneur.conditions",
+    "statement": "The \"entrepreneur/profession libérale\" card is for a commercial, craft, industrial or liberal activity. The activity must be economically viable, give you enough to live on, and match your qualifications or experience.",
+    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35795",
+    "sourceLabel": "service-public.gouv.fr F35795",
+    "sourceDate": "2026-12-01",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "research pass on service-public.gouv.fr, unreviewed",
+    "confidence": "official"
+  },
+  {
+    "id": "entrepreneur.register",
+    "statement": "The business must be registered with the single business formalities desk (guichet unique).",
+    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35795",
+    "sourceLabel": "service-public.gouv.fr F35795",
+    "sourceDate": "2026-12-01",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "research pass on service-public.gouv.fr, unreviewed",
+    "confidence": "official"
+  },
+  {
+    "id": "entrepreneur.renewal.window",
+    "statement": "Ask to renew the \"entrepreneur/profession libérale\" card at your préfecture in the 2 months before it ends.",
+    "value": "in the 2 months before it ends",
+    "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35795",
+    "sourceLabel": "service-public.gouv.fr F35795",
+    "sourceDate": "2026-12-01",
+    "checkedOn": "2026-12-06",
+    "checkedBy": "research pass on service-public.gouv.fr, unreviewed",
+    "confidence": "official"
   }
 ]

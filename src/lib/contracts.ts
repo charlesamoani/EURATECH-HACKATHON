@@ -21,6 +21,7 @@ export const JourneyId = z.enum([
   "refugee-first-steps",
   "worker",
   "family",
+  "founder",
 ]);
 export type JourneyId = z.infer<typeof JourneyId>;
 
@@ -32,6 +33,8 @@ export type Arrival = z.infer<typeof Arrival>;
 
 export const PermitNow = z.enum([
   "vlsts_student",
+  /** A long-stay visa that is not for study: work, family or business. */
+  "vlsts_other",
   "residence_permit",
   "short_stay_visa",
   "none_or_expired",
@@ -49,6 +52,8 @@ export const Profile = z.object({
   permitNow: PermitNow,
   permitExpiry: ISODate.optional(),
   region: z.enum(["lille", "other"]),
+  /** Optional, typed by the person. Used for the map and to say which préfecture; never sent anywhere. */
+  city: z.string().max(80).optional(),
   uiMode: UiMode,
   largeText: z.boolean(),
   readAloud: z.boolean(),

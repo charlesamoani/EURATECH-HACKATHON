@@ -50,7 +50,10 @@
       "en": "Your application is handled by the prefecture of the Nord department."
     },
     "steps": [
-      "w05-switch"
+      "w05-switch",
+      "k05-card",
+      "e03-register",
+      "e06-renew"
     ]
   },
   {
@@ -98,7 +101,11 @@
       "s01-papers",
       "s15-renew",
       "w05-switch",
-      "l01-principle"
+      "l01-principle",
+      "k05-card",
+      "f06-renew",
+      "e02-conditions",
+      "e06-renew"
     ]
   },
   {
@@ -121,7 +128,10 @@
       "visa long séjour"
     ],
     "steps": [
-      "s06-vlsts"
+      "s06-vlsts",
+      "k01-vlsts",
+      "f01-vlsts",
+      "e01-vlsts"
     ]
   },
   {
@@ -143,7 +153,11 @@
       "s06-vlsts",
       "s15-renew",
       "w03-apply",
-      "w05-switch"
+      "w05-switch",
+      "k01-vlsts",
+      "f01-vlsts",
+      "f06-renew",
+      "e01-vlsts"
     ]
   },
   {
@@ -161,7 +175,11 @@
     },
     "steps": [
       "s11-ofii",
-      "r05-ada"
+      "r05-ada",
+      "k04-cir",
+      "f04-cir",
+      "f07-reunion",
+      "e05-cir"
     ]
   },
   {
@@ -200,7 +218,13 @@
     "steps": [
       "s07-bank",
       "s08-ameli",
-      "s10b-housing-aid"
+      "s10b-housing-aid",
+      "k02-bank",
+      "k03-ameli",
+      "f02-bank",
+      "f03-ameli",
+      "f05-caf",
+      "e04-bank"
     ]
   },
   {
@@ -269,7 +293,8 @@
     },
     "steps": [
       "s10-housing-aid",
-      "s10b-housing-aid"
+      "s10b-housing-aid",
+      "f05-caf"
     ]
   },
   {
@@ -288,7 +313,8 @@
     },
     "steps": [
       "s10-housing-aid",
-      "s10b-housing-aid"
+      "s10b-housing-aid",
+      "f05-caf"
     ]
   },
   {
@@ -333,7 +359,9 @@
       "s03t-translate",
       "s05-phone",
       "s07-bank",
-      "s08-ameli"
+      "s08-ameli",
+      "k03-ameli",
+      "f03-ameli"
     ]
   },
   {
@@ -352,7 +380,9 @@
       "en": "Show your Carte Vitale at each doctor's visit."
     },
     "steps": [
-      "s08-ameli"
+      "s08-ameli",
+      "k03-ameli",
+      "f03-ameli"
     ],
     "related": [
       "ameli"
@@ -377,7 +407,9 @@
       "numéro de sécurité sociale"
     ],
     "steps": [
-      "s08-ameli"
+      "s08-ameli",
+      "k03-ameli",
+      "f03-ameli"
     ]
   },
   {
@@ -396,7 +428,10 @@
       "fr": "Votre immatriculation à la sécurité sociale est en cours.",
       "en": "Your registration with social security is in progress."
     },
-    "steps": []
+    "steps": [
+      "k03-ameli",
+      "f03-ameli"
+    ]
   },
   {
     "id": "attestation",
@@ -457,7 +492,10 @@
     },
     "steps": [
       "s06-vlsts",
-      "w03-apply"
+      "w03-apply",
+      "k01-vlsts",
+      "f01-vlsts",
+      "e01-vlsts"
     ]
   },
   {
@@ -621,7 +659,10 @@
       "en": "Request to use your right to a bank account, sent to the Banque de France."
     },
     "steps": [
-      "s07-bank"
+      "s07-bank",
+      "k02-bank",
+      "f02-bank",
+      "e04-bank"
     ]
   },
   {
@@ -723,7 +764,9 @@
       "impots.gouv.fr"
     ],
     "steps": [
-      "s13-tax"
+      "s13-tax",
+      "k06-tax",
+      "e07-tax"
     ]
   },
   {
@@ -990,7 +1033,10 @@
       "fr": "Votre déclaration de revenus est à faire en ligne.",
       "en": "Your income tax return must be filed online."
     },
-    "steps": []
+    "steps": [
+      "k06-tax",
+      "e07-tax"
+    ]
   },
   {
     "id": "taxe-d-habitation",
@@ -1023,7 +1069,10 @@
       "fr": "Votre numéro fiscal figure en haut de votre avis d'imposition.",
       "en": "Your tax number is at the top of your tax notice."
     },
-    "steps": []
+    "steps": [
+      "k06-tax",
+      "e07-tax"
+    ]
   },
   {
     "id": "franceconnect",
@@ -1071,7 +1120,9 @@
       "fr": "Déclarez votre chiffre d'affaires à l'URSSAF.",
       "en": "Declare your turnover to URSSAF."
     },
-    "steps": []
+    "steps": [
+      "e03-register"
+    ]
   },
   {
     "id": "contrat-de-travail",
@@ -1161,7 +1212,9 @@
       "fr": "L'employeur dépose la demande d'autorisation de travail en ligne.",
       "en": "The employer files the work permission request online."
     },
-    "steps": []
+    "steps": [
+      "k05-card"
+    ]
   },
   {
     "id": "changement-de-statut",
@@ -1260,7 +1313,11 @@
       "fr": "Demande de renouvellement de titre de séjour.",
       "en": "Application to renew a residence permit."
     },
-    "steps": []
+    "steps": [
+      "k05-card",
+      "f06-renew",
+      "e06-renew"
+    ]
   },
   {
     "id": "numero-etranger",
@@ -1298,7 +1355,11 @@
     "forms": [
       "CIR"
     ],
-    "steps": []
+    "steps": [
+      "k04-cir",
+      "f04-cir",
+      "e05-cir"
+    ]
   },
   {
     "id": "rendez-vous",

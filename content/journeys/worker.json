@@ -1,6 +1,358 @@
 {
   "id": "worker",
-  "title": { "guided": "Not covered yet", "standard": "Not covered yet", "expert": "Stub" },
-  "depth": "stub",
-  "steps": []
+  "title": {
+    "guided": "Working in France",
+    "standard": "Working in France as an employee",
+    "expert": "Employee (salarié)"
+  },
+  "depth": "D1",
+  "banner": "First outline from official pages, not yet reviewed by a person. Check each official page before you act.",
+  "steps": [
+    {
+      "id": "k01-vlsts",
+      "journey": "worker",
+      "phase": "first_week",
+      "icon": "stamp",
+      "title": {
+        "guided": "Confirm your visa online (VLS-TS)",
+        "standard": "Confirm your long-stay visa online (VLS-TS)",
+        "expert": "Validate VLS-TS (ANEF)"
+      },
+      "why": {
+        "guided": "Your visa works as a permit only after this. Do it early.",
+        "standard": "Your long-stay visa counts as a residence permit only once you confirm it online and pay the tax. The deadline is {{fact:worker.vlsts.deadline}}."
+      },
+      "how": {
+        "guided": [
+          "Open the ANEF site",
+          "Type your visa number",
+          "Pay the tax"
+        ],
+        "standard": [
+          "Open the ANEF website and choose to confirm a long-stay visa",
+          "Enter your visa number, arrival date and address",
+          "Pay the tax online and download the confirmation"
+        ]
+      },
+      "where": {
+        "label": "ANEF website",
+        "url": "https://administration-etrangers-en-france.interieur.gouv.fr",
+        "kind": "online"
+      },
+      "bring": [
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "Visa number",
+          "docType": "vlsts_visa"
+        },
+        {
+          "label": "Arrival date"
+        },
+        {
+          "label": "Bank card for the tax"
+        }
+      ],
+      "due": {
+        "from": "arrivalDate",
+        "offsetMonths": 3,
+        "hard": true
+      },
+      "appliesIf": {
+        "field": "permitNow",
+        "in": [
+          "vlsts_other",
+          "not_sure"
+        ]
+      },
+      "facts": [
+        "worker.vlsts.deadline",
+        "vlsts.platform"
+      ],
+      "packId": "vlsts_validation",
+      "words": [
+        "vls-ts",
+        "anef",
+        "timbre-fiscal"
+      ],
+      "minutes": 20
+    },
+    {
+      "id": "k02-bank",
+      "journey": "worker",
+      "phase": "first_week",
+      "icon": "bank",
+      "title": {
+        "guided": "Open a French bank account",
+        "standard": "Open a French bank account",
+        "expert": "Bank account + RIB"
+      },
+      "why": {
+        "guided": "Salary, rent and health refunds need a French account.",
+        "standard": "Salary, rent and health insurance refunds need a French account and its RIB. If a bank says no, you still have a right to an account."
+      },
+      "how": {
+        "guided": [
+          "Book a meeting with a bank",
+          "Bring your papers",
+          "Ask for your RIB"
+        ],
+        "standard": [
+          "Book an appointment with a bank or open an account online",
+          "Bring the documents listed below; your bank may ask for more",
+          "If refused, ask for a refusal letter and contact Banque de France"
+        ]
+      },
+      "where": {
+        "label": "A bank of your choice",
+        "kind": "in_person"
+      },
+      "bring": [
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "Visa or residence card"
+        },
+        {
+          "label": "Proof of address",
+          "docType": "proof_of_address"
+        },
+        {
+          "label": "Work contract"
+        }
+      ],
+      "facts": [
+        "bank.open",
+        "bank.droit-au-compte"
+      ],
+      "words": [
+        "rib",
+        "droit-au-compte"
+      ],
+      "minutes": 60
+    },
+    {
+      "id": "k03-ameli",
+      "journey": "worker",
+      "phase": "first_month",
+      "icon": "heart-health",
+      "title": {
+        "guided": "Join French health insurance (Ameli)",
+        "standard": "Register with French health insurance (Ameli)",
+        "expert": "Ameli affiliation"
+      },
+      "why": {
+        "guided": "It pays back part of your health costs.",
+        "standard": "French health insurance refunds part of your health costs and leads to your Carte Vitale. Ameli's site explains how to join for your situation."
+      },
+      "how": {
+        "guided": [
+          "Open the Ameli site",
+          "Follow the steps for new arrivals",
+          "Ask for your Carte Vitale"
+        ],
+        "standard": [
+          "Open ameli.fr and find the steps for people who come to live or work in France",
+          "Send the documents it asks for",
+          "Once you have your number, open an ameli account and ask for the Carte Vitale"
+        ]
+      },
+      "where": {
+        "label": "ameli.fr",
+        "url": "https://www.ameli.fr",
+        "kind": "online"
+      },
+      "bring": [
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "Visa or residence card"
+        },
+        {
+          "label": "Birth certificate"
+        },
+        {
+          "label": "RIB"
+        }
+      ],
+      "facts": [],
+      "words": [
+        "ameli",
+        "carte-vitale",
+        "nir",
+        "securite-sociale"
+      ],
+      "minutes": 30
+    },
+    {
+      "id": "k04-cir",
+      "journey": "worker",
+      "phase": "first_month",
+      "icon": "people",
+      "title": {
+        "guided": "Sign the integration contract (OFII)",
+        "standard": "Sign the republican integration contract with OFII (CIR)",
+        "expert": "CIR (OFII)"
+      },
+      "why": {
+        "guided": "Most people with a first work or family card sign it. It comes with French and civic lessons.",
+        "standard": "{{fact:cir.who}} OFII organises it."
+      },
+      "how": {
+        "guided": [
+          "Wait for OFII's message",
+          "Go to the meeting",
+          "Keep the signed paper"
+        ],
+        "standard": [
+          "Follow the instructions OFII gives you after your visa is confirmed",
+          "Go to the appointment and sign the contract",
+          "Keep the signed contract with your residence papers"
+        ]
+      },
+      "where": {
+        "label": "OFII",
+        "url": "https://www.ofii.fr",
+        "kind": "in_person"
+      },
+      "bring": [
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "Visa or residence card"
+        }
+      ],
+      "facts": [
+        "cir.who",
+        "vlsts.ofii"
+      ],
+      "words": [
+        "ofii",
+        "contrat-d-integration-republicaine"
+      ],
+      "minutes": 180
+    },
+    {
+      "id": "k05-card",
+      "journey": "worker",
+      "phase": "settling_in",
+      "icon": "id-card",
+      "title": {
+        "guided": "Ask for your employee card",
+        "standard": "Ask for your employee residence card before your visa ends",
+        "expert": "Carte de séjour salarié"
+      },
+      "why": {
+        "guided": "Your visa has an end date. Ask for the card before it.",
+        "standard": "{{fact:salarie.conditions}} Ask {{fact:salarie.card.window}}."
+      },
+      "how": {
+        "guided": [
+          "Read the official page",
+          "Get your papers ready",
+          "Send your request"
+        ],
+        "standard": [
+          "Read the official page for your situation, including what changed recently",
+          "Ask your employer for the work documents you need",
+          "Send the request to your préfecture and keep the receipt"
+        ]
+      },
+      "where": {
+        "label": "service-public.gouv.fr",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F15898",
+        "kind": "online"
+      },
+      "bring": [
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "Visa or residence card",
+          "docType": "residence_permit"
+        },
+        {
+          "label": "Work contract"
+        },
+        {
+          "label": "Proof of address",
+          "docType": "proof_of_address"
+        }
+      ],
+      "due": {
+        "from": "permitExpiry",
+        "offsetMonths": -2,
+        "hard": true
+      },
+      "facts": [
+        "salarie.conditions",
+        "salarie.card.window"
+      ],
+      "words": [
+        "titre-de-sejour",
+        "autorisation-de-travail",
+        "renouvellement"
+      ],
+      "minutes": 60
+    },
+    {
+      "id": "k06-tax",
+      "journey": "worker",
+      "phase": "settling_in",
+      "icon": "euro",
+      "title": {
+        "guided": "Check if you file a tax return",
+        "standard": "Check whether you need to file a first tax return",
+        "expert": "First income tax return"
+      },
+      "why": {
+        "guided": "Most people living in France declare their income once a year.",
+        "standard": "{{fact:tax.first-return}} The tax website explains how to start."
+      },
+      "how": {
+        "guided": [
+          "Open impots.gouv.fr",
+          "Read the page for a first return",
+          "Keep your tax number"
+        ],
+        "standard": [
+          "Open impots.gouv.fr and read the page for a first return",
+          "Follow the steps for your situation",
+          "Keep your tax number (numéro fiscal) safe"
+        ]
+      },
+      "where": {
+        "label": "impots.gouv.fr",
+        "url": "https://www.impots.gouv.fr",
+        "kind": "online"
+      },
+      "bring": [
+        {
+          "label": "Payslips or income proof"
+        },
+        {
+          "label": "Proof of address",
+          "docType": "proof_of_address"
+        }
+      ],
+      "facts": [
+        "tax.first-return"
+      ],
+      "words": [
+        "declaration-de-revenus",
+        "numero-fiscal",
+        "impots"
+      ],
+      "infoOnly": true
+    }
+  ]
 }

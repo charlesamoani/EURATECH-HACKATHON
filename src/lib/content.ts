@@ -45,6 +45,7 @@ import shortToLong from "@content/journeys/short-to-long.json";
 import refugee from "@content/journeys/refugee-first-steps.json";
 import worker from "@content/journeys/worker.json";
 import family from "@content/journeys/family.json";
+import founder from "@content/journeys/founder.json";
 import renewalPack from "@content/packs/student_permit_renewal_lille.json";
 import vlstsPack from "@content/packs/vlsts_validation.json";
 import messagesEn from "@content/messages/en.json";
@@ -109,7 +110,7 @@ export const countryPacks: Record<string, CountryPack> = Object.fromEntries(
   }),
 );
 export const journeys: Record<JourneyId, Journey> = Object.fromEntries(
-  [studentArrival, studentToWork, shortToLong, refugee, worker, family].map((j) => {
+  [studentArrival, studentToWork, shortToLong, refugee, worker, family, founder].map((j) => {
     const parsed = Journey.parse(j);
     return [parsed.id, parsed];
   }),

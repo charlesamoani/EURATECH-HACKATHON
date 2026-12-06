@@ -1,0 +1,386 @@
+{
+  "id": "founder",
+  "title": {
+    "guided": "Starting a business in France",
+    "standard": "Starting a business in France",
+    "expert": "Entrepreneur / profession libérale"
+  },
+  "depth": "D1",
+  "banner": "First outline from official pages, not yet reviewed by a person. Check each official page before you act.",
+  "steps": [
+    {
+      "id": "e01-vlsts",
+      "journey": "founder",
+      "phase": "first_week",
+      "icon": "stamp",
+      "title": {
+        "guided": "Confirm your visa online (VLS-TS)",
+        "standard": "Confirm your long-stay visa online (VLS-TS)",
+        "expert": "Validate VLS-TS (ANEF)"
+      },
+      "why": {
+        "guided": "Your visa works as a permit only after this. Do it early.",
+        "standard": "Your long-stay visa counts as a residence permit only once you confirm it online and pay the tax. It is done on the official ANEF website."
+      },
+      "how": {
+        "guided": [
+          "Open the ANEF site",
+          "Type your visa number",
+          "Pay the tax"
+        ],
+        "standard": [
+          "Open the ANEF website and choose to confirm a long-stay visa",
+          "Enter your visa number, arrival date and address",
+          "Pay the tax online and download the confirmation"
+        ]
+      },
+      "where": {
+        "label": "ANEF website",
+        "url": "https://administration-etrangers-en-france.interieur.gouv.fr",
+        "kind": "online"
+      },
+      "bring": [
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "Visa number",
+          "docType": "vlsts_visa"
+        },
+        {
+          "label": "Arrival date"
+        },
+        {
+          "label": "Bank card for the tax"
+        }
+      ],
+      "appliesIf": {
+        "field": "permitNow",
+        "in": [
+          "vlsts_other",
+          "not_sure"
+        ]
+      },
+      "facts": [
+        "vlsts.platform",
+        "vlsts.platform"
+      ],
+      "packId": "vlsts_validation",
+      "words": [
+        "vls-ts",
+        "anef",
+        "timbre-fiscal"
+      ],
+      "minutes": 20
+    },
+    {
+      "id": "e02-conditions",
+      "journey": "founder",
+      "phase": "first_week",
+      "icon": "folder",
+      "title": {
+        "guided": "Check the entrepreneur card",
+        "standard": "Check the conditions of the entrepreneur card",
+        "expert": "Carte entrepreneur/profession libérale"
+      },
+      "why": {
+        "guided": "The card has conditions about your business.",
+        "standard": "{{fact:entrepreneur.conditions}}"
+      },
+      "how": {
+        "guided": [
+          "Read the official page",
+          "Check each condition",
+          "Plan your documents"
+        ],
+        "standard": [
+          "Read the official page for the card",
+          "Check each condition against your project",
+          "List the documents it asks for"
+        ]
+      },
+      "where": {
+        "label": "service-public.gouv.fr",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35795",
+        "kind": "online"
+      },
+      "bring": [
+        {
+          "label": "Business plan"
+        },
+        {
+          "label": "Proof of qualifications or experience"
+        }
+      ],
+      "facts": [
+        "entrepreneur.conditions"
+      ],
+      "words": [
+        "titre-de-sejour"
+      ],
+      "infoOnly": true
+    },
+    {
+      "id": "e03-register",
+      "journey": "founder",
+      "phase": "first_month",
+      "icon": "building",
+      "title": {
+        "guided": "Register your business",
+        "standard": "Register your business with the single desk",
+        "expert": "Guichet unique (INPI)"
+      },
+      "why": {
+        "guided": "Your business must be registered.",
+        "standard": "{{fact:entrepreneur.register}}"
+      },
+      "how": {
+        "guided": [
+          "Open the single desk site",
+          "Fill in the form",
+          "Keep the registration proof"
+        ],
+        "standard": [
+          "Open the single business formalities desk online",
+          "Declare your business and its activity",
+          "Keep the registration proof: the préfecture asks for it"
+        ]
+      },
+      "where": {
+        "label": "formalites.entreprises.gouv.fr",
+        "url": "https://formalites.entreprises.gouv.fr",
+        "kind": "online"
+      },
+      "bring": [
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "Proof of address",
+          "docType": "proof_of_address"
+        }
+      ],
+      "facts": [
+        "entrepreneur.register"
+      ],
+      "words": [
+        "urssaf"
+      ],
+      "minutes": 60
+    },
+    {
+      "id": "e04-bank",
+      "journey": "founder",
+      "phase": "first_week",
+      "icon": "bank",
+      "title": {
+        "guided": "Open a French bank account",
+        "standard": "Open a French bank account",
+        "expert": "Bank account + RIB"
+      },
+      "why": {
+        "guided": "Salary, rent and health refunds need a French account.",
+        "standard": "Salary, rent and health insurance refunds need a French account and its RIB. If a bank says no, you still have a right to an account."
+      },
+      "how": {
+        "guided": [
+          "Book a meeting with a bank",
+          "Bring your papers",
+          "Ask for your RIB"
+        ],
+        "standard": [
+          "Book an appointment with a bank or open an account online",
+          "Bring the documents listed below; your bank may ask for more",
+          "If refused, ask for a refusal letter and contact Banque de France"
+        ]
+      },
+      "where": {
+        "label": "A bank of your choice",
+        "kind": "in_person"
+      },
+      "bring": [
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "Visa or residence card"
+        },
+        {
+          "label": "Proof of address",
+          "docType": "proof_of_address"
+        }
+      ],
+      "facts": [
+        "bank.open",
+        "bank.droit-au-compte"
+      ],
+      "words": [
+        "rib",
+        "droit-au-compte"
+      ],
+      "minutes": 60
+    },
+    {
+      "id": "e05-cir",
+      "journey": "founder",
+      "phase": "first_month",
+      "icon": "people",
+      "title": {
+        "guided": "Sign the integration contract (OFII)",
+        "standard": "Sign the republican integration contract with OFII (CIR)",
+        "expert": "CIR (OFII)"
+      },
+      "why": {
+        "guided": "Most people with a first work or family card sign it. It comes with French and civic lessons.",
+        "standard": "{{fact:cir.who}} OFII organises it."
+      },
+      "how": {
+        "guided": [
+          "Wait for OFII's message",
+          "Go to the meeting",
+          "Keep the signed paper"
+        ],
+        "standard": [
+          "Follow the instructions OFII gives you after your visa is confirmed",
+          "Go to the appointment and sign the contract",
+          "Keep the signed contract with your residence papers"
+        ]
+      },
+      "where": {
+        "label": "OFII",
+        "url": "https://www.ofii.fr",
+        "kind": "in_person"
+      },
+      "bring": [
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "Visa or residence card"
+        }
+      ],
+      "facts": [
+        "cir.who",
+        "vlsts.ofii"
+      ],
+      "words": [
+        "ofii",
+        "contrat-d-integration-republicaine"
+      ],
+      "minutes": 180
+    },
+    {
+      "id": "e06-renew",
+      "journey": "founder",
+      "phase": "settling_in",
+      "icon": "id-card",
+      "title": {
+        "guided": "Renew your entrepreneur card",
+        "standard": "Renew your entrepreneur card",
+        "expert": "Renewal (préfecture)"
+      },
+      "why": {
+        "guided": "Your card has an end date. Ask in time.",
+        "standard": "Ask {{fact:entrepreneur.renewal.window}}."
+      },
+      "how": {
+        "guided": [
+          "Check your end date",
+          "Read your préfecture's page",
+          "Send your request"
+        ],
+        "standard": [
+          "Check the end date on your card",
+          "Read your préfecture's website for how to apply",
+          "Send the request with proof of your business activity"
+        ]
+      },
+      "where": {
+        "label": "service-public.gouv.fr",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35795",
+        "kind": "online"
+      },
+      "bring": [
+        {
+          "label": "Passport",
+          "docType": "passport"
+        },
+        {
+          "label": "Residence card",
+          "docType": "residence_permit"
+        },
+        {
+          "label": "Proof of business activity"
+        }
+      ],
+      "due": {
+        "from": "permitExpiry",
+        "offsetMonths": -2,
+        "windowEndMonths": 0,
+        "hard": true
+      },
+      "facts": [
+        "entrepreneur.renewal.window"
+      ],
+      "words": [
+        "titre-de-sejour",
+        "renouvellement"
+      ],
+      "minutes": 60
+    },
+    {
+      "id": "e07-tax",
+      "journey": "founder",
+      "phase": "settling_in",
+      "icon": "euro",
+      "title": {
+        "guided": "Check if you file a tax return",
+        "standard": "Check whether you need to file a first tax return",
+        "expert": "First income tax return"
+      },
+      "why": {
+        "guided": "Most people living in France declare their income once a year.",
+        "standard": "{{fact:tax.first-return}} The tax website explains how to start."
+      },
+      "how": {
+        "guided": [
+          "Open impots.gouv.fr",
+          "Read the page for a first return",
+          "Keep your tax number"
+        ],
+        "standard": [
+          "Open impots.gouv.fr and read the page for a first return",
+          "Follow the steps for your situation",
+          "Keep your tax number (numéro fiscal) safe"
+        ]
+      },
+      "where": {
+        "label": "impots.gouv.fr",
+        "url": "https://www.impots.gouv.fr",
+        "kind": "online"
+      },
+      "bring": [
+        {
+          "label": "Payslips or income proof"
+        },
+        {
+          "label": "Proof of address",
+          "docType": "proof_of_address"
+        }
+      ],
+      "facts": [
+        "tax.first-return"
+      ],
+      "words": [
+        "declaration-de-revenus",
+        "numero-fiscal",
+        "impots"
+      ],
+      "infoOnly": true
+    }
+  ]
+}

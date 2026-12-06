@@ -40,9 +40,9 @@
   "onb.q2.protection": "Demander une protection",
   "onb.q2.protection.d": "Asile ou statut de réfugié",
   "onb.q2.work": "Travail",
-  "onb.q2.work.d": "Un emploi hors études",
+  "onb.q2.work.d": "Un emploi salarié",
   "onb.q2.family": "Famille",
-  "onb.q2.family.d": "Rejoindre ma famille",
+  "onb.q2.family.d": "Rejoindre ma famille, ou vivre en France avec elle",
   "onb.q3": "De quel pays venez-vous ?",
   "onb.q3.search": "Cherchez votre pays",
   "onb.q3.pack": "Nous avons un guide des mots pour : {country}.",
@@ -506,5 +506,11 @@
   "cat.family": "familles",
   "cat.entrepreneur": "entrepreneurs",
   "cat.refugee": "réfugiés",
-  "cat.all": "toute personne concernée par cette démarche"
+  "cat.all": "toute personne concernée par cette démarche",
+  "onb.q2.business": "Créer une entreprise",
+  "onb.q2.business.d": "Indépendant, créateur d'entreprise ou profession libérale",
+  "onb.permit.vlsts_other": "Visa long séjour (VLS-TS) travail, famille ou entreprise",
+  "onb.skip": "Passer cette question",
+  "onb.q5.city": "Votre ville ou code postal (facultatif)",
+  "onb.q5.city.hint": "Utilisé sur cet appareil pour trouver les services proches. Rien n'est envoyé, sauf si vous cherchez sur la carte."
 }

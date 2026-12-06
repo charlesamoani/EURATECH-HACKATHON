@@ -12,6 +12,7 @@ const BY_JOURNEY: Record<JourneyId, UserCategory> = {
   "refugee-first-steps": "refugee",
   worker: "employee",
   family: "family",
+  founder: "entrepreneur",
 };
 
 export function categoryOf(journey: JourneyId | undefined): UserCategory {
