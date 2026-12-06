@@ -100,7 +100,7 @@ What the deployment sends: a Content Security Policy that allows only this site'
 
 ## Privacy
 
-No accounts, no analytics, no third-party scripts, no cookies. Everything you enter stays in `localStorage` on your device (key `cachet`), with export, import and erase on the Me page. The server database holds only request counters (keyed by a salted hash of the IP, deleted after two days) and, if someone uses Move to another device, a pointer to a backup their browser encrypted with their passphrase. The server never sees the passphrase. Backups expire after 30 days and can be deleted at once. Fonts are self-hosted at build time. Uploaded files are only sent to the AI service when a real upload is enabled and you consent; the server does not log request bodies.
+No accounts, no analytics, no third-party scripts, no cookies. Everything a person enters stays in `localStorage` on their device (key `cachet`), with export, import and erase on the Me page. The server database holds only: request counters (keyed by a salted hash of the IP, deleted after two days); pointers to backups the browser encrypted with a passphrase the server never sees (30 days); monthly visit counts per listing, only after the person agrees (none today, as no listing has a commercial link); and organisation enquiries sealed in the browser with the operator's public key (12 months). Fonts are self-hosted at build time. Gemini, IGN and the DILA directory are reached only through this site's server, only when the person asks (consent screens for Gemini; a Search press or a location permission for the map), and request bodies are not logged. `/legal/privacy` says the same in plain words and states that it is not a statement of legal conformity.
 
 ## Add content
 
@@ -207,6 +207,9 @@ Choices made where the brief left room. The simpler option was taken each time.
 - The `cpam` alias moved from Ameli to its own CPAM term.
 - Country packs now cover 38 countries (one file each in `content/equivalents`). Each new pack names the local town hall, the State's office, the birth record and the criminal record, and health insurance and tax where a national body is known; CAF is `none` with a note. Every line is `draft`, with no figures, an admin-levels table and open points, until a reviewer from that country checks it. Japan has no pack on purpose: it keeps the "no pack" path tested.
 - Real-upload flow (paid tier) is wired but not tested against live Gemini in this branch.
+- `npm audit --omit=dev` (2026-12-06) reports one advisory (ReDoS in `effect`, GHSA-7589-6fvf-x4pw) through `@prisma/config`, which the Prisma CLI uses to read `prisma.config.ts` at build and migrate time; it does not handle request data. The only offered fix is a downgrade to Prisma 6, so it was not applied. Update Prisma when a release ships a fixed `effect`.
+- The privacy page still shows `<CONTACT EMAIL>`: a real contact address is needed before launch.
+- The map tile limit (240 a minute per IP) is kept in memory per server instance.
 - French content translation of journey steps.
 - Country document rules need review by a person who knows each country's civil registry.
 - Playbook steps are drafts: an advisor should review them.

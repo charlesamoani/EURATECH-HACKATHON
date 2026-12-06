@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { _resetGuard, checkDaily, checkOrigin, checkRate, checkSize, checkTier, PER_MINUTE } from "@/lib/guard";
+import { _resetGuard, checkDaily, checkOrigin, checkRate, checkSize, checkTier, checkTileRate, PER_MINUTE } from "@/lib/guard";
 import { sampleManifest } from "@/lib/engine/cache";
 
 const h = (o: Record<string, string>) => new Headers(o);
@@ -44,5 +44,14 @@ describe("guard", () => {
     expect(checkTier(other, { AI_TIER: "free" }, true)?.code).toBe("SAMPLES_ONLY");
     expect(checkTier(other, { AI_TIER: "paid" }, false)?.code).toBe("SAMPLES_ONLY");
     expect(checkTier(other, { AI_TIER: "paid" }, true)).toBeNull();
+  });
+});
+
+describe("map tile limit", () => {
+  it("allows a burst of tiles, then stops one address for the rest of the minute only", () => {
+    for (let i = 0; i < 240; i++) expect(checkTileRate("9.9.9.9", 1000)).toBeNull();
+    expect(checkTileRate("9.9.9.9", 1000)?.status).toBe(429);
+    expect(checkTileRate("8.8.8.8", 1000)).toBeNull();
+    expect(checkTileRate("9.9.9.9", 62_000)).toBeNull();
   });
 });

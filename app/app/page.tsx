@@ -276,6 +276,15 @@ export default function TodayPage() {
           <ArrowRight size={18} className="text-encre transition-transform group-hover:translate-x-1" aria-hidden />
         </Link>
 
+        <Link href="/app/services" className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-brume bg-white p-5 hover:border-encre-clair">
+          <Pictogram name="people" size={44} />
+          <span className="flex-1">
+            <span className="block font-display text-lg font-bold text-nuit">{t("services.title")}</span>
+            <span className="text-sm text-graphite">{t("services.sub")}</span>
+          </span>
+          <ArrowRight size={18} className="text-encre transition-transform group-hover:translate-x-1" aria-hidden />
+        </Link>
+
         {profile.journey !== "refugee-first-steps" && (
           <section aria-labelledby="tools" className="grid gap-3">
             <h2 id="tools" className="sr-only">

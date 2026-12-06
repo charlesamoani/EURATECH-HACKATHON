@@ -18,6 +18,7 @@ let daily = { day: "", count: 0 };
 
 export function _resetGuard() {
   minuteHits.clear();
+  tileHits.clear();
   daily = { day: "", count: 0 };
 }
 
@@ -51,6 +52,18 @@ export function checkRate(ip: string, now = Date.now()): GuardError | null {
   if (hits.length >= PER_MINUTE) return { status: 429, code: "RATE_LIMITED", message: "Too many requests. Wait a minute and try again." };
   hits.push(now);
   minuteHits.set(ip, hits);
+  return null;
+}
+
+const tileHits = new Map<string, number[]>();
+
+/** A looser per-IP limit for map tiles: a map view needs a dozen at once, a scraper needs thousands. In memory, per instance. */
+export function checkTileRate(ip: string, now = Date.now(), limit = 240): GuardError | null {
+  const hits = (tileHits.get(ip) ?? []).filter((t) => now - t < 60_000);
+  if (hits.length >= limit) return { status: 429, code: "RATE_LIMITED", message: RATE_MSG };
+  hits.push(now);
+  tileHits.set(ip, hits);
+  if (tileHits.size > 5_000) for (const [k, v] of tileHits) if (!v.some((t) => now - t < 60_000)) tileHits.delete(k);
   return null;
 }
 

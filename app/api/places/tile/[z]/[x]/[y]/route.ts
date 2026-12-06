@@ -1,13 +1,14 @@
-import { checkOrigin, errorJson } from "@/lib/guard";
+import { checkOrigin, checkTileRate, errorJson } from "@/lib/guard";
 
 const WMTS = "https://data.geopf.fr/wmts";
 
 /**
  * Map tiles (Plan IGN) served through this site, so the page loads nothing from
- * another origin. Only the origin is checked: a map view needs a dozen tiles at once.
+ * another origin. The origin is checked and a loose per-IP limit applies: a map view needs a dozen tiles at once.
  */
 export async function GET(req: Request, ctx: RouteContext<"/api/places/tile/[z]/[x]/[y]">) {
-  const bad = checkOrigin(req.headers, process.env);
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
+  const bad = checkOrigin(req.headers, process.env) ?? checkTileRate(ip);
   if (bad) return errorJson(bad);
   const { z, x, y } = await ctx.params;
   const [zi, xi, yi] = [z, x, y].map((v) => Number(v));
