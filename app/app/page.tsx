@@ -267,10 +267,19 @@ export default function TodayPage() {
           </Link>
         </section>
 
+        <Link href="/app/map" className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-brume bg-white p-5 hover:border-encre-clair">
+          <Pictogram name="building" size={44} />
+          <span className="flex-1">
+            <span className="block font-display text-lg font-bold text-nuit">{t("map.title")}</span>
+            <span className="text-sm text-graphite">{t("map.sub")}</span>
+          </span>
+          <ArrowRight size={18} className="text-encre transition-transform group-hover:translate-x-1" aria-hidden />
+        </Link>
+
         {profile.journey !== "refugee-first-steps" && (
           <section aria-labelledby="tools" className="grid gap-3">
             <h2 id="tools" className="sr-only">
-              Tools
+              {t("today.tools")}
             </h2>
             <Link href="/app/check/student_permit_renewal_lille" className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-brume bg-white p-5 hover:border-encre-clair">
               <Pictogram name="folder" size={44} />

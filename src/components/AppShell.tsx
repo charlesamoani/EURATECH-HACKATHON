@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { CalendarCheck, Route, BookOpenText, UserRound, ScanSearch, Mail, MessageCircleQuestion } from "lucide-react";
+import { CalendarCheck, Route, BookOpenText, UserRound, ScanSearch, Mail, MessageCircleQuestion, MapPinned } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { useHydrated, useMode, useT } from "@/store/hooks";
 import { Logo } from "./Logo";
@@ -21,6 +21,7 @@ const NAV = [
 const EXTRA = [
   { href: "/app/check/student_permit_renewal_lille", key: "nav.check", Icon: ScanSearch, match: "/app/check" },
   { href: "/app/letter", key: "nav.letter", Icon: Mail, match: "/app/letter" },
+  { href: "/app/map", key: "nav.map", Icon: MapPinned, match: "/app/map" },
 ] as const;
 
 function ModeSwitcher() {
@@ -123,7 +124,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   )}
                 >
                   <Icon size={20} aria-hidden />
-                  {key === "nav.check" ? t("check.title") : t("letter.title")}
+                  {key === "nav.check" ? t("check.title") : key === "nav.letter" ? t("letter.title") : t("nav.map")}
                 </Link>
               ))}
             </>

@@ -133,7 +133,6 @@ Choices made where the brief left room. The simpler option was taken each time.
 - Country flags are shown as two-letter code badges, not emoji, for consistent rendering.
 - Pre-Flight Check and Letter Scanner live in the desktop rail and on Today; the mobile bottom bar keeps four items (Today, Path, Words, Me).
 - Two generic steps were added: `s09b-transport` and `s10b-housing-aid` (the CAF claim), so non-Lille users get a version of those steps.
-- Unsupported journeys (Worker, Family) go to `/not-covered` with hand-off contacts.
 - Academic year rolls over on 1 September.
 - Name matching: similarity of 0.92 or more is a match; 0.85 to 0.92 is "close" and gives Please review.
 - A field below 0.6 confidence, or unreadable, gives Could not read. A value the person corrects counts as readable.
@@ -176,6 +175,12 @@ Choices made where the brief left room. The simpler option was taken each time.
 - Step statuses are Not started, In progress, Completed, Blocked and Needs review, set by the person on each step. "Documents checked" stays as a sixth state set only by the document check. A check with items to fix now sets "Needs review" instead of "In progress".
 - When a profile answer that can change the plan is edited (on the Me page, which is now editable), the plan is recalculated on the device and the Today page lists steps added, steps that no longer apply and dates that moved, with the answer that caused it. Display settings (mode, text size, language) do not trigger it. Only the last change is kept.
 - Recommendations ("Cachet noticed") are fixed rules over the plan and the profile. Each shows why it appears. They never show an amount or a date that is not already on a step.
+- The map (`/app/map`) lists offices from the public directory of the French administration (DILA, `api-lannuaire.service-public.gouv.fr`) and places searched towns with IGN geocoding (`data.geopf.fr`). Nothing about an office is typed in by hand: name, address, phone, website, hours and the directory's own update date come from the record. Records are asked for with a fixed field list that never includes the named officials of an office.
+- The browser only talks to Cachet: `/api/places`, `/api/places/geocode` and `/api/places/tile/...` fetch from DILA and IGN on the server, so the Content Security Policy stays `'self'` for images and connections. The tile route answers only requests from the site's own pages.
+- The map is a static grid of Plan IGN tiles with numbered pins, not a map library, so no third-party script is loaded. Directions are a plain OpenStreetMap link opened in a new tab.
+- A search runs only when the person presses Search. "Use my location" asks the browser for permission each time, rounds the position to about 100 m before it leaves the device, and turns it into a town; `Permissions-Policy` now allows geolocation for this site only. Neither the search nor the position is stored on the server or logged.
+- Distances are in a straight line ("as the crow flies") and say so. Opening hours are shown with the date the directory entry was last updated, because offices change hours and the directory may lag.
+- Which kinds of office are shown first depends on the journey's category (student, employee, family, entrepreneur, refugee); every kind can be switched on or off. Town halls are searched in the chosen town only; other offices across the department, nearest first, five per kind. When the directory lists none of a kind, the page says so instead of hiding it.
 
 ## Open items
 
