@@ -8,7 +8,7 @@ const Out = z.object({ plain: z.string() });
 
 /** Unknown words only. The answer is labelled and never stored as a fact. */
 export async function POST(req: Request) {
-  const g = guard(req);
+  const g = await guard(req);
   if (g) return errorJson(g);
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return errorJson({ status: 400, code: "BAD_REQUEST", message: "The request was not understood." });

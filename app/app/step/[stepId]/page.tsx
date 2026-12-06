@@ -5,6 +5,8 @@ import { useMode, usePlan, useT } from "@/store/hooks";
 import { StepCard, StepRow, StepScreen } from "@/components/StepViews";
 import { WorkPlannerCard } from "@/components/WorkPlannerCard";
 import { ShortStayCard } from "@/components/ShortStayCard";
+import { ReportProblemCard } from "@/components/ReportProblem";
+import { StatusPicker } from "@/components/StatusPicker";
 
 export default function StepPage({ params }: { params: Promise<{ stepId: string }> }) {
   const { stepId } = use(params);
@@ -16,7 +18,7 @@ export default function StepPage({ params }: { params: Promise<{ stepId: string 
   if (!step)
     return (
       <div className="py-16 text-center">
-        <p className="text-lg text-graphite">This step is not in your plan.</p>
+        <p className="text-lg text-graphite">{t("step.missing")}</p>
         <Link href="/app/path" className="mt-4 inline-block font-semibold text-encre hover:underline">
           {t("nav.path")}
         </Link>
@@ -40,6 +42,12 @@ export default function StepPage({ params }: { params: Promise<{ stepId: string 
         </ul>
       )}
       {extra}
+      {!step.infoOnly && <StatusPicker step={step} />}
+      {step.origin !== "recovery" && step.status !== "done" && !step.infoOnly && (
+        <div className="mx-auto max-w-xl">
+          <ReportProblemCard presetStepId={step.id} />
+        </div>
+      )}
       <nav aria-label="Steps" className="mx-auto flex max-w-xl justify-between gap-3 text-sm font-semibold">
         {prev ? (
           <Link href={`/app/step/${prev.id}`} className="inline-flex min-h-11 items-center text-encre hover:underline">

@@ -13,6 +13,7 @@ export function isEuEeaCh(code: string): boolean {
 }
 
 export function countryName(code: string, locale = "en"): string {
+  if (code.toUpperCase() === "ZZ") return locale === "fr" ? "Pays non indiqué" : "Country not given";
   try {
     return new Intl.DisplayNames([locale], { type: "region" }).of(code.toUpperCase()) ?? code;
   } catch {

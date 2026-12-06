@@ -5,13 +5,11 @@ import { ArrowRight, Lock, Cpu, Scale } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { useHydrated, useT } from "@/store/hooks";
 import { Logo } from "@/components/Logo";
-import { StampReveal } from "@/components/StampReveal";
+import { CountryCompareCard } from "@/components/CountryCompareCard";
 import { Pictogram } from "@/components/Pictogram";
 import { Disclaimer } from "@/components/Disclaimer";
 import { buttonVariants } from "@/components/ui/button";
 import { StatusChip, StampChip } from "@/components/Chips";
-import { countryPacks } from "@/lib/content";
-import { sourcedPairs } from "@/lib/words/lookup";
 import { cn } from "@/lib/cn";
 
 export default function Landing() {
@@ -22,8 +20,6 @@ export default function Landing() {
   const loadSample = useAppStore((s) => s.loadSample);
   const setLanguage = useAppStore((s) => s.setLanguage);
   const lang = useAppStore((s) => s.profile?.language ?? "en");
-  // Only Sourced pairs on the landing hero.
-  const pair = sourcedPairs(countryPacks.GH).find((e) => e.termId === "ameli");
 
   return (
     <div className="min-h-dvh bg-papier">
@@ -52,7 +48,7 @@ export default function Landing() {
         <main id="main" className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-24 pt-10 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:pb-32 lg:pt-16">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-sm font-semibold text-encre-clair">
-              <span className="size-1.5 rounded-full bg-encre-clair" aria-hidden /> Lille · Tech for Good
+              <span className="size-1.5 rounded-full bg-encre-clair" aria-hidden /> {t("landing.badge")}
             </p>
             <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.02] text-white sm:text-6xl lg:text-7xl">{t("landing.headline")}</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">{t("landing.sub")}</p>
@@ -77,31 +73,7 @@ export default function Landing() {
           </div>
 
           <div className="relative">
-            <div className="relative mx-auto max-w-md rotate-1 rounded-3xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur-sm sm:p-12">
-              <div className="absolute -top-3 left-8 rounded-full bg-nuit px-3 py-1 text-xs font-bold uppercase tracking-widest text-encre-clair ring-1 ring-white/15">Words</div>
-              {pair && (
-                <StampReveal
-                  french="Ameli"
-                  plain="NHIS in Ghana"
-                  caption={
-                    <span className="inline-flex flex-wrap items-center justify-center gap-2">
-                      <span className="rounded-full bg-ok-bg px-2 py-0.5 text-xs font-bold text-ok">Sourced</span>
-                      <span>Closest equivalent, not identical</span>
-                    </span>
-                  }
-                />
-              )}
-              <div className="anim-rise delay-5 mt-10 grid grid-cols-2 gap-3 text-left">
-                <div className="rounded-xl bg-white/[0.06] p-3">
-                  <div className="text-xs font-semibold text-encre-clair">Same</div>
-                  <div className="mt-1 text-sm text-white">National public health insurance</div>
-                </div>
-                <div className="rounded-xl bg-white/[0.06] p-3">
-                  <div className="text-xs font-semibold text-encre-clair">Different</div>
-                  <div className="mt-1 text-sm text-white">Students join for free online</div>
-                </div>
-              </div>
-            </div>
+            <CountryCompareCard />
           </div>
         </main>
       </div>

@@ -11,7 +11,12 @@
       "guided": "The town hall. It keeps birth and marriage records.",
       "standard": "The town hall: the local office for civil registry and local services."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Présentez-vous à la mairie, service état civil, avec votre pièce d'identité.",
+      "en": "Go to the town hall, civil registry desk, with your ID."
+    },
+    "steps": []
   },
   {
     "id": "conseil-municipal",
@@ -21,7 +26,12 @@
       "guided": "The town council. People vote for it.",
       "standard": "The elected town council that runs the commune."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Le conseil municipal se réunit en séance publique.",
+      "en": "The town council meets in a session open to the public."
+    },
+    "steps": []
   },
   {
     "id": "prefecture",
@@ -34,7 +44,17 @@
       "standard": "The office of the State in each department. It deals with many residence-permit matters."
     },
     "note": "Many steps are now online on ANEF",
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Votre demande est traitée par la préfecture du Nord.",
+      "en": "Your application is handled by the prefecture of the Nord department."
+    },
+    "steps": [
+      "w05-switch",
+      "k05-card",
+      "e03-register",
+      "e06-renew"
+    ]
   },
   {
     "id": "departement",
@@ -48,7 +68,12 @@
       "guided": "A French area, bigger than a town.",
       "standard": "A middle level of French government, between the commune and the region."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Préfecture du département de votre domicile.",
+      "en": "The prefecture of the department where you live."
+    },
+    "steps": []
   },
   {
     "id": "titre-de-sejour",
@@ -62,7 +87,26 @@
       "guided": "Your residence permit. It lets you stay.",
       "standard": "Residence permit."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Votre titre de séjour est disponible à la préfecture.",
+      "en": "Your residence permit is ready to collect at the prefecture."
+    },
+    "forms": [
+      "titres de séjour",
+      "carte de séjour",
+      "cartes de séjour"
+    ],
+    "steps": [
+      "s01-papers",
+      "s15-renew",
+      "w05-switch",
+      "l01-principle",
+      "k05-card",
+      "f06-renew",
+      "e02-conditions",
+      "e06-renew"
+    ]
   },
   {
     "id": "vls-ts",
@@ -75,7 +119,20 @@
       "guided": "A visa that works as your permit. You must confirm it online.",
       "standard": "A long-stay visa that also works as your residence permit for its first year, once you confirm it online."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Votre VLS-TS doit être validé en ligne après votre arrivée.",
+      "en": "Your long-stay visa must be confirmed online after you arrive."
+    },
+    "forms": [
+      "visa long séjour"
+    ],
+    "steps": [
+      "s06-vlsts",
+      "k01-vlsts",
+      "f01-vlsts",
+      "e01-vlsts"
+    ]
   },
   {
     "id": "anef",
@@ -85,7 +142,23 @@
       "guided": "The website for visas and permits.",
       "standard": "The government website where foreigners confirm visas and make permit requests."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Déposez votre demande sur le site de l'ANEF.",
+      "en": "Submit your application on the ANEF website."
+    },
+    "steps": [
+      "s01-papers",
+      "s05-phone",
+      "s06-vlsts",
+      "s15-renew",
+      "w03-apply",
+      "w05-switch",
+      "k01-vlsts",
+      "f01-vlsts",
+      "f06-renew",
+      "e01-vlsts"
+    ]
   },
   {
     "id": "ofii",
@@ -95,7 +168,19 @@
       "guided": "The office for newcomers. It may invite you to a meeting.",
       "standard": "The French Office for Immigration and Integration."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "L'OFII vous convoque à une visite médicale.",
+      "en": "OFII invites you to a medical check."
+    },
+    "steps": [
+      "s11-ofii",
+      "r05-ada",
+      "k04-cir",
+      "f04-cir",
+      "f07-reunion",
+      "e05-cir"
+    ]
   },
   {
     "id": "cvec",
@@ -105,7 +190,15 @@
       "guided": "A yearly student payment. You need it to enrol.",
       "standard": "A yearly student contribution you need before you can enrol."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Joignez votre attestation CVEC à votre inscription.",
+      "en": "Add your CVEC certificate to your enrolment."
+    },
+    "steps": [
+      "s02-cvec",
+      "s04-enrol"
+    ]
   },
   {
     "id": "rib",
@@ -117,7 +210,22 @@
       "guided": "A paper with your bank details.",
       "standard": "The sheet from your bank with your account details (IBAN)."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Merci de fournir un RIB à votre nom.",
+      "en": "Please provide a bank details sheet in your name."
+    },
+    "steps": [
+      "s07-bank",
+      "s08-ameli",
+      "s10b-housing-aid",
+      "k02-bank",
+      "k03-ameli",
+      "f02-bank",
+      "f03-ameli",
+      "f05-caf",
+      "e04-bank"
+    ]
   },
   {
     "id": "pass-pass",
@@ -127,7 +235,15 @@
       "guided": "The travel card for Lille buses, metro and trains.",
       "standard": "The rechargeable transport card used in the Lille area and Hauts-de-France."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Rechargez votre carte Pass Pass en station ou en ligne.",
+      "en": "Top up your Pass Pass card at a station or online."
+    },
+    "steps": [
+      "s07-bank",
+      "s09-transport"
+    ]
   },
   {
     "id": "ter",
@@ -137,7 +253,14 @@
       "guided": "Regional trains.",
       "standard": "Regional trains. In Hauts-de-France a student plan can sit on your Pass Pass card."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Abonnement TER valable sur les lignes de la région.",
+      "en": "A regional train pass valid on the region's lines."
+    },
+    "steps": [
+      "s09-transport"
+    ]
   },
   {
     "id": "crous",
@@ -147,7 +270,12 @@
       "guided": "Student services: rooms, meals and grants.",
       "standard": "The regional student services: housing, grants, canteens."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Le CROUS vous propose un logement en résidence.",
+      "en": "CROUS offers you a room in a student residence."
+    },
+    "steps": []
   },
   {
     "id": "caf",
@@ -158,7 +286,16 @@
       "standard": "The family allowance office. It also pays housing aid."
     },
     "note": "No equivalent in Ghana. Do not invent one",
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Connectez-vous à votre espace Mon Compte sur le site de la CAF.",
+      "en": "Log in to your account on the CAF website."
+    },
+    "steps": [
+      "s10-housing-aid",
+      "s10b-housing-aid",
+      "f05-caf"
+    ]
   },
   {
     "id": "apl",
@@ -169,7 +306,16 @@
       "standard": "Housing aid paid by the CAF."
     },
     "note": "See apl.change",
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Votre demande d'APL a bien été enregistrée.",
+      "en": "Your housing aid application has been recorded."
+    },
+    "steps": [
+      "s10-housing-aid",
+      "s10b-housing-aid",
+      "f05-caf"
+    ]
   },
   {
     "id": "visale",
@@ -179,21 +325,44 @@
       "guided": "A free service that backs your rent.",
       "standard": "A free rent guarantor service for some tenants."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Le visa Visale remplace un garant personnel.",
+      "en": "A Visale approval replaces a personal guarantor."
+    },
+    "steps": [
+      "s10-housing-aid"
+    ]
   },
   {
     "id": "ameli",
     "fr": "Ameli",
     "aliases": [
-      "assurance maladie",
-      "cpam"
+      "assurance maladie"
     ],
     "plain": {
       "guided": "French health insurance. It pays back doctor costs.",
       "standard": "The national health insurance website and service."
     },
     "note": "Ghana: NHIS",
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Créez votre compte ameli pour suivre vos remboursements.",
+      "en": "Create your ameli account to follow your refunds."
+    },
+    "forms": [
+      "Assurance Maladie"
+    ],
+    "steps": [
+      "s01-papers",
+      "s03-birth",
+      "s03t-translate",
+      "s05-phone",
+      "s07-bank",
+      "s08-ameli",
+      "k03-ameli",
+      "f03-ameli"
+    ]
   },
   {
     "id": "carte-vitale",
@@ -205,7 +374,19 @@
       "guided": "Your health card. Show it at the doctor.",
       "standard": "The health insurance card linked to your social security number."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Présentez votre carte Vitale à chaque consultation.",
+      "en": "Show your Carte Vitale at each doctor's visit."
+    },
+    "steps": [
+      "s08-ameli",
+      "k03-ameli",
+      "f03-ameli"
+    ],
+    "related": [
+      "ameli"
+    ]
   },
   {
     "id": "nir",
@@ -217,7 +398,19 @@
       "guided": "Your social security number.",
       "standard": "Your French social security number."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Indiquez votre NIR sur le formulaire.",
+      "en": "Write your social security number on the form."
+    },
+    "forms": [
+      "numéro de sécurité sociale"
+    ],
+    "steps": [
+      "s08-ameli",
+      "k03-ameli",
+      "f03-ameli"
+    ]
   },
   {
     "id": "securite-sociale",
@@ -230,7 +423,15 @@
       "guided": "The French system for health and pensions.",
       "standard": "The French social security system: health, family and pensions."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Votre immatriculation à la sécurité sociale est en cours.",
+      "en": "Your registration with social security is in progress."
+    },
+    "steps": [
+      "k03-ameli",
+      "f03-ameli"
+    ]
   },
   {
     "id": "attestation",
@@ -240,7 +441,15 @@
       "guided": "An official paper that proves something.",
       "standard": "An official certificate or statement."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Merci de joindre une attestation de votre employeur.",
+      "en": "Please attach a statement from your employer."
+    },
+    "steps": [
+      "s02-cvec",
+      "s04-enrol"
+    ]
   },
   {
     "id": "justificatif-de-domicile",
@@ -253,7 +462,18 @@
       "guided": "A paper that shows where you live.",
       "standard": "Proof of where you live, such as a bill or rent receipt."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Justificatif de domicile récent.",
+      "en": "Recent proof of address."
+    },
+    "forms": [
+      "justificatifs de domicile"
+    ],
+    "steps": [
+      "s15-renew",
+      "w02-papers"
+    ]
   },
   {
     "id": "timbre-fiscal",
@@ -265,7 +485,18 @@
       "guided": "A tax stamp. You buy it to pay a fee.",
       "standard": "A tax stamp you buy online or at a tobacconist to pay some fees."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Achetez le timbre fiscal en ligne avant le rendez-vous.",
+      "en": "Buy the tax stamp online before the appointment."
+    },
+    "steps": [
+      "s06-vlsts",
+      "w03-apply",
+      "k01-vlsts",
+      "f01-vlsts",
+      "e01-vlsts"
+    ]
   },
   {
     "id": "recepisse",
@@ -278,7 +509,12 @@
       "standard": "A receipt that shows you applied."
     },
     "note": "Do not claim it grants rights",
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Récépissé de demande de titre de séjour.",
+      "en": "Receipt for a residence permit application."
+    },
+    "steps": []
   },
   {
     "id": "convocation",
@@ -289,7 +525,14 @@
       "standard": "An official summons or appointment letter. Do not ignore it."
     },
     "note": "Red flag if from police, court or prefecture about a decision",
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Vous êtes convoqué(e) le jour et à l'heure indiqués ci-dessous.",
+      "en": "You are asked to come on the day and at the time shown below."
+    },
+    "steps": [
+      "s11-ofii"
+    ]
   },
   {
     "id": "oqtf",
@@ -303,7 +546,12 @@
     },
     "note": "RED FLAG: stop and hand off",
     "redFlag": true,
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Arrêté portant obligation de quitter le territoire français.",
+      "en": "An order to leave France. Get help from a person today."
+    },
+    "steps": []
   },
   {
     "id": "guda",
@@ -313,7 +561,14 @@
       "guided": "The desk where you register to ask for protection.",
       "standard": "The single desk where asylum seekers register."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Présentez-vous au GUDA à la date de votre rendez-vous.",
+      "en": "Go to the GUDA desk on the date of your appointment."
+    },
+    "steps": [
+      "r02-guda"
+    ]
   },
   {
     "id": "ofpra",
@@ -323,7 +578,15 @@
       "guided": "The office that decides on protection.",
       "standard": "The office that decides asylum applications."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "L'OFPRA vous convoque à un entretien.",
+      "en": "OFPRA invites you to an interview."
+    },
+    "steps": [
+      "r04-ofpra",
+      "r06-work"
+    ]
   },
   {
     "id": "ada",
@@ -333,7 +596,14 @@
       "guided": "Money help for people seeking protection.",
       "standard": "The allowance for asylum seekers."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Le versement de l'ADA est géré par l'OFII.",
+      "en": "OFII handles the payment of the asylum seeker allowance."
+    },
+    "steps": [
+      "r05-ada"
+    ]
   },
   {
     "id": "rece",
@@ -343,7 +613,17 @@
       "guided": "A permit to look for work after your degree.",
       "standard": "The permit for graduates who look for a job or start a business."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Demande de carte de séjour RECE après le diplôme.",
+      "en": "Application for the job-search permit after your degree."
+    },
+    "steps": [
+      "s17-plan-switch",
+      "w01-eligible",
+      "w02-papers",
+      "w04-search"
+    ]
   },
   {
     "id": "aps",
@@ -353,7 +633,15 @@
       "guided": "A short permit while you wait.",
       "standard": "A provisional residence authorisation."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Une APS vous a été délivrée.",
+      "en": "You have been given a provisional residence authorisation."
+    },
+    "steps": [
+      "s17-plan-switch",
+      "w01-eligible"
+    ]
   },
   {
     "id": "droit-au-compte",
@@ -365,7 +653,17 @@
       "guided": "Your right to a basic bank account.",
       "standard": "The right to a basic bank account, through Banque de France."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Demande d'exercice du droit au compte auprès de la Banque de France.",
+      "en": "Request to use your right to a bank account, sent to the Banque de France."
+    },
+    "steps": [
+      "s07-bank",
+      "k02-bank",
+      "f02-bank",
+      "e04-bank"
+    ]
   },
   {
     "id": "mutuelle",
@@ -375,7 +673,12 @@
       "guided": "Extra health insurance. It pays what Ameli does not.",
       "standard": "Complementary health insurance."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Votre mutuelle rembourse le reste à charge.",
+      "en": "Your top-up insurance pays the part Ameli does not."
+    },
+    "steps": []
   },
   {
     "id": "quittance-de-loyer",
@@ -387,7 +690,16 @@
       "guided": "A receipt for your rent.",
       "standard": "Rent receipt."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Quittance de loyer pour le mois écoulé.",
+      "en": "Rent receipt for last month."
+    },
+    "forms": [
+      "quittances de loyer",
+      "quittance"
+    ],
+    "steps": []
   },
   {
     "id": "assurance-habitation",
@@ -397,7 +709,14 @@
       "guided": "Insurance for your home.",
       "standard": "Home insurance."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Attestation d'assurance habitation à fournir à l'entrée dans les lieux.",
+      "en": "Home insurance certificate to give when you move in."
+    },
+    "steps": [
+      "s12-home-insurance"
+    ]
   },
   {
     "id": "acte-de-naissance",
@@ -410,7 +729,20 @@
       "guided": "Your birth certificate. It must name your parents.",
       "standard": "Birth certificate. France often asks for a full copy that names your parents."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Copie intégrale de l'acte de naissance.",
+      "en": "Full copy of the birth certificate."
+    },
+    "forms": [
+      "actes de naissance"
+    ],
+    "steps": [
+      "s03-birth",
+      "s03t-translate",
+      "doc-rejected/french-version",
+      "doc-rejected/full-copy"
+    ]
   },
   {
     "id": "impots",
@@ -423,7 +755,19 @@
       "guided": "Taxes and the tax office.",
       "standard": "Taxes, and the tax office website impots.gouv.fr."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Déclarez vos revenus sur impots.gouv.fr.",
+      "en": "Declare your income on impots.gouv.fr."
+    },
+    "forms": [
+      "impots.gouv.fr"
+    ],
+    "steps": [
+      "s13-tax",
+      "k06-tax",
+      "e07-tax"
+    ]
   },
   {
     "id": "permis-de-conduire",
@@ -435,6 +779,1252 @@
       "guided": "Driving licence.",
       "standard": "Driving licence."
     },
-    "status": "draft"
+    "status": "draft",
+    "example": {
+      "fr": "Demande d'échange de permis de conduire étranger.",
+      "en": "Request to swap a foreign driving licence for a French one."
+    },
+    "steps": [
+      "s14-driving"
+    ]
+  },
+  {
+    "id": "casier-judiciaire",
+    "fr": "casier judiciaire",
+    "aliases": [
+      "extrait de casier judiciaire",
+      "criminal record",
+      "police record"
+    ],
+    "plain": {
+      "guided": "Your criminal record. A paper from the courts that lists any convictions, or says there are none.",
+      "standard": "Criminal record extract: an official paper listing convictions, or stating there are none."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Extrait de casier judiciaire de votre pays d'origine.",
+      "en": "Criminal record extract from your home country."
+    },
+    "forms": [
+      "extrait de casier judiciaire"
+    ],
+    "steps": []
+  },
+  {
+    "id": "certificat-de-scolarite",
+    "fr": "certificat de scolarité",
+    "aliases": [
+      "certificat d'inscription",
+      "attestation de scolarité",
+      "proof of enrolment",
+      "enrollment certificate"
+    ],
+    "plain": {
+      "guided": "A paper from your school or university. It says you study there this year.",
+      "standard": "Proof of enrolment from a school or university for the current year."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Certificat de scolarité pour l'année universitaire en cours.",
+      "en": "Proof of enrolment for this academic year."
+    },
+    "steps": []
+  },
+  {
+    "id": "attestation-d-hebergement",
+    "fr": "attestation d'hébergement",
+    "aliases": [
+      "hosting letter",
+      "certificate of accommodation"
+    ],
+    "plain": {
+      "guided": "A letter from the person you live with. It says you live at their home.",
+      "standard": "A signed letter from your host stating that you live at their address."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Je soussigné(e) atteste héberger à mon domicile la personne nommée ci-dessous.",
+      "en": "I, the undersigned, state that the person named below lives in my home."
+    },
+    "forms": [
+      "attestations d'hébergement"
+    ],
+    "steps": []
+  },
+  {
+    "id": "cpam",
+    "fr": "CPAM",
+    "aliases": [
+      "caisse primaire d'assurance maladie",
+      "caisse primaire"
+    ],
+    "plain": {
+      "guided": "Your local health insurance office.",
+      "standard": "Caisse primaire d'assurance maladie: the local office of French health insurance. Ameli is its website."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Envoyez le formulaire à votre CPAM.",
+      "en": "Send the form to your local health insurance office."
+    },
+    "steps": [],
+    "related": [
+      "ameli"
+    ]
+  },
+  {
+    "id": "attestation-de-droits",
+    "fr": "attestation de droits",
+    "aliases": [],
+    "plain": {
+      "guided": "A paper that shows you have health cover.",
+      "standard": "A health insurance certificate showing that you are covered and since when. You can download it from your ameli account."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Téléchargez votre attestation de droits dans votre compte ameli.",
+      "en": "Download your health cover certificate from your ameli account."
+    },
+    "steps": []
+  },
+  {
+    "id": "medecin-traitant",
+    "fr": "médecin traitant",
+    "aliases": [],
+    "plain": {
+      "guided": "Your usual doctor. Tell Ameli who it is.",
+      "standard": "The family doctor you declare to health insurance. Seeing them first, then a specialist they refer you to, gives you better refunds."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Déclaration de choix du médecin traitant.",
+      "en": "Form to declare your chosen family doctor."
+    },
+    "steps": []
+  },
+  {
+    "id": "ordonnance",
+    "fr": "ordonnance",
+    "aliases": [],
+    "plain": {
+      "guided": "A doctor's prescription.",
+      "standard": "A prescription from a doctor, for medicine, tests or care. Keep it: the pharmacy and health insurance need it."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Médicaments délivrés sur ordonnance uniquement.",
+      "en": "Medicine sold only with a prescription."
+    },
+    "steps": []
+  },
+  {
+    "id": "tiers-payant",
+    "fr": "tiers payant",
+    "aliases": [],
+    "plain": {
+      "guided": "You do not pay first. The insurance pays the doctor or pharmacy.",
+      "standard": "A system where health insurance (and sometimes your mutuelle) pays the doctor or pharmacy directly, so you do not pay up front."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Tiers payant accepté sur présentation de la carte Vitale.",
+      "en": "No up-front payment when you show your Carte Vitale."
+    },
+    "forms": [
+      "tiers-payant"
+    ],
+    "steps": []
+  },
+  {
+    "id": "complementaire-sante-solidaire",
+    "fr": "complémentaire santé solidaire",
+    "aliases": [
+      "C2S",
+      "CSS"
+    ],
+    "plain": {
+      "guided": "Free or cheap extra health cover, for low incomes.",
+      "standard": "C2S: complementary health cover that is free or low-cost, depending on your income. You ask for it through health insurance."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Demande de complémentaire santé solidaire.",
+      "en": "Application for low-income complementary health cover."
+    },
+    "forms": [
+      "C2S"
+    ],
+    "steps": []
+  },
+  {
+    "id": "puma",
+    "fr": "PUMa",
+    "aliases": [
+      "protection universelle maladie"
+    ],
+    "plain": {
+      "guided": "The basic French health cover.",
+      "standard": "Protection universelle maladie: basic health cover for people who work, or live in France in a stable and lawful way."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Ouverture de vos droits au titre de la PUMa.",
+      "en": "Your basic health cover has started."
+    },
+    "forms": [
+      "protection universelle maladie"
+    ],
+    "steps": []
+  },
+  {
+    "id": "aide-medicale-d-etat",
+    "fr": "aide médicale de l'État",
+    "aliases": [
+      "AME"
+    ],
+    "plain": {
+      "guided": "Health cover for people without a residence permit.",
+      "standard": "AME: health cover for people living in France without a residence permit, on conditions of income and time in France."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Votre demande d'AME a été enregistrée.",
+      "en": "Your AME application has been registered."
+    },
+    "forms": [
+      "AME"
+    ],
+    "steps": []
+  },
+  {
+    "id": "avis-d-imposition",
+    "fr": "avis d'imposition",
+    "aliases": [
+      "tax notice",
+      "avis d'impôt"
+    ],
+    "plain": {
+      "guided": "The tax paper you get after you declare your income.",
+      "standard": "The notice the tax office sends after you declare your income. It shows your income and any tax due. Many offices ask for it as proof of income."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Joindre le dernier avis d'imposition.",
+      "en": "Attach your latest tax notice."
+    },
+    "forms": [
+      "avis d'impôt",
+      "avis de non-imposition"
+    ],
+    "steps": []
+  },
+  {
+    "id": "declaration-de-revenus",
+    "fr": "déclaration de revenus",
+    "aliases": [
+      "tax return"
+    ],
+    "plain": {
+      "guided": "The yearly form where you tell the tax office what you earned.",
+      "standard": "The yearly income tax return. You file it even with low or no income: the notice that follows is often needed for aid and housing."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Votre déclaration de revenus est à faire en ligne.",
+      "en": "Your income tax return must be filed online."
+    },
+    "steps": [
+      "k06-tax",
+      "e07-tax"
+    ]
+  },
+  {
+    "id": "taxe-d-habitation",
+    "fr": "taxe d'habitation",
+    "aliases": [],
+    "plain": {
+      "guided": "A local tax on homes. Most main homes no longer pay it.",
+      "standard": "A local tax on homes. For most main homes it has been removed; it still applies to second homes and some other cases."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Taxe d'habitation sur les résidences secondaires.",
+      "en": "Local tax on second homes."
+    },
+    "steps": []
+  },
+  {
+    "id": "numero-fiscal",
+    "fr": "numéro fiscal",
+    "aliases": [
+      "SPI",
+      "numero fiscal de reference"
+    ],
+    "plain": {
+      "guided": "Your tax number.",
+      "standard": "Your personal tax number. It is on your tax notices and you need it to create your account on impots.gouv.fr."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Votre numéro fiscal figure en haut de votre avis d'imposition.",
+      "en": "Your tax number is at the top of your tax notice."
+    },
+    "steps": [
+      "k06-tax",
+      "e07-tax"
+    ]
+  },
+  {
+    "id": "franceconnect",
+    "fr": "FranceConnect",
+    "aliases": [],
+    "plain": {
+      "guided": "One login for many government websites.",
+      "standard": "A login button on French public websites: you sign in with an account you already have, such as ameli or impots.gouv.fr."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Connectez-vous avec FranceConnect.",
+      "en": "Sign in with FranceConnect."
+    },
+    "steps": []
+  },
+  {
+    "id": "france-travail",
+    "fr": "France Travail",
+    "aliases": [
+      "pole emploi",
+      "Pôle emploi"
+    ],
+    "plain": {
+      "guided": "The public job office.",
+      "standard": "The public employment service (formerly Pôle emploi). It lists jobs and pays unemployment benefit to people who qualify."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Inscrivez-vous à France Travail comme demandeur d'emploi.",
+      "en": "Register with France Travail as a job seeker."
+    },
+    "steps": []
+  },
+  {
+    "id": "urssaf",
+    "fr": "URSSAF",
+    "aliases": [],
+    "plain": {
+      "guided": "The office that collects social charges.",
+      "standard": "The body that collects social security contributions. Self-employed people (micro-entrepreneurs) declare their income to it."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Déclarez votre chiffre d'affaires à l'URSSAF.",
+      "en": "Declare your turnover to URSSAF."
+    },
+    "steps": [
+      "e03-register"
+    ]
+  },
+  {
+    "id": "contrat-de-travail",
+    "fr": "contrat de travail",
+    "aliases": [
+      "employment contract"
+    ],
+    "plain": {
+      "guided": "Your job contract.",
+      "standard": "Your employment contract: job, pay, hours and length. A permit application often asks for it."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Copie du contrat de travail signé.",
+      "en": "Copy of the signed employment contract."
+    },
+    "forms": [
+      "contrats de travail"
+    ],
+    "steps": []
+  },
+  {
+    "id": "cdi",
+    "fr": "CDI",
+    "aliases": [],
+    "plain": {
+      "guided": "A job with no end date.",
+      "standard": "Contrat à durée indéterminée: a permanent employment contract."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Embauche en CDI après la période d'essai.",
+      "en": "Hired on a permanent contract after the trial period."
+    },
+    "steps": []
+  },
+  {
+    "id": "cdd",
+    "fr": "CDD",
+    "aliases": [],
+    "plain": {
+      "guided": "A job with an end date.",
+      "standard": "Contrat à durée déterminée: a fixed-term employment contract."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "CDD de remplacement.",
+      "en": "Fixed-term contract to replace an absent employee."
+    },
+    "steps": []
+  },
+  {
+    "id": "fiche-de-paie",
+    "fr": "fiche de paie",
+    "aliases": [
+      "bulletin de salaire",
+      "bulletin de paie",
+      "payslip"
+    ],
+    "plain": {
+      "guided": "Your payslip.",
+      "standard": "Your monthly payslip. Offices ask for recent ones as proof of income."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Fournir vos dernières fiches de paie.",
+      "en": "Provide your latest payslips."
+    },
+    "forms": [
+      "bulletin de salaire",
+      "bulletin de paie",
+      "fiches de paie",
+      "bulletins de salaire"
+    ],
+    "steps": []
+  },
+  {
+    "id": "autorisation-de-travail",
+    "fr": "autorisation de travail",
+    "aliases": [],
+    "plain": {
+      "guided": "Permission to work, asked for by your employer.",
+      "standard": "Permission to work in France. For some permits the employer asks for it online before you start."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "L'employeur dépose la demande d'autorisation de travail en ligne.",
+      "en": "The employer files the work permission request online."
+    },
+    "steps": [
+      "k05-card"
+    ]
+  },
+  {
+    "id": "changement-de-statut",
+    "fr": "changement de statut",
+    "aliases": [],
+    "plain": {
+      "guided": "Moving from one permit type to another.",
+      "standard": "Changing permit category, for example from student to employee. It has its own file and conditions."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Demande de changement de statut étudiant vers salarié.",
+      "en": "Request to change from a student to an employee permit."
+    },
+    "steps": []
+  },
+  {
+    "id": "convention-de-stage",
+    "fr": "convention de stage",
+    "aliases": [
+      "stage",
+      "internship agreement"
+    ],
+    "plain": {
+      "guided": "The internship agreement.",
+      "standard": "The agreement signed by you, your school and the host company for an internship."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "La convention de stage doit être signée avant le début du stage.",
+      "en": "The internship agreement must be signed before the internship starts."
+    },
+    "steps": []
+  },
+  {
+    "id": "prime-d-activite",
+    "fr": "prime d'activité",
+    "aliases": [],
+    "plain": {
+      "guided": "Extra money from CAF when you earn little.",
+      "standard": "A monthly top-up from CAF for people with low earnings from work. Conditions apply to foreign nationals."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Simulez votre droit à la prime d'activité.",
+      "en": "Check whether you could get the low-earnings top-up."
+    },
+    "steps": []
+  },
+  {
+    "id": "carte-de-sejour-pluriannuelle",
+    "fr": "carte de séjour pluriannuelle",
+    "aliases": [
+      "multi-year permit"
+    ],
+    "plain": {
+      "guided": "A permit for several years.",
+      "standard": "A residence permit valid for more than one year. Its length depends on the permit category."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Délivrance d'une carte de séjour pluriannuelle.",
+      "en": "A multi-year residence permit has been issued."
+    },
+    "forms": [
+      "titre pluriannuel",
+      "carte pluriannuelle"
+    ],
+    "steps": []
+  },
+  {
+    "id": "carte-de-resident",
+    "fr": "carte de résident",
+    "aliases": [],
+    "plain": {
+      "guided": "A long permit for people settled in France.",
+      "standard": "A long residence card for people settled in France. Conditions are stricter than for other permits."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Demande de carte de résident.",
+      "en": "Application for a resident card."
+    },
+    "steps": []
+  },
+  {
+    "id": "renouvellement",
+    "fr": "renouvellement",
+    "aliases": [],
+    "plain": {
+      "guided": "Asking for a new permit before the old one ends.",
+      "standard": "Renewal: asking for a new permit before your current one runs out. There is a window to apply in."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Demande de renouvellement de titre de séjour.",
+      "en": "Application to renew a residence permit."
+    },
+    "steps": [
+      "k05-card",
+      "f06-renew",
+      "e06-renew"
+    ]
+  },
+  {
+    "id": "numero-etranger",
+    "fr": "numéro étranger",
+    "aliases": [
+      "AGDREF",
+      "numero AGDREF"
+    ],
+    "plain": {
+      "guided": "Your number as a foreign resident.",
+      "standard": "Your foreigner number (AGDREF), printed on your permit and receipts. Online forms ask for it."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Indiquez votre numéro étranger.",
+      "en": "Enter your foreigner number."
+    },
+    "steps": []
+  },
+  {
+    "id": "contrat-d-integration-republicaine",
+    "fr": "contrat d'intégration républicaine",
+    "aliases": [
+      "CIR"
+    ],
+    "plain": {
+      "guided": "An integration contract signed with OFII.",
+      "standard": "CIR: a contract signed with OFII with civic and French language training. Whether you must sign it depends on your permit."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Signature du contrat d'intégration républicaine.",
+      "en": "Signing of the integration contract."
+    },
+    "forms": [
+      "CIR"
+    ],
+    "steps": [
+      "k04-cir",
+      "f04-cir",
+      "e05-cir"
+    ]
+  },
+  {
+    "id": "rendez-vous",
+    "fr": "rendez-vous",
+    "aliases": [
+      "RDV",
+      "appointment"
+    ],
+    "plain": {
+      "guided": "An appointment.",
+      "standard": "An appointment. Many offices only see you with one, often booked online."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Prise de rendez-vous en ligne obligatoire.",
+      "en": "You must book an appointment online."
+    },
+    "forms": [
+      "RDV"
+    ],
+    "steps": []
+  },
+  {
+    "id": "dossier",
+    "fr": "dossier",
+    "aliases": [],
+    "plain": {
+      "guided": "Your file: all your papers for one request.",
+      "standard": "Your application file: every document for one request, often with a file number."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Votre dossier est incomplet.",
+      "en": "Your file is missing something."
+    },
+    "steps": []
+  },
+  {
+    "id": "piece-justificative",
+    "fr": "pièce justificative",
+    "aliases": [
+      "supporting document",
+      "justificatif"
+    ],
+    "plain": {
+      "guided": "A paper that proves what you wrote.",
+      "standard": "A supporting document: a paper that proves something you stated on a form."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Liste des pièces justificatives à fournir.",
+      "en": "List of supporting documents to provide."
+    },
+    "forms": [
+      "pièces justificatives",
+      "justificatif",
+      "justificatifs"
+    ],
+    "steps": []
+  },
+  {
+    "id": "piece-d-identite",
+    "fr": "pièce d'identité",
+    "aliases": [
+      "ID",
+      "identity document"
+    ],
+    "plain": {
+      "guided": "A paper that shows who you are.",
+      "standard": "An identity document: usually your passport, national ID card or residence permit."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Présentez une pièce d'identité en cours de validité.",
+      "en": "Show an ID document that has not expired."
+    },
+    "forms": [
+      "pièces d'identité"
+    ],
+    "steps": []
+  },
+  {
+    "id": "passeport",
+    "fr": "passeport",
+    "aliases": [],
+    "plain": {
+      "guided": "Your passport.",
+      "standard": "Your passport. Keep a scan of the photo page and of your visa page."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Copie des pages du passeport (identité et visa).",
+      "en": "Copy of your passport pages (identity and visa)."
+    },
+    "steps": []
+  },
+  {
+    "id": "photo-d-identite",
+    "fr": "photo d'identité",
+    "aliases": [
+      "e-photo",
+      "ID photo"
+    ],
+    "plain": {
+      "guided": "A passport-style photo.",
+      "standard": "An ID photo to official standards. Online permit forms often need a digital photo code from a photo booth or studio."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Photo d'identité récente avec code e-photo.",
+      "en": "A recent ID photo with its digital photo code."
+    },
+    "forms": [
+      "photos d'identité"
+    ],
+    "steps": []
+  },
+  {
+    "id": "accuse-de-reception",
+    "fr": "accusé de réception",
+    "aliases": [
+      "AR"
+    ],
+    "plain": {
+      "guided": "Proof that they got your papers.",
+      "standard": "An acknowledgement of receipt: proof that an office received your letter or online application. Keep it."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Vous recevrez un accusé de réception par courriel.",
+      "en": "You will get an acknowledgement by email."
+    },
+    "steps": []
+  },
+  {
+    "id": "delai",
+    "fr": "délai",
+    "aliases": [],
+    "plain": {
+      "guided": "A time limit, or a waiting time.",
+      "standard": "A time limit to act, or the time an office takes to reply. Read which one a letter means."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Délai de traitement de votre demande.",
+      "en": "Processing time for your application."
+    },
+    "forms": [
+      "délais"
+    ],
+    "steps": []
+  },
+  {
+    "id": "recours",
+    "fr": "recours",
+    "aliases": [],
+    "plain": {
+      "guided": "A way to challenge a decision. Get help from a person quickly.",
+      "standard": "A way to challenge an official decision. Time limits are short: talk to a lawyer or an association quickly."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Voies et délais de recours.",
+      "en": "How and by when you can challenge this decision."
+    },
+    "steps": []
+  },
+  {
+    "id": "lettre-recommandee",
+    "fr": "lettre recommandée",
+    "aliases": [
+      "LRAR",
+      "recommandé",
+      "registered letter"
+    ],
+    "plain": {
+      "guided": "A letter sent with proof of sending.",
+      "standard": "A registered letter. With an \"avis de réception\" you get proof that it arrived."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Envoyez votre courrier en lettre recommandée avec accusé de réception.",
+      "en": "Send your letter by registered post with proof of delivery."
+    },
+    "forms": [
+      "recommandé",
+      "LRAR"
+    ],
+    "steps": []
+  },
+  {
+    "id": "procuration",
+    "fr": "procuration",
+    "aliases": [],
+    "plain": {
+      "guided": "Written permission for someone to act for you.",
+      "standard": "A power of attorney or proxy: a signed paper that lets someone act for you for one task."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Procuration pour retirer un courrier.",
+      "en": "Permission for someone else to collect a letter for you."
+    },
+    "steps": []
+  },
+  {
+    "id": "domiciliation",
+    "fr": "domiciliation",
+    "aliases": [
+      "élection de domicile"
+    ],
+    "plain": {
+      "guided": "A postal address from an organisation, if you have no fixed home.",
+      "standard": "An official postal address given by a CCAS or an association authorised for it when you have no stable home."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Attestation d'élection de domicile.",
+      "en": "Certificate of a postal address with an organisation."
+    },
+    "forms": [
+      "élection de domicile"
+    ],
+    "steps": []
+  },
+  {
+    "id": "ccas",
+    "fr": "CCAS",
+    "aliases": [],
+    "plain": {
+      "guided": "The town's social help office.",
+      "standard": "Centre communal d'action sociale: the social help office of your town. It can give advice, some aid and a postal address."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Adressez-vous au CCAS de votre commune.",
+      "en": "Contact your town's social help office."
+    },
+    "steps": []
+  },
+  {
+    "id": "sous-prefecture",
+    "fr": "sous-préfecture",
+    "aliases": [],
+    "plain": {
+      "guided": "A smaller branch of the prefecture.",
+      "standard": "A branch of the prefecture in some towns. Your address decides which one handles your file."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Votre dossier relève de la sous-préfecture de votre arrondissement.",
+      "en": "Your file is handled by the sub-prefecture for your area."
+    },
+    "steps": []
+  },
+  {
+    "id": "justificatif-de-ressources",
+    "fr": "justificatif de ressources",
+    "aliases": [
+      "proof of means",
+      "proof of funds"
+    ],
+    "plain": {
+      "guided": "A paper that shows you have money to live on.",
+      "standard": "Proof of means: bank statements, a grant letter or a letter from someone who pays your costs."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Justificatifs de ressources suffisantes.",
+      "en": "Proof that you have enough money to live on."
+    },
+    "forms": [
+      "justificatifs de ressources"
+    ],
+    "steps": []
+  },
+  {
+    "id": "attestation-de-prise-en-charge",
+    "fr": "attestation de prise en charge",
+    "aliases": [],
+    "plain": {
+      "guided": "A letter from someone who pays your costs.",
+      "standard": "A signed letter in which a person or organisation promises to cover your costs in France."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Attestation de prise en charge financière signée par le garant.",
+      "en": "Signed letter from the person who will pay your costs."
+    },
+    "steps": []
+  },
+  {
+    "id": "etat-civil",
+    "fr": "état civil",
+    "aliases": [],
+    "plain": {
+      "guided": "Your official records: birth, marriage, death.",
+      "standard": "Civil status: the official records of births, marriages and deaths, and the office that keeps them."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Service de l'état civil de la mairie.",
+      "en": "The civil registry desk at the town hall."
+    },
+    "steps": []
+  },
+  {
+    "id": "copie-integrale",
+    "fr": "copie intégrale",
+    "aliases": [],
+    "plain": {
+      "guided": "A full copy of a record, with every detail.",
+      "standard": "A full copy of a civil record: every detail, including parents' names. Offices in France often ask for this one."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Fournir une copie intégrale de l'acte de mariage.",
+      "en": "Provide a full copy of the marriage certificate."
+    },
+    "steps": [
+      "doc-rejected/full-copy"
+    ]
+  },
+  {
+    "id": "extrait-d-acte",
+    "fr": "extrait d'acte",
+    "aliases": [],
+    "plain": {
+      "guided": "A short version of a record.",
+      "standard": "An extract: a short version of a civil record, without every detail. Often not enough for a permit file."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Extrait d'acte de naissance avec filiation.",
+      "en": "Birth certificate extract that names your parents."
+    },
+    "forms": [
+      "extrait d'acte de naissance",
+      "extrait avec filiation"
+    ],
+    "steps": []
+  },
+  {
+    "id": "livret-de-famille",
+    "fr": "livret de famille",
+    "aliases": [],
+    "plain": {
+      "guided": "A family book with marriage and children's births.",
+      "standard": "A family record book given at marriage or a first child's birth, with the family's civil records."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Copie du livret de famille.",
+      "en": "Copy of the family record book."
+    },
+    "steps": []
+  },
+  {
+    "id": "traducteur-assermente",
+    "fr": "traducteur assermenté",
+    "aliases": [
+      "traducteur agréé",
+      "sworn translator",
+      "traducteur juré"
+    ],
+    "plain": {
+      "guided": "A translator the courts recognise.",
+      "standard": "A sworn translator, listed by a French court of appeal. Their stamped translation is the one offices accept."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Traduction par un traducteur assermenté près une cour d'appel.",
+      "en": "Translation by a sworn translator registered with a court of appeal."
+    },
+    "forms": [
+      "traducteur agréé",
+      "traducteurs agréés",
+      "traduction assermentée"
+    ],
+    "steps": [
+      "s03t-translate",
+      "doc-rejected/translate"
+    ]
+  },
+  {
+    "id": "apostille",
+    "fr": "apostille",
+    "aliases": [],
+    "plain": {
+      "guided": "A stamp that makes a document valid in another country.",
+      "standard": "A stamp that makes a public document from one country recognised in another, between countries that signed the Hague apostille agreement."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Acte revêtu de l'apostille.",
+      "en": "Document bearing an apostille."
+    },
+    "steps": []
+  },
+  {
+    "id": "legalisation",
+    "fr": "légalisation",
+    "aliases": [],
+    "plain": {
+      "guided": "An embassy stamp that confirms a foreign document.",
+      "standard": "Confirmation of the signature on a foreign document by a consulate or embassy, for countries without the apostille agreement with France."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Acte légalisé par le consulat.",
+      "en": "Document stamped by the consulate."
+    },
+    "steps": []
+  },
+  {
+    "id": "diplome",
+    "fr": "diplôme",
+    "aliases": [],
+    "plain": {
+      "guided": "Your degree or certificate.",
+      "standard": "A degree or diploma. Offices may ask for the diploma itself or a certificate that you passed."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Copie du diplôme ou attestation de réussite.",
+      "en": "Copy of the diploma or a pass certificate."
+    },
+    "forms": [
+      "diplômes",
+      "attestation de réussite"
+    ],
+    "steps": []
+  },
+  {
+    "id": "releve-de-notes",
+    "fr": "relevé de notes",
+    "aliases": [
+      "transcript"
+    ],
+    "plain": {
+      "guided": "The list of your marks.",
+      "standard": "A transcript: the official list of your marks for a year or a degree."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Relevés de notes des dernières années d'études.",
+      "en": "Transcripts for your latest years of study."
+    },
+    "forms": [
+      "relevés de notes"
+    ],
+    "steps": []
+  },
+  {
+    "id": "inscription",
+    "fr": "inscription",
+    "aliases": [],
+    "plain": {
+      "guided": "Signing up, for example at your university.",
+      "standard": "Enrolment or registration, for example at a university or with an office."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Votre inscription administrative est validée.",
+      "en": "Your university enrolment is complete."
+    },
+    "steps": []
+  },
+  {
+    "id": "carte-etudiant",
+    "fr": "carte étudiant",
+    "aliases": [],
+    "plain": {
+      "guided": "Your student card.",
+      "standard": "Your student card from your school or university. It gives student prices and proves you study there."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Retrait de la carte étudiant au service scolarité.",
+      "en": "Collect your student card at the student office."
+    },
+    "forms": [
+      "carte d'étudiant",
+      "carte étudiante"
+    ],
+    "steps": []
+  },
+  {
+    "id": "bourse-sur-criteres-sociaux",
+    "fr": "bourse sur critères sociaux",
+    "aliases": [
+      "bourse",
+      "BCS"
+    ],
+    "plain": {
+      "guided": "A grant for students with low family income.",
+      "standard": "A means-tested grant paid through CROUS. For students from outside the EU it is limited to some cases: ask CROUS."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Demande de bourse sur critères sociaux via le dossier social étudiant.",
+      "en": "Grant application through the student social file."
+    },
+    "steps": []
+  },
+  {
+    "id": "dossier-social-etudiant",
+    "fr": "dossier social étudiant",
+    "aliases": [
+      "DSE"
+    ],
+    "plain": {
+      "guided": "One online form for CROUS rooms and grants.",
+      "standard": "DSE: the single online application to CROUS for a grant and for student housing."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Constituez votre dossier social étudiant sur messervices.etudiant.gouv.fr.",
+      "en": "Fill in your student social file on messervices.etudiant.gouv.fr."
+    },
+    "forms": [
+      "DSE"
+    ],
+    "steps": []
+  },
+  {
+    "id": "bail",
+    "fr": "bail",
+    "aliases": [
+      "lease",
+      "contrat de location"
+    ],
+    "plain": {
+      "guided": "Your rental contract.",
+      "standard": "A lease: the rental contract between you and your landlord. Housing aid and proof of address often rely on it."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Bail d'habitation meublé.",
+      "en": "Lease for a furnished home."
+    },
+    "forms": [
+      "contrat de location"
+    ],
+    "steps": []
+  },
+  {
+    "id": "etat-des-lieux",
+    "fr": "état des lieux",
+    "aliases": [],
+    "plain": {
+      "guided": "A check of the home when you move in and out.",
+      "standard": "A written report on the state of the home, made when you move in and again when you move out. Compare them before you sign."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "État des lieux d'entrée signé par les deux parties.",
+      "en": "Move-in report signed by both sides."
+    },
+    "steps": []
+  },
+  {
+    "id": "caution",
+    "fr": "caution",
+    "aliases": [
+      "deposit"
+    ],
+    "plain": {
+      "guided": "The deposit you pay the landlord. Sometimes it means a guarantor.",
+      "standard": "Usually the deposit paid to the landlord and returned when you leave. The word can also mean a person who stands as your guarantor."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Le montant de la caution est indiqué dans le bail.",
+      "en": "The deposit amount is written in the lease."
+    },
+    "link": false,
+    "steps": []
+  },
+  {
+    "id": "garant",
+    "fr": "garant",
+    "aliases": [
+      "guarantor"
+    ],
+    "plain": {
+      "guided": "A person or service that pays your rent if you cannot.",
+      "standard": "A guarantor: a person or a service such as Visale that pays the landlord if you do not pay your rent."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Le propriétaire demande un garant en France.",
+      "en": "The landlord asks for a guarantor in France."
+    },
+    "forms": [
+      "garants"
+    ],
+    "steps": []
+  },
+  {
+    "id": "charges-locatives",
+    "fr": "charges locatives",
+    "aliases": [
+      "charges"
+    ],
+    "plain": {
+      "guided": "Costs added to rent, such as water or building upkeep.",
+      "standard": "Service charges added to the rent: shared building costs, sometimes water or heating. The lease says if they are included."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Loyer hors charges locatives.",
+      "en": "Rent without service charges."
+    },
+    "steps": []
+  },
+  {
+    "id": "preavis",
+    "fr": "préavis",
+    "aliases": [],
+    "plain": {
+      "guided": "The notice you give before leaving a home or job.",
+      "standard": "Notice period: how long before you leave a home or a job you must tell the other side, in writing."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Préavis de départ adressé au propriétaire.",
+      "en": "Notice of leaving sent to the landlord."
+    },
+    "steps": []
+  },
+  {
+    "id": "facture",
+    "fr": "facture",
+    "aliases": [],
+    "plain": {
+      "guided": "A bill.",
+      "standard": "A bill or invoice. A recent electricity, gas, internet or phone bill is a common proof of address."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Facture d'électricité à votre nom.",
+      "en": "Electricity bill in your name."
+    },
+    "forms": [
+      "factures"
+    ],
+    "steps": []
+  },
+  {
+    "id": "carte-bancaire",
+    "fr": "carte bancaire",
+    "aliases": [
+      "CB",
+      "bank card"
+    ],
+    "plain": {
+      "guided": "Your bank card.",
+      "standard": "Your bank card (CB). Some fees can only be paid online by card."
+    },
+    "status": "draft",
+    "example": {
+      "fr": "Paiement par carte bancaire uniquement.",
+      "en": "Card payment only."
+    },
+    "steps": []
   }
 ]

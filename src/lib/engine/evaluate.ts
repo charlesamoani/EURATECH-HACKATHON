@@ -26,6 +26,7 @@ export function evaluate(
   for (const slot of slots) {
     if (!extractions[slot.id]) {
       const m = msg("_missing");
+      const first = pack.rules.find((r) => r.slot === slot.id);
       results.push({
         ruleId: `missing:${slot.id}`,
         label: `${slot.label} is missing`,
@@ -34,8 +35,12 @@ export function evaluate(
         message: m.fail,
         howToFix: m.fix,
         evidence: [],
-        sourceUrl: pack.rules.find((r) => r.slot === slot.id)?.sourceUrl ?? pack.rules[0].sourceUrl,
-        checkedOn: pack.rules[0].checkedOn,
+        sourceUrl: first?.sourceUrl ?? pack.rules[0].sourceUrl,
+        sourceLabel: first?.sourceLabel,
+        checkedOn: first?.checkedOn ?? pack.rules[0].checkedOn,
+        ruleVersion: pack.version,
+        jurisdiction: pack.jurisdiction,
+        appliesTo: pack.appliesTo,
       });
     }
   }
@@ -43,7 +48,19 @@ export function evaluate(
   for (const rule of pack.rules) {
     if (!slotIds.has(rule.slot)) continue;
     const ex = extractions[rule.slot];
-    const base = { ruleId: rule.id, label: rule.label, slot: rule.slot, sourceUrl: rule.sourceUrl, checkedOn: rule.checkedOn, quote: rule.quote, toReverify: rule.toReverify };
+    const base = {
+      ruleId: rule.id,
+      label: rule.label,
+      slot: rule.slot,
+      sourceUrl: rule.sourceUrl,
+      sourceLabel: rule.sourceLabel,
+      checkedOn: rule.checkedOn,
+      quote: rule.quote,
+      toReverify: rule.toReverify,
+      ruleVersion: rule.version,
+      jurisdiction: rule.jurisdiction,
+      appliesTo: rule.appliesTo,
+    };
     const m = msg(rule.messageKey);
 
     if (rule.check === "manualReview") {
@@ -99,5 +116,8 @@ export function evaluate(
     noBlockingIssues: counts.RED === 0 && counts.GREY === 0,
     reviewCount: counts.AMBER,
     notChecked: pack.notChecked,
+    packVersion: pack.version,
+    jurisdiction: pack.jurisdiction,
+    authority: pack.authority,
   };
 }

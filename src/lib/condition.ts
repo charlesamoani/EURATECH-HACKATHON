@@ -13,3 +13,13 @@ export function evalCondition(c: Condition | undefined, profile: Partial<Profile
   if (c.in !== undefined) return c.in.includes(v as string | boolean);
   return true;
 }
+
+/** The profile fields a condition reads. */
+export function conditionFields(c: Condition | undefined, out: Set<string> = new Set()): Set<string> {
+  if (!c) return out;
+  if ("all" in c) c.all.forEach((x) => conditionFields(x, out));
+  else if ("any" in c) c.any.forEach((x) => conditionFields(x, out));
+  else if ("not" in c) conditionFields(c.not, out);
+  else out.add(c.field);
+  return out;
+}

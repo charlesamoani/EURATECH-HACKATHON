@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { _resetGuard, checkDaily, checkOrigin, checkRate, checkSize, checkTier, PER_MINUTE } from "@/lib/guard";
+import { _resetGuard, checkDaily, checkOrigin, checkRate, checkSize, checkTier, checkTileRate, PER_MINUTE } from "@/lib/guard";
 import { sampleManifest } from "@/lib/engine/cache";
 
 const h = (o: Record<string, string>) => new Headers(o);
@@ -13,6 +13,13 @@ describe("guard", () => {
     expect(checkOrigin(h({ origin: "http://localhost:3000" }), env)?.code).toBe("FORBIDDEN_ORIGIN");
     expect(checkOrigin(h({ origin: "http://localhost:3000" }), { NODE_ENV: "development" })).toBeNull();
     expect(checkOrigin(h({}), env)?.code).toBe("FORBIDDEN_ORIGIN");
+    // Same host as the request: preview deployments work without listing them.
+    expect(checkOrigin(h({ origin: "https://cachet-abc123.vercel.app", "x-forwarded-host": "cachet-abc123.vercel.app" }), env)).toBeNull();
+    expect(checkOrigin(h({ origin: "https://evil.example", "x-forwarded-host": "cachet-abc123.vercel.app" }), env)?.code).toBe("FORBIDDEN_ORIGIN");
+    expect(checkOrigin(h({ origin: "http://cachet-abc123.vercel.app", host: "cachet-abc123.vercel.app" }), env)?.code).toBe("FORBIDDEN_ORIGIN");
+    // A same-origin GET carries no Origin; the browser's fetch metadata says where it came from.
+    expect(checkOrigin(h({ "sec-fetch-site": "same-origin" }), env)).toBeNull();
+    expect(checkOrigin(h({ "sec-fetch-site": "cross-site" }), env)?.code).toBe("FORBIDDEN_ORIGIN");
   });
   it("20 requests a minute per IP", () => {
     for (let i = 0; i < PER_MINUTE; i++) expect(checkRate("1.2.3.4", 1000)).toBeNull();
@@ -37,5 +44,14 @@ describe("guard", () => {
     expect(checkTier(other, { AI_TIER: "free" }, true)?.code).toBe("SAMPLES_ONLY");
     expect(checkTier(other, { AI_TIER: "paid" }, false)?.code).toBe("SAMPLES_ONLY");
     expect(checkTier(other, { AI_TIER: "paid" }, true)).toBeNull();
+  });
+});
+
+describe("map tile limit", () => {
+  it("allows a burst of tiles, then stops one address for the rest of the minute only", () => {
+    for (let i = 0; i < 240; i++) expect(checkTileRate("9.9.9.9", 1000)).toBeNull();
+    expect(checkTileRate("9.9.9.9", 1000)?.status).toBe(429);
+    expect(checkTileRate("8.8.8.8", 1000)).toBeNull();
+    expect(checkTileRate("9.9.9.9", 62_000)).toBeNull();
   });
 });

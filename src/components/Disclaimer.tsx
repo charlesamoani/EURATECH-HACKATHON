@@ -16,6 +16,7 @@ export function Disclaimer({ dark = false }: { dark?: boolean }) {
           <Link className={link} href="/legal/mentions">{t("footer.mentions")}</Link>
           <Link className={link} href="/legal/privacy">{t("footer.privacy")}</Link>
           <Link className={link} href="/legal/about">{t("footer.about")}</Link>
+          <Link className={link} href="/organisations">{t("footer.orgs")}</Link>
         </nav>
         <div className="opacity-80"><Logo dark={dark} /></div>
       </div>

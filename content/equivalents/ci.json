@@ -1,0 +1,113 @@
+{
+  "country": "CI",
+  "countryName": "Côte d'Ivoire",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "CI",
+      "local": "Mairie (commune)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Run by an elected mayor and council",
+        "Keeps the civil registry (état civil)"
+      ],
+      "differences": [
+        "Outside communes, civil registry is also kept at the sous-préfecture (Draft).",
+        "French civil records come only from the French mairie where the event was registered."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "CI",
+      "local": "Préfecture (département); permits for foreigners: identification office (to confirm)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Represents the State locally, headed by a préfet"
+      ],
+      "differences": [
+        "In France the préfecture also handles residence permits for foreigners. In Côte d'Ivoire that is handled by a national office (Draft)."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "CI",
+      "local": "Extrait d'acte de naissance (centre d'état civil)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Official record of birth"
+      ],
+      "differences": [
+        "France often asks for a full copy (copie intégrale) that names both parents. A short extract may not be enough."
+      ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "CI",
+      "local": "Extrait de casier judiciaire (court registry, greffe)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the national criminal record service in France. An Ivorian extract covers Côte d'Ivoire only."
+      ]
+    },
+    {
+      "termId": "certificat-de-scolarite",
+      "country": "CI",
+      "local": "Certificat de scolarité (from your school or university)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Says you are enrolled at a school or university"
+      ],
+      "differences": [
+        "In France the certificate comes from your French school, for the current school year. One from home does not replace it."
+      ]
+    },
+    {
+      "termId": "attestation-d-hebergement",
+      "country": "CI",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No standard national form known. In France it is a signed letter from the person who hosts you (to confirm with a reviewer)."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "Commune (mairie); sous-préfecture outside communes",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "Département (headed by a préfet)",
+      "status": "draft"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "Préfecture for State matters; a national office for permits (to confirm)",
+      "status": "draft"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "Région (regional council)",
+      "status": "draft"
+    }
+  ],
+  "openPoints": [
+    "Name of the office that issues residence permits for foreigners: an Ivorian reviewer must confirm.",
+    "Where districts sit next to régions needs a reviewer."
+  ]
+}

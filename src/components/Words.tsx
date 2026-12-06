@@ -9,6 +9,7 @@ import { pickCopy, useMode, useT } from "@/store/hooks";
 import { countryName } from "@/lib/countries";
 import { EqStatusChip, StampChip } from "./Chips";
 import { cn } from "@/lib/cn";
+import { TermExample } from "./TermLink";
 
 /** The French term as a stamped chip; tap for the Words sheet (guided) or hover/focus tooltip (standard). */
 export function WordChip({ termId, className }: { termId: string; className?: string }) {
@@ -33,7 +34,7 @@ export function WordChip({ termId, className }: { termId: string; className?: st
 export function WordSheet({ termId, onClose }: { termId: string; onClose: () => void }) {
   const t = useT();
   const mode = useMode();
-  const country = useAppStore((s) => s.profile?.nationality ?? "GH");
+  const country = useAppStore((s) => s.profile?.nationality ?? "");
   const lang = useAppStore((s) => s.profile?.language ?? "en");
   const ref = useRef<HTMLDialogElement>(null);
   const term = glossary.find((g) => g.id === termId)!;
@@ -64,10 +65,15 @@ export function WordSheet({ termId, onClose }: { termId: string; onClose: () => 
           </button>
         </div>
         <p className="mt-5 text-lg text-nuit">{pickCopy(term.plain, mode)}</p>
-        {res.kind === "equivalent" && res.equivalent.status !== "none" && (
+        <TermExample term={term} className="mt-4 text-[15px]" />
+        {(res.kind === "equivalent" || res.kind === "related") && (
           <div className="mt-5 rounded-[var(--radius-card)] bg-papier p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-sm font-semibold text-graphite">{t("words.closest", { country: countryName(country, lang) })}</span>
+              <span className="text-sm font-semibold text-graphite">
+                {res.kind === "related"
+                  ? t("words.closest.via", { country: countryName(country, lang), term: res.via.fr })
+                  : t("words.closest", { country: countryName(country, lang) })}
+              </span>
               <EqStatusChip status={res.equivalent.status} />
             </div>
             <p className="mt-1 font-display text-xl font-bold">
@@ -76,8 +82,11 @@ export function WordSheet({ termId, onClose }: { termId: string; onClose: () => 
             <p className="mt-2 text-sm text-none">{t("step.closest")}</p>
           </div>
         )}
-        {(res.kind === "glossary" || (res.kind === "equivalent" && res.equivalent.status === "none")) && (
-          <p className="mt-5 rounded-[var(--radius-card)] bg-papier p-4 text-graphite">{t("words.noeq")}</p>
+        {res.kind === "glossary" && (
+          <div className="mt-5 rounded-[var(--radius-card)] bg-papier p-4 text-graphite">
+            <p>{t("words.noeq", { country: countryName(country, lang) })}</p>
+            {res.note && <p className="mt-1 text-sm">{res.note}</p>}
+          </div>
         )}
         <Link href={`/app/words?q=${encodeURIComponent(term.fr)}`} className="mt-5 inline-flex min-h-11 items-center gap-1 font-semibold text-encre hover:underline" onClick={onClose}>
           {t("nav.words")} <ArrowRight size={16} aria-hidden />

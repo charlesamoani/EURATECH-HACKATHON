@@ -1,0 +1,142 @@
+{
+  "country": "LB",
+  "countryName": "Lebanon",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "LB",
+      "local": "Municipalité (baladiyé); civil records at the Personal Status office",
+      "status": "draft",
+      "same": [
+        "Local council services"
+      ],
+      "differences": [
+        "Civil records in Lebanon are kept by the Personal Status Directorate, not the municipality. French records come from the French mairie."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "LB",
+      "local": "Mohafazat (mohafez, governor)",
+      "status": "draft",
+      "same": [
+        "Represents the State in an area"
+      ],
+      "differences": [
+        "Foreigners' residence in Lebanon is handled by General Security. In France the préfecture handles residence permits."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "LB",
+      "local": "Extrait d'état civil individuel (Personal Status Directorate)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Official record of birth, kept at the civil registry"
+      ],
+      "differences": [
+        "France often asks for a full copy (copie intégrale) that names both parents. A short extract may not be enough."
+      ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "LB",
+      "local": "Extrait du casier judiciaire (Internal Security Forces)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the French national criminal record service. A Lebanon certificate covers Lebanon only."
+      ]
+    },
+    {
+      "termId": "certificat-de-scolarite",
+      "country": "LB",
+      "local": "Certificat de scolarité (from your school or university)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Says you are enrolled at a school or university"
+      ],
+      "differences": [
+        "In France the certificate comes from your French school, for the current year. One from home does not replace it."
+      ]
+    },
+    {
+      "termId": "attestation-d-hebergement",
+      "country": "LB",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No standard national form known. In France it is a signed letter from the person who hosts you (to confirm with a reviewer)."
+      ]
+    },
+    {
+      "termId": "ameli",
+      "country": "LB",
+      "local": "CNSS, Caisse nationale de sécurité sociale",
+      "status": "draft",
+      "same": [
+        "Pays back part of health costs"
+      ],
+      "differences": [
+        "Cover at home does not carry over. In France you register with French health insurance (Ameli)."
+      ]
+    },
+    {
+      "termId": "impots",
+      "country": "LB",
+      "local": "Ministry of Finance, tax directorate",
+      "status": "draft",
+      "same": [
+        "The national tax administration"
+      ],
+      "differences": [
+        "In France you file a yearly income return even with low or no income; the notice is often asked for by other offices."
+      ]
+    },
+    {
+      "termId": "caf",
+      "country": "LB",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No single office known that pays both family and housing aid as the CAF does (to confirm with a reviewer)."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "Municipalité",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "Caza (qaimaqam)",
+      "status": "draft"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "Mohafazat (mohafez)",
+      "status": "draft"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "",
+      "status": "none"
+    }
+  ],
+  "openPoints": [
+    "A reviewer from Lebanon must confirm each local name before it is marked sourced."
+  ]
+}

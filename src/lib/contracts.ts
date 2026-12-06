@@ -21,6 +21,7 @@ export const JourneyId = z.enum([
   "refugee-first-steps",
   "worker",
   "family",
+  "founder",
 ]);
 export type JourneyId = z.infer<typeof JourneyId>;
 
@@ -32,6 +33,8 @@ export type Arrival = z.infer<typeof Arrival>;
 
 export const PermitNow = z.enum([
   "vlsts_student",
+  /** A long-stay visa that is not for study: work, family or business. */
+  "vlsts_other",
   "residence_permit",
   "short_stay_visa",
   "none_or_expired",
@@ -49,12 +52,16 @@ export const Profile = z.object({
   permitNow: PermitNow,
   permitExpiry: ISODate.optional(),
   region: z.enum(["lille", "other"]),
+  /** Optional, typed by the person. Used for the map and to say which préfecture; never sent anywhere. */
+  city: z.string().max(80).optional(),
   uiMode: UiMode,
   largeText: z.boolean(),
   readAloud: z.boolean(),
   language: Language,
   explainLanguage: ExplainLanguage,
   housing: z.enum(["tenant", "crous", "hosted"]).optional(),
+  /** Self-reported, optional. Used only to explain the path, never to decide a requirement. */
+  frenchLevel: z.enum(["beginner", "intermediate", "fluent"]).optional(),
   isMeansTestedScholar: z.boolean().optional(),
   resources: z.enum(["scholarship", "job", "sponsor", "own_funds"]).optional(),
   diplomaLevel: z.enum(["licence_pro", "master_equiv", "other"]).optional(),
@@ -162,7 +169,7 @@ export type DocType = z.infer<typeof DocType>;
 export const Phase = z.enum(["before_flight", "first_week", "first_month", "settling_in"]);
 export type Phase = z.infer<typeof Phase>;
 
-export const StepStatus = z.enum(["todo", "in_progress", "checked", "done", "blocked"]);
+export const StepStatus = z.enum(["todo", "in_progress", "checked", "done", "blocked", "needs_review"]);
 export type StepStatus = z.infer<typeof StepStatus>;
 
 export const Step = z.object({
@@ -228,7 +235,11 @@ export type PlanStep = Step & {
   urgency: Urgency;
   needsFirst: string[];
   factsToShow: ShownFact[];
-  origin?: "journey" | "letter" | "user";
+  origin?: "journey" | "letter" | "user" | "recovery";
+  /** For recovery steps: the step they unblock and the issue that created them. */
+  recoveryFor?: { stepId: string; issueId: string };
+  /** For a step paused by a reported problem. */
+  pausedBy?: string;
 };
 
 /* ---------- Words ---------- */
@@ -241,6 +252,20 @@ export const GlossaryTerm = z.object({
   note: z.string().optional(),
   redFlag: z.boolean().optional(),
   status: z.enum(["draft", "sourced"]),
+  /** A line as it might appear on a French letter or form, and what it means. No figures. */
+  example: z.object({ fr: z.string().min(1), en: z.string().min(1) }),
+  /** Journey and playbook step ids where the term appears (generated: npm run glossary:steps). */
+  steps: z.array(z.string()).default([]),
+  /** Extra written forms to link in step copy (plurals, short forms). The French form is always linked. */
+  forms: z.array(z.string()).default([]),
+  /** false: never link this term inside step copy (too common a word). */
+  link: z.boolean().default(true),
+  /**
+   * Broader terms whose country comparison also tells you something about this one
+   * (CPAM is the local office of Ameli). Used only when a pack has no line for the term
+   * itself, and always shown as "through <related term>", never as this term's equivalent.
+   */
+  related: z.array(z.string()).default([]),
 });
 export type GlossaryTerm = z.infer<typeof GlossaryTerm>;
 export const GlossaryFile = z.array(GlossaryTerm);
@@ -301,6 +326,13 @@ export const DocumentSlot = z.object({
 });
 export type DocumentSlot = z.infer<typeof DocumentSlot>;
 
+/** Who a rule is written for. "all" means anyone on that procedure. */
+export const UserCategory = z.enum(["student", "employee", "family", "entrepreneur", "refugee", "all"]);
+export type UserCategory = z.infer<typeof UserCategory>;
+
+/** "FR" for a national rule, "FR-59" for one department's préfecture list. */
+export const Jurisdiction = z.string().regex(/^FR(-[0-9AB]{2,3})?$/);
+
 export const Rule = z.object({
   id: z.string(),
   label: z.string(),
@@ -322,6 +354,11 @@ export const Rule = z.object({
   checkedOn: ISODate,
   quote: z.string().optional(),
   toReverify: z.boolean().optional(),
+  /** Raised each time the rule's logic or source changes, so a report says which rule it used. */
+  version: z.number().int().min(1).default(1),
+  jurisdiction: Jurisdiction.default("FR"),
+  appliesTo: z.array(UserCategory).min(1).default(["all"]),
+  sourceLabel: z.string().optional(),
 });
 export type Rule = z.infer<typeof Rule>;
 
@@ -332,6 +369,11 @@ export const Pack = z.object({
   slots: z.array(DocumentSlot),
   rules: z.array(Rule),
   notChecked: z.array(z.string()),
+  version: z.number().int().min(1).default(1),
+  jurisdiction: Jurisdiction.default("FR"),
+  /** Who decides on this file (the list belongs to them, not to Cachet). */
+  authority: z.string().optional(),
+  appliesTo: z.array(UserCategory).min(1).default(["all"]),
 });
 export type Pack = z.infer<typeof Pack>;
 
@@ -375,6 +417,11 @@ export const RuleResult = z.object({
   checkedOn: ISODate,
   quote: z.string().optional(),
   toReverify: z.boolean().optional(),
+  /** Which rule version decided this line (optional: reports saved before versions existed). */
+  ruleVersion: z.number().int().optional(),
+  jurisdiction: z.string().optional(),
+  appliesTo: z.array(UserCategory).optional(),
+  sourceLabel: z.string().optional(),
 });
 export type RuleResult = z.infer<typeof RuleResult>;
 
@@ -386,6 +433,9 @@ export const Report = z.object({
   noBlockingIssues: z.boolean(),
   reviewCount: z.number(),
   notChecked: z.array(z.string()),
+  packVersion: z.number().int().optional(),
+  jurisdiction: z.string().optional(),
+  authority: z.string().optional(),
 });
 export type Report = z.infer<typeof Report>;
 
@@ -426,6 +476,9 @@ export const ApiErrorCode = z.enum([
   "SAMPLES_ONLY",
   "AI_ERROR",
   "NOT_CONFIGURED",
+  "NOT_FOUND",
+  "RED_FLAG",
+  "AI_INVALID",
 ]);
 export const ApiError = z.object({ error: z.object({ code: ApiErrorCode, message: z.string() }) });
 export type ApiError = z.infer<typeof ApiError>;
@@ -441,3 +494,73 @@ export type ExtractRequest = z.infer<typeof ExtractRequest>;
 
 export const ExplainResult = z.object({ term: z.string(), plain: z.string(), label: z.literal("AI explanation, not checked") });
 export type ExplainResult = z.infer<typeof ExplainResult>;
+
+
+/* ---------- Country document rules ---------- */
+
+export const FrenchVersion = z.enum(["usual", "on_request", "no", "depends"]);
+export const CountryDocRule = z.object({
+  civilDocLanguages: z.array(z.string()).min(1),
+  frenchVersion: FrenchVersion,
+  note: z.string().optional(),
+  /** Overrides the file-level confidence once a person has checked this country. */
+  confidence: Confidence.optional(),
+});
+export const CountryDocsFile = z.object({
+  about: z.string(),
+  sourceUrl: z.string().url(),
+  checkedOn: ISODate,
+  checkedBy: z.string(),
+  confidence: Confidence,
+  countries: z.record(z.string(), CountryDocRule),
+});
+export type CountryDocsFile = z.infer<typeof CountryDocsFile>;
+
+/* ---------- Reported problems and recovery playbooks ---------- */
+
+export const IssueKind = z.enum(["doc_rejected", "no_reply", "asked_more_docs", "appointment_missed", "other"]);
+export type IssueKind = z.infer<typeof IssueKind>;
+export const IssueDoc = z.enum(["birth_certificate", "passport", "residence_document", "address_proof", "bank_details", "photo", "enrolment", "other"]);
+export type IssueDoc = z.infer<typeof IssueDoc>;
+export const IssueReason = z.enum(["not_translated", "missing_parents", "too_old", "unreadable", "not_original", "wrong_name", "unknown"]);
+export type IssueReason = z.infer<typeof IssueReason>;
+
+export const Issue = z.object({
+  id: z.string(),
+  stepId: z.string(),
+  kind: IssueKind,
+  doc: IssueDoc.optional(),
+  reason: IssueReason,
+  /** The person's own words. Stays on the device. */
+  note: z.string().max(2000).optional(),
+  createdOn: ISODate,
+  source: z.enum(["local", "ai"]),
+});
+export type Issue = z.infer<typeof Issue>;
+
+export const PlaybookStep = z.object({
+  key: z.string(),
+  icon: PictogramName,
+  when: Condition.optional(),
+  /** "stalled": reuse the paused step's own place (website, office). */
+  where: z.union([z.literal("stalled"), z.object({ label: z.string(), url: z.string().url().optional(), kind: z.enum(["online", "in_person", "post", "phone"]) })]),
+  title: Copy,
+  why: Copy,
+  how: z.object({ guided: z.array(z.string()).min(1).max(3), standard: z.array(z.string()).min(1) }),
+  words: z.array(z.string()).default([]),
+  facts: z.array(z.string()).default([]),
+});
+export const Playbook = z.object({ id: z.string(), kind: IssueKind, steps: z.array(PlaybookStep).min(1) });
+export type Playbook = z.infer<typeof Playbook>;
+export const PlaybooksFile = z.object({ playbooks: z.array(Playbook) });
+
+/** What the AI (or the local reader) understood from the person's words. Code decides what happens next. */
+export const SituationReading = z.object({
+  stepId: z.string().nullable(),
+  kind: IssueKind,
+  doc: IssueDoc.nullable(),
+  reason: IssueReason,
+  legalDecision: z.boolean(),
+  confidence: z.number().min(0).max(1),
+});
+export type SituationReading = z.infer<typeof SituationReading>;

@@ -12,9 +12,13 @@ import { StepRow } from "@/components/StepViews";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/journey/dates";
-import { journeys } from "@/lib/content";
+import { countryPacks, journeys } from "@/lib/content";
 import { countryName } from "@/lib/countries";
 import { StubView } from "@/components/StubView";
+import { AskCard } from "@/components/AskCard";
+import { InsightsPanel } from "@/components/Insights";
+import { PathInThreeLines } from "@/components/WhyForYou";
+import { PlanChangeCard, StatusSummary } from "@/components/PlanChangeCard";
 
 function Pill({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
   return (
@@ -36,7 +40,7 @@ function ProfilingCard() {
   const dismiss = useAppStore((s) => s.dismissProfiling);
   const dismissed = useAppStore((s) => s.profilingDismissed);
   if (dismissed || profile.journey !== "student-arrival") return null;
-  if (profile.housing && profile.isMeansTestedScholar !== undefined && profile.resources) return null;
+  if (profile.housing && profile.isMeansTestedScholar !== undefined && profile.resources && profile.frenchLevel) return null;
 
   return (
     <section aria-labelledby="pp" className="anim-rise rounded-[var(--radius-card)] border border-brume bg-white p-5">
@@ -63,6 +67,14 @@ function ProfilingCard() {
             <Pill on={profile.isMeansTestedScholar === true} label={t("today.yes")} onClick={() => patch({ isMeansTestedScholar: true })} />
             <Pill on={profile.isMeansTestedScholar === false} label={t("today.no")} onClick={() => patch({ isMeansTestedScholar: false })} />
             <Pill on={false} label={t("today.dontknow")} onClick={() => patch({ isMeansTestedScholar: undefined })} />
+          </div>
+        </div>
+        <div>
+          <p className="font-semibold text-nuit">{t("today.french")}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {(["beginner", "intermediate", "fluent"] as const).map((f) => (
+              <Pill key={f} on={profile.frenchLevel === f} label={t(`today.french.${f}`)} onClick={() => patch({ frenchLevel: f })} />
+            ))}
           </div>
         </div>
         <div>
@@ -102,6 +114,8 @@ export default function TodayPage() {
           </div>
           <ProgressRing value={doneCount} total={steps.length} size={56} stroke={6} />
         </header>
+        <PlanChangeCard />
+        <StatusSummary statuses={steps.map((s) => s.status)} />
         <ul className="overflow-hidden rounded-[var(--radius-card)] border border-brume bg-white">
           {steps.map((s) => (
             <StepRow key={s.id} step={s} defaultOpen={s.id === next?.id} />
@@ -123,6 +137,9 @@ export default function TodayPage() {
           <ProgressRing value={doneCount} total={steps.length} size={56} stroke={6} />
         </div>
       </header>
+
+      <PlanChangeCard />
+      <StatusSummary statuses={steps.map((s) => s.status)} />
 
       {/* Next step: the one large element */}
       {next ? (
@@ -159,6 +176,10 @@ export default function TodayPage() {
       ) : (
         <p className="rounded-[var(--radius-card)] border border-brume bg-white p-6 text-lg text-graphite">{t("today.empty")}</p>
       )}
+
+      <PathInThreeLines />
+
+      <InsightsPanel />
 
       <ProfilingCard />
 
@@ -243,14 +264,34 @@ export default function TodayPage() {
             <p className="mt-3 text-graphite">—</p>
           )}
           <Link href="/app/words" className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-encre hover:underline">
-            {t("words.closest", { country })} <ArrowRight size={14} aria-hidden />
+            {countryPacks[profile.nationality] ? t("words.closest", { country }) : t("nav.words")} <ArrowRight size={14} aria-hidden />
           </Link>
         </section>
+
+        <AskCard />
+
+        <Link href="/app/map" className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-brume bg-white p-5 hover:border-encre-clair">
+          <Pictogram name="building" size={44} />
+          <span className="flex-1">
+            <span className="block font-display text-lg font-bold text-nuit">{t("map.title")}</span>
+            <span className="text-sm text-graphite">{t("map.sub")}</span>
+          </span>
+          <ArrowRight size={18} className="text-encre transition-transform group-hover:translate-x-1" aria-hidden />
+        </Link>
+
+        <Link href="/app/services" className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-brume bg-white p-5 hover:border-encre-clair">
+          <Pictogram name="people" size={44} />
+          <span className="flex-1">
+            <span className="block font-display text-lg font-bold text-nuit">{t("services.title")}</span>
+            <span className="text-sm text-graphite">{t("services.sub")}</span>
+          </span>
+          <ArrowRight size={18} className="text-encre transition-transform group-hover:translate-x-1" aria-hidden />
+        </Link>
 
         {profile.journey !== "refugee-first-steps" && (
           <section aria-labelledby="tools" className="grid gap-3">
             <h2 id="tools" className="sr-only">
-              Tools
+              {t("today.tools")}
             </h2>
             <Link href="/app/check/student_permit_renewal_lille" className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-brume bg-white p-5 hover:border-encre-clair">
               <Pictogram name="folder" size={44} />

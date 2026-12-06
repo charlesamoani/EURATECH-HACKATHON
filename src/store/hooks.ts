@@ -1,7 +1,8 @@
 "use client";
 import { useMemo, useSyncExternalStore } from "react";
 import { useAppStore } from "./useAppStore";
-import { facts, journeys } from "@/lib/content";
+import { facts, journeys, playbooks } from "@/lib/content";
+import { replan } from "@/lib/replan";
 import { plan } from "@/lib/journey/plan";
 import { todayISO } from "@/lib/journey/dates";
 import { translate, type I18nKey } from "@/i18n";
@@ -59,6 +60,7 @@ export function usePlan(): PlanStep[] {
   const statuses = useAppStore((s) => s.statuses);
   const requested = useAppStore((s) => s.requested);
   const letterSteps = useAppStore((s) => s.letterSteps);
+  const issues = useAppStore((s) => s.issues);
   const version = useAppStore((s) => s.planVersion);
   const today = useToday();
   return useMemo(() => {
@@ -87,7 +89,7 @@ export function usePlan(): PlanStep[] {
         origin: "letter",
       } satisfies PlanStep;
     });
-    return [...base, ...fromLetters];
+    return replan({ steps: [...base, ...fromLetters], issues: issues ?? [], playbooks, profile, facts, statuses });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profile, statuses, requested, letterSteps, version, today]);
+  }, [profile, statuses, requested, letterSteps, issues, version, today]);
 }

@@ -1,0 +1,142 @@
+{
+  "country": "TN",
+  "countryName": "Tunisia",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "TN",
+      "local": "Municipalité (baladiya), état civil",
+      "status": "draft",
+      "same": [
+        "Keeps the civil registry for the municipality"
+      ],
+      "differences": [
+        "A town hall abroad cannot issue French civil records. French records come from the French mairie where the event was registered."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "TN",
+      "local": "Gouvernorat (gouverneur); délégation below it",
+      "status": "draft",
+      "same": [
+        "Represents the State in an area"
+      ],
+      "differences": [
+        "In France the préfecture also handles residence permits for foreigners."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "TN",
+      "local": "Extrait de naissance or copie intégrale (municipalité)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Official record of birth, kept at the civil registry"
+      ],
+      "differences": [
+        "France often asks for a full copy (copie intégrale) that names both parents. A short extract may not be enough."
+      ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "TN",
+      "local": "Extrait du casier judiciaire, known as bulletin numéro trois (Ministry of the Interior)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the French national criminal record service. A Tunisia certificate covers Tunisia only."
+      ]
+    },
+    {
+      "termId": "certificat-de-scolarite",
+      "country": "TN",
+      "local": "Certificat de scolarité (from your school or university)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Says you are enrolled at a school or university"
+      ],
+      "differences": [
+        "In France the certificate comes from your French school, for the current year. One from home does not replace it."
+      ]
+    },
+    {
+      "termId": "attestation-d-hebergement",
+      "country": "TN",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No standard national form known. In France it is a signed letter from the person who hosts you (to confirm with a reviewer)."
+      ]
+    },
+    {
+      "termId": "ameli",
+      "country": "TN",
+      "local": "CNAM, Caisse nationale d'assurance maladie",
+      "status": "draft",
+      "same": [
+        "Pays back part of health costs"
+      ],
+      "differences": [
+        "Cover at home does not carry over. In France you register with French health insurance (Ameli)."
+      ]
+    },
+    {
+      "termId": "impots",
+      "country": "TN",
+      "local": "Recette des finances (Direction générale des impôts)",
+      "status": "draft",
+      "same": [
+        "The national tax administration"
+      ],
+      "differences": [
+        "In France you file a yearly income return even with low or no income; the notice is often asked for by other offices."
+      ]
+    },
+    {
+      "termId": "caf",
+      "country": "TN",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No single office known that pays both family and housing aid as the CAF does (to confirm with a reviewer)."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "Municipalité",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "Délégation",
+      "status": "draft"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "Gouvernorat (gouverneur)",
+      "status": "draft"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "",
+      "status": "none"
+    }
+  ],
+  "openPoints": [
+    "A reviewer from Tunisia must confirm each local name before it is marked sourced."
+  ]
+}

@@ -3,15 +3,16 @@ import { ExternalLink, Phone, Users } from "lucide-react";
 import { useT } from "@/store/hooks";
 import { Pictogram } from "./Pictogram";
 
-/** Seed B5. Links and opening times to be confirmed by a person before the demo. */
+/** Free help anywhere in France. Opening hours are on each site, not copied here. */
 const LINKS = [
-  { label: "La Cimade (opening hours to confirm)", url: "https://www.lacimade.org/etre-aide-par-la-cimade/", Icon: Users },
-  { label: "Your school's international office (Maison Internationale or equivalent)", url: "https://www.univ-lille.fr/international", Icon: Users },
-  { label: "Bar association legal-aid desk (Ordre des avocats de Lille)", url: "https://www.avocats-lille.com", Icon: Users },
-  { label: "Allo Service Public", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33328", Icon: Phone },
+  { label: "La Cimade (free help for foreigners)", url: "https://www.lacimade.org/etre-aide-par-la-cimade/", Icon: Users },
+  { label: "France Services (free help in person, near you)", url: "https://www.france-services.gouv.fr", Icon: Users },
+  { label: "Free legal information (justice.fr)", url: "https://www.justice.fr", Icon: Users },
+  { label: "Allo Service Public", url: "https://www.service-public.gouv.fr/contact/accueil", Icon: Phone },
 ];
 
-export function HandOffBlock({ compact }: { compact?: boolean }) {
+/** stacked: one column of links, for narrow places such as an answer in a conversation. */
+export function HandOffBlock({ compact, stacked }: { compact?: boolean; stacked?: boolean }) {
   const t = useT();
   return (
     <section aria-labelledby="handoff-title" className="overflow-hidden rounded-[var(--radius-card)] bg-nuit text-white">
@@ -27,7 +28,7 @@ export function HandOffBlock({ compact }: { compact?: boolean }) {
         </div>
       </div>
       {!compact && (
-        <ul className="grid gap-px bg-white/10 sm:grid-cols-2">
+        <ul className={stacked ? "grid gap-px bg-white/10" : "grid gap-px bg-white/10 sm:grid-cols-2"}>
           {LINKS.map(({ label, url, Icon }) => (
             <li key={url} className="bg-nuit">
               <a href={url} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center gap-3 px-5 py-3 text-[15px] font-semibold text-white hover:bg-white/5">

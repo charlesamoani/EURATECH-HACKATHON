@@ -17,6 +17,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { formatChecked } from "@/lib/facts";
 import { MIN_CONFIDENCE } from "@/lib/engine/checks";
+import { listFits } from "@/lib/engine/categories";
 
 function ExtractionPreview({ slot, ex, onChange }: { slot: DocumentSlot; ex: Extraction; onChange: (e: Extraction) => void }) {
   const t = useT();
@@ -39,7 +40,7 @@ function ExtractionPreview({ slot, ex, onChange }: { slot: DocumentSlot; ex: Ext
               <label key={k} className="block">
                 <span className="flex items-center justify-between text-xs font-semibold text-graphite">
                   {k.replace(/_/g, " ")}
-                  <span className={cn(weak ? "text-bad" : "text-none")}>{ex.corrected.includes(k) ? "corrected by you" : `${Math.round(f.confidence * 100)} / 100`}</span>
+                  <span className={cn(weak ? "text-bad" : "text-none")}>{ex.corrected.includes(k) ? t("check.corrected") : `${Math.round(f.confidence * 100)} / 100`}</span>
                 </span>
                 <input
                   value={f.value ?? ""}
@@ -64,6 +65,7 @@ function ExtractionPreview({ slot, ex, onChange }: { slot: DocumentSlot; ex: Ext
 }
 
 function EvidenceCompare({ r }: { r: RuleResult }) {
+  const t = useT();
   if (!r.evidence.length) return null;
   return (
     <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -77,7 +79,7 @@ function EvidenceCompare({ r }: { r: RuleResult }) {
             <div className="rounded-lg border border-brume bg-papier px-3 py-2">
               <div className="flex justify-between text-xs font-semibold text-none">
                 <span>{e.compareLabel}</span>
-                {e.score !== undefined && <span>match {Math.round(e.score * 100)} / 100</span>}
+                {e.score !== undefined && <span>{t("check.match", { n: Math.round(e.score * 100) })}</span>}
               </div>
               <div className="font-mono text-sm font-bold text-nuit">{e.compareTo ?? "—"}</div>
             </div>
@@ -88,13 +90,69 @@ function EvidenceCompare({ r }: { r: RuleResult }) {
   );
 }
 
-function ReportCard({ report, slots }: { report: Report; slots: DocumentSlot[] }) {
+function RuleMeta({ r }: { r: RuleResult }) {
+  const t = useT();
+  const jur = r.jurisdiction === "FR" ? t("jur.FR") : r.jurisdiction === "FR-59" ? t("jur.FR-59") : r.jurisdiction ? t("jur.dept", { code: r.jurisdiction.slice(3) }) : null;
+  const who = r.appliesTo?.map((c) => t(`cat.${c}`)).join(", ");
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-none">
+      {r.ruleVersion !== undefined && !r.ruleId.startsWith("missing:") && <span>{t("check.rule", { id: r.ruleId, v: r.ruleVersion })}</span>}
+      {jur && <span>· {jur}</span>}
+      {who && <span>· {t("check.for", { who })}</span>}
+      <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-encre hover:underline">
+        · {r.sourceLabel ?? new URL(r.sourceUrl).hostname} · {t("source.checked", { date: formatChecked(r.checkedOn) })} <ExternalLink size={11} aria-hidden />
+      </a>
+    </div>
+  );
+}
+
+function ResultItem({ r, slots, i }: { r: RuleResult; slots: DocumentSlot[]; i: number }) {
+  const t = useT();
+  return (
+    <li
+      className={cn(
+        "anim-rise rounded-[var(--radius-card)] border bg-white p-4 sm:p-5",
+        r.verdict === "RED" ? "border-bad/30" : r.verdict === "GREY" ? "border-none/30" : r.verdict === "AMBER" ? "border-warn/30" : "border-brume",
+      )}
+      style={{ animationDelay: `${Math.min(i, 10) * 50}ms` }}
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <StatusChip verdict={r.verdict} />
+        <span className="text-xs font-semibold text-graphite">{slots.find((s) => s.id === r.slot)?.label}</span>
+        {r.toReverify && <span className="rounded-full bg-warn-bg px-2 py-0.5 text-xs font-bold text-warn">{t("check.reverify")}</span>}
+      </div>
+      <h3 className="mt-2 font-display text-lg font-bold">{r.label}</h3>
+      <p className="mt-1 text-graphite">{r.message}</p>
+      {r.howToFix && r.verdict !== "GREEN" && (
+        <p className="mt-2 rounded-lg bg-papier px-3 py-2 text-[15px] text-nuit">
+          <span className="font-bold">{t("check.fix")}: </span>
+          {r.howToFix}
+        </p>
+      )}
+      {r.quote && (
+        <p className="mt-2 flex gap-2 text-sm italic text-graphite">
+          <Quote size={14} className="mt-0.5 shrink-0 text-encre" aria-hidden /> {r.quote}
+        </p>
+      )}
+      {r.verdict !== "GREEN" && <EvidenceCompare r={r} />}
+      <RuleMeta r={r} />
+    </li>
+  );
+}
+
+/**
+ * The report keeps three things apart: what the AI read, which fixed rules passed,
+ * and what to review. It never reads as an approval: the authority decides.
+ */
+function ReportCard({ report, slots, extractions }: { report: Report; slots: DocumentSlot[]; extractions: Record<string, Extraction> }) {
   const t = useT();
   const order = { RED: 0, GREY: 1, AMBER: 2, GREEN: 3 };
-  const sorted = [...report.results].sort((a, b) => order[a.verdict] - order[b.verdict]);
+  const attention = report.results.filter((r) => r.verdict !== "GREEN").sort((a, b) => order[a.verdict] - order[b.verdict]);
+  const passed = report.results.filter((r) => r.verdict === "GREEN");
   const ok = report.noBlockingIssues;
+  const checkedSlots = slots.filter((s) => report.results.some((r) => r.slot === s.id));
   return (
-    <section aria-labelledby="report" className="space-y-4" aria-live="polite">
+    <section aria-labelledby="report" className="space-y-5" aria-live="polite">
       <div className={cn("anim-rise flex items-start gap-4 rounded-2xl p-5 sm:p-6", ok ? "bg-ok-bg" : "bg-bad-bg")}>
         {ok ? <CircleCheckBig size={32} className="shrink-0 text-ok" aria-hidden /> : <ShieldAlert size={32} className="shrink-0 text-bad" aria-hidden />}
         <div>
@@ -109,45 +167,53 @@ function ReportCard({ report, slots }: { report: Report; slots: DocumentSlot[] }
               </span>
             ))}
           </div>
+          <p className="mt-3 text-[15px] text-nuit" data-testid="not-decision">
+            {t("check.notdecision", { v: report.packVersion ?? 1, authority: report.authority ?? t("check.authority.default") })}
+          </p>
         </div>
       </div>
 
-      <ul className="space-y-3">
-        {sorted.map((r, i) => (
-          <li
-            key={r.ruleId}
-            className={cn(
-              "anim-rise rounded-[var(--radius-card)] border bg-white p-4 sm:p-5",
-              r.verdict === "RED" ? "border-bad/30" : r.verdict === "GREY" ? "border-none/30" : r.verdict === "AMBER" ? "border-warn/30" : "border-brume",
-            )}
-            style={{ animationDelay: `${Math.min(i, 10) * 50}ms` }}
-          >
-            <div className="flex flex-wrap items-center gap-2">
-              <StatusChip verdict={r.verdict} />
-              <span className="font-mono text-xs text-none">{r.ruleId}</span>
-              <span className="text-xs font-semibold text-graphite">· {slots.find((s) => s.id === r.slot)?.label}</span>
-              {r.toReverify && <span className="rounded-full bg-warn-bg px-2 py-0.5 text-xs font-bold text-warn">to re-verify</span>}
-            </div>
-            <h3 className="mt-2 font-display text-lg font-bold">{r.label}</h3>
-            <p className="mt-1 text-graphite">{r.message}</p>
-            {r.howToFix && r.verdict !== "GREEN" && (
-              <p className="mt-2 rounded-lg bg-papier px-3 py-2 text-[15px] text-nuit">
-                <span className="font-bold">{t("check.fix")}: </span>
-                {r.howToFix}
-              </p>
-            )}
-            {r.quote && (
-              <p className="mt-2 flex gap-2 text-sm italic text-graphite">
-                <Quote size={14} className="mt-0.5 shrink-0 text-encre" aria-hidden /> {r.quote}
-              </p>
-            )}
-            {r.verdict !== "GREEN" && <EvidenceCompare r={r} />}
-            <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-encre hover:underline">
-              {new URL(r.sourceUrl).hostname} · {t("source.checked", { date: formatChecked(r.checkedOn) })} <ExternalLink size={11} aria-hidden />
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div>
+        <h3 className="font-display text-xl font-bold">{t("check.attention", { n: attention.length })}</h3>
+        {attention.length ? (
+          <ul className="mt-3 space-y-3">
+            {attention.map((r, i) => (
+              <ResultItem key={r.ruleId} r={r} slots={slots} i={i} />
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-2 text-graphite">{t("check.attention.none")}</p>
+        )}
+      </div>
+
+      {passed.length > 0 && (
+        <details className="rounded-[var(--radius-card)] border border-brume bg-white p-4" open={passed.length <= 4}>
+          <summary className="cursor-pointer font-display text-lg font-bold text-nuit">{t("check.passed", { n: passed.length })}</summary>
+          <ul className="mt-3 space-y-3">
+            {passed.map((r, i) => (
+              <ResultItem key={r.ruleId} r={r} slots={slots} i={i} />
+            ))}
+          </ul>
+        </details>
+      )}
+
+      <div className="rounded-[var(--radius-card)] border border-brume bg-white p-4">
+        <h3 className="font-display text-lg font-bold">{t("check.readsum.title")}</h3>
+        <p className="mt-1 text-[15px] text-graphite">{t("check.readsum.d")}</p>
+        <ul className="mt-3 space-y-1.5 text-[15px]">
+          {checkedSlots.map((s) => {
+            const ex = extractions[s.id];
+            const keys = ex ? Object.keys(ex.fields) : [];
+            const unclear = ex ? keys.filter((k) => !ex.corrected.includes(k) && (ex.fields[k].confidence < MIN_CONFIDENCE || ex.unreadableFields.includes(k))).length : 0;
+            return (
+              <li key={s.id} className="flex flex-wrap gap-x-2">
+                <span className="font-semibold text-nuit">{s.label}:</span>
+                <span className="text-graphite">{ex ? t("check.readsum.line", { n: keys.length, c: ex.corrected.length, u: unclear }) : t("check.readsum.missing")}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
 
       <details className="rounded-[var(--radius-card)] border border-brume bg-white p-4">
         <summary className="cursor-pointer font-semibold text-nuit">{t("check.notchecked")}</summary>
@@ -186,7 +252,7 @@ function CheckInner({ packId }: { packId: string }) {
     fetchRuntimeConfig().then((c) => setTier(c.tier)).catch(() => setTier("free"));
   }, []);
 
-  if (!pack) return <p className="py-10 text-center text-graphite">Unknown check.</p>;
+  if (!pack) return <p className="py-10 text-center text-graphite">{t("check.unknown")}</p>;
   if (profile.journey === "refugee-first-steps") return <p className="py-10 text-center text-graphite">{t("letter.refugee")}</p>;
 
   const slots = requiredSlots(pack, profile, slotFilter);
@@ -247,6 +313,12 @@ function CheckInner({ packId }: { packId: string }) {
         <p className="mt-2 max-w-2xl text-lg text-graphite">{t("check.sub")}</p>
       </header>
 
+      {!listFits(pack.appliesTo, profile.journey) && (
+        <p role="note" className="rounded-[var(--radius-card)] border border-warn/25 bg-warn-bg px-4 py-3 font-semibold text-warn">
+          {t("check.notforyou", { who: pack.appliesTo.map((c) => t(`cat.${c}`)).join(", ") })}
+        </p>
+      )}
+
       {tier === "free" && (
         <div role="note" className="flex items-center gap-3 rounded-[var(--radius-card)] border border-warn/25 bg-warn-bg px-4 py-3 font-semibold text-warn">
           <FlaskConical size={20} aria-hidden /> {t("check.testmode")}
@@ -299,6 +371,7 @@ function CheckInner({ packId }: { packId: string }) {
                     accept="image/*,application/pdf"
                     className="sr-only"
                     tabIndex={-1}
+                    aria-hidden="true"
                     onChange={(e) => {
                       const f = e.target.files?.[0];
                       if (f) upload(slot, f);
@@ -341,7 +414,7 @@ function CheckInner({ packId }: { packId: string }) {
       </div>
 
       <div ref={reportRef} className="scroll-mt-24">
-        {report && !stale && <ReportCard report={report} slots={pack.slots} />}
+        {report && !stale && <ReportCard report={report} slots={pack.slots} extractions={extractions as Record<string, Extraction>} />}
       </div>
 
       <p className="text-sm text-none">

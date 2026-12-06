@@ -1,0 +1,117 @@
+{
+  "country": "CO",
+  "countryName": "Colombia",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "CO",
+      "local": "Alcaldía; births: Registraduría Nacional del Estado Civil",
+      "status": "draft",
+      "same": [
+        "Local council services"
+      ],
+      "differences": [
+        "Births in Colombia are registered with the Registraduría, not the alcaldía."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "CO",
+      "local": "Gobernación (department); Migración Colombia for foreigners",
+      "status": "draft",
+      "same": [
+        "Represents government in an area"
+      ],
+      "differences": [
+        "In France the préfecture handles residence permits."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "CO",
+      "local": "Registro civil de nacimiento",
+      "status": "draft",
+      "same": [
+        "Official record of birth"
+      ],
+      "differences": [
+        "France often asks for a full copy that names both parents. If it is not in French, a sworn translation is needed, and sometimes an apostille or legalisation."
+      ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "CO",
+      "local": "Certificado de antecedentes judiciales (Policía Nacional)",
+      "status": "draft",
+      "same": [
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the French national criminal record service. A Colombia certificate covers Colombia only."
+      ]
+    },
+    {
+      "termId": "ameli",
+      "country": "CO",
+      "local": "EPS, health insurer within the public system",
+      "status": "draft",
+      "same": [
+        "Pays back part of health costs"
+      ],
+      "differences": [
+        "Cover at home does not carry over. In France you register with French health insurance (Ameli)."
+      ]
+    },
+    {
+      "termId": "impots",
+      "country": "CO",
+      "local": "DIAN",
+      "status": "draft",
+      "same": [
+        "The national tax administration"
+      ],
+      "differences": [
+        "In France you file a yearly income return even with low or no income; the notice is often asked for by other offices."
+      ]
+    },
+    {
+      "termId": "caf",
+      "country": "CO",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No single office known that pays both family and housing aid as the CAF does (to confirm with a reviewer)."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "Municipio (alcalde)",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "Departamento (gobernador)",
+      "status": "draft"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "Migración Colombia (for foreigners)",
+      "status": "draft"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "",
+      "status": "none"
+    }
+  ],
+  "openPoints": [
+    "A reviewer from Colombia must confirm each local name before it is marked sourced."
+  ]
+}

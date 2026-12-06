@@ -40,3 +40,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 !.env.example
+.neon
+
+# Prisma generated client
+/src/generated/
+
+# private key for organisation enquiries (scripts/enquiry-keys.ts)
+enquiry-private-key*.json

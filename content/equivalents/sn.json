@@ -1,0 +1,112 @@
+{
+  "country": "SN",
+  "countryName": "Senegal",
+  "entries": [
+    {
+      "termId": "mairie",
+      "country": "SN",
+      "local": "Mairie (commune)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Run by an elected mayor and council",
+        "Keeps the civil registry (état civil) for the commune"
+      ],
+      "differences": [
+        "A Senegalese mairie cannot issue French civil records. French records come from the French mairie where the event was registered."
+      ]
+    },
+    {
+      "termId": "prefecture",
+      "country": "SN",
+      "local": "Préfecture (département); permits for foreigners: national police services (to confirm)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Represents the State in a département, headed by a préfet"
+      ],
+      "differences": [
+        "In France the préfecture also handles residence permits for foreigners. In Senegal that is not its usual role (Draft)."
+      ]
+    },
+    {
+      "termId": "acte-de-naissance",
+      "country": "SN",
+      "local": "Extrait d'acte de naissance (centre d'état civil)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Official record of birth, kept at the civil registry"
+      ],
+      "differences": [
+        "France often asks for a full copy (copie intégrale) that names both parents. A short extract may not be enough."
+      ]
+    },
+    {
+      "termId": "casier-judiciaire",
+      "country": "SN",
+      "local": "Extrait de casier judiciaire (court registry, greffe)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Lists convictions, or says there are none"
+      ],
+      "differences": [
+        "A French extract comes from the national criminal record service in France. A Senegalese extract covers Senegal only."
+      ]
+    },
+    {
+      "termId": "certificat-de-scolarite",
+      "country": "SN",
+      "local": "Certificat de scolarité (from your school or university)",
+      "status": "draft",
+      "same": [
+        "Same French name",
+        "Says you are enrolled at a school or university"
+      ],
+      "differences": [
+        "In France the certificate comes from your French school, for the current school year. One from home does not replace it."
+      ]
+    },
+    {
+      "termId": "attestation-d-hebergement",
+      "country": "SN",
+      "local": "",
+      "status": "none",
+      "same": [],
+      "differences": [
+        "No standard national form known. In France it is a signed letter from the person who hosts you (to confirm with a reviewer)."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "fr": "Mairie (commune)",
+      "role": "Local services, civil registry",
+      "local": "Commune (mairie)",
+      "status": "draft"
+    },
+    {
+      "fr": "Département",
+      "role": "Social aid, roads, schools (collèges)",
+      "local": "Département (State level, headed by a préfet)",
+      "status": "draft"
+    },
+    {
+      "fr": "Préfecture",
+      "role": "The State's office; residence permits",
+      "local": "Préfecture for State matters; national police services for permits (to confirm)",
+      "status": "draft"
+    },
+    {
+      "fr": "Région",
+      "role": "Transport, high schools (lycées), economy",
+      "local": "Région (headed by a gouverneur)",
+      "status": "draft"
+    }
+  ],
+  "openPoints": [
+    "Which service issues residence permits for foreigners in Senegal: a Senegalese reviewer must confirm the name.",
+    "Is there a standard hosting letter (attestation d'hébergement) in Senegal?"
+  ]
+}

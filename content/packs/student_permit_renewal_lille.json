@@ -2,6 +2,12 @@
   "id": "student_permit_renewal_lille",
   "title": "Student permit renewal (Lille)",
   "stepId": "s15-renew",
+  "version": 1,
+  "jurisdiction": "FR-59",
+  "authority": "Préfecture du Nord",
+  "appliesTo": [
+    "student"
+  ],
   "slots": [
     {
       "id": "passport",
@@ -63,7 +69,13 @@
       "severity": "error",
       "messageKey": "passport.present",
       "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17279",
-      "checkedOn": "2026-12-05"
+      "checkedOn": "2026-12-05",
+      "version": 1,
+      "jurisdiction": "FR",
+      "appliesTo": [
+        "student"
+      ],
+      "sourceLabel": "Service-Public.fr"
     },
     {
       "id": "R2",
@@ -74,7 +86,13 @@
       "severity": "error",
       "messageKey": "passport.notExpired",
       "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17279",
-      "checkedOn": "2026-12-05"
+      "checkedOn": "2026-12-05",
+      "version": 1,
+      "jurisdiction": "FR",
+      "appliesTo": [
+        "student"
+      ],
+      "sourceLabel": "Service-Public.fr"
     },
     {
       "id": "R3",
@@ -85,7 +103,13 @@
       "severity": "error",
       "messageKey": "permit.present",
       "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17279",
-      "checkedOn": "2026-12-05"
+      "checkedOn": "2026-12-05",
+      "version": 1,
+      "jurisdiction": "FR",
+      "appliesTo": [
+        "student"
+      ],
+      "sourceLabel": "Service-Public.fr"
     },
     {
       "id": "R4",
@@ -98,7 +122,13 @@
       "severity": "error",
       "messageKey": "name.match",
       "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17279",
-      "checkedOn": "2026-12-05"
+      "checkedOn": "2026-12-05",
+      "version": 1,
+      "jurisdiction": "FR",
+      "appliesTo": [
+        "student"
+      ],
+      "sourceLabel": "Service-Public.fr"
     },
     {
       "id": "R5a",
@@ -112,7 +142,13 @@
       "severity": "error",
       "messageKey": "address.recent",
       "sourceUrl": "https://www.nord.gouv.fr/Demarches/Titres-de-sejour",
-      "checkedOn": "2026-12-05"
+      "checkedOn": "2026-12-05",
+      "version": 1,
+      "jurisdiction": "FR-59",
+      "appliesTo": [
+        "student"
+      ],
+      "sourceLabel": "Préfecture du Nord"
     },
     {
       "id": "R5b",
@@ -125,7 +161,13 @@
       "severity": "error",
       "messageKey": "host.matchesAddress",
       "sourceUrl": "https://www.nord.gouv.fr/Demarches/Titres-de-sejour",
-      "checkedOn": "2026-12-05"
+      "checkedOn": "2026-12-05",
+      "version": 1,
+      "jurisdiction": "FR-59",
+      "appliesTo": [
+        "student"
+      ],
+      "sourceLabel": "Préfecture du Nord"
     },
     {
       "id": "R6",
@@ -136,7 +178,13 @@
       "severity": "error",
       "messageKey": "enrolment.year",
       "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17279",
-      "checkedOn": "2026-12-05"
+      "checkedOn": "2026-12-05",
+      "version": 1,
+      "jurisdiction": "FR",
+      "appliesTo": [
+        "student"
+      ],
+      "sourceLabel": "Service-Public.fr"
     },
     {
       "id": "R7",
@@ -150,7 +198,13 @@
       "severity": "warn",
       "messageKey": "resources.currency",
       "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17279",
-      "checkedOn": "2026-12-05"
+      "checkedOn": "2026-12-05",
+      "version": 1,
+      "jurisdiction": "FR",
+      "appliesTo": [
+        "student"
+      ],
+      "sourceLabel": "Service-Public.fr"
     },
     {
       "id": "R8",
@@ -161,7 +215,13 @@
       "severity": "error",
       "messageKey": "republic.signed",
       "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17279",
-      "checkedOn": "2026-12-05"
+      "checkedOn": "2026-12-05",
+      "version": 1,
+      "jurisdiction": "FR",
+      "appliesTo": [
+        "student"
+      ],
+      "sourceLabel": "Service-Public.fr"
     },
     {
       "id": "R9",
@@ -174,7 +234,13 @@
       "severity": "error",
       "messageKey": "name.match",
       "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17279",
-      "checkedOn": "2026-12-05"
+      "checkedOn": "2026-12-05",
+      "version": 1,
+      "jurisdiction": "FR",
+      "appliesTo": [
+        "student"
+      ],
+      "sourceLabel": "Service-Public.fr"
     },
     {
       "id": "R10",
@@ -186,7 +252,13 @@
       "sourceUrl": "https://www.nord.gouv.fr/Demarches/Titres-de-sejour",
       "checkedOn": "2026-12-05",
       "toReverify": true,
-      "quote": "The prefecture may ask for additional documents depending on your situation."
+      "quote": "The prefecture may ask for additional documents depending on your situation.",
+      "version": 1,
+      "jurisdiction": "FR-59",
+      "appliesTo": [
+        "student"
+      ],
+      "sourceLabel": "Préfecture du Nord"
     },
     {
       "id": "R11",
@@ -197,7 +269,13 @@
       "severity": "error",
       "messageKey": "host.signed",
       "sourceUrl": "https://www.nord.gouv.fr/Demarches/Titres-de-sejour",
-      "checkedOn": "2026-12-05"
+      "checkedOn": "2026-12-05",
+      "version": 1,
+      "jurisdiction": "FR-59",
+      "appliesTo": [
+        "student"
+      ],
+      "sourceLabel": "Préfecture du Nord"
     }
   ],
   "notChecked": [

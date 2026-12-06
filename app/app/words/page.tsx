@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Search, Check, Minus, Sparkles, ArrowRight } from "lucide-react";
+import { Search, Check, Minus, ArrowRight } from "lucide-react";
 import { Suspense } from "react";
 import { useAppStore } from "@/store/useAppStore";
 import { pickCopy, useMode, useT } from "@/store/hooks";
+import { TermExample } from "@/components/TermLink";
 import { countryPacks, glossary } from "@/lib/content";
 import { lookup, suggest, type LookupResult } from "@/lib/words/lookup";
 import { countryName } from "@/lib/countries";
@@ -13,49 +14,51 @@ import { StampReveal } from "@/components/StampReveal";
 import { CountryBadge } from "@/components/CountryBadge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { fetchRuntimeConfig } from "@/lib/upload";
+import { explainAvailable, fallbackEntries, requestExplanation, type ExplainOutcome } from "@/lib/words/explain";
+import { UnknownWordPanel, type UnknownWordState } from "@/components/UnknownWord";
 
-function ResultCard({ result, country, play }: { result: LookupResult; country: string; play: boolean }) {
+function ResultCard({ result, country, play, onPick }: { result: LookupResult; country: string; play: boolean; onPick: (fr: string) => void }) {
   const t = useT();
   const mode = useMode();
   const lang = useAppStore((s) => s.profile?.language ?? "en");
-  const [ai, setAi] = useState<{ state: "idle" | "loading" | "ok" | "fail"; text?: string }>({ state: "idle" });
+  const [ai, setAi] = useState<UnknownWordState>({ phase: "idle" });
   const cName = countryName(country, lang);
 
   if (result.kind === "unknown") {
     const ask = async () => {
-      setAi({ state: "loading" });
-      try {
-        const r = await fetch("/api/explain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ term: result.query, language: lang }) });
-        const j = await r.json();
-        setAi(r.ok ? { state: "ok", text: j.plain } : { state: "fail" });
-      } catch {
-        setAi({ state: "fail" });
-      }
+      setAi({ phase: "loading" });
+      // Skip the request when the server says AI explanations are off: no failed call, same notice.
+      const cfg = await fetchRuntimeConfig().catch(() => null);
+      const outcome: ExplainOutcome = explainAvailable(cfg) ? await requestExplanation(result.query, lang) : { kind: "off" };
+      setAi({ phase: "done", outcome });
     };
     return (
-      <div className="rounded-2xl border border-dashed border-brume bg-white p-6">
-        <p className="font-display text-2xl font-bold">“{result.query}”</p>
-        <p className="mt-2 text-graphite">This word is not in our checked list.</p>
-        {ai.state === "idle" && (
-          <button type="button" onClick={ask} className={cn(buttonVariants({ variant: "secondary" }), "mt-4")}>
-            <Sparkles size={16} aria-hidden /> {t("words.ask")}
-          </button>
-        )}
-        {ai.state === "loading" && <p className="mt-4 text-graphite">…</p>}
-        {ai.state === "ok" && (
-          <div className="mt-4 rounded-lg bg-warn-bg p-4">
-            <p className="text-sm font-bold text-warn">{t("words.ai")}</p>
-            <p className="mt-1 text-nuit">{ai.text}</p>
-          </div>
-        )}
-        {ai.state === "fail" && <p className="mt-4 rounded-lg bg-none-bg p-3 text-nuit">{t("words.aifail")}</p>}
-      </div>
+      <UnknownWordPanel
+        query={result.query}
+        state={ai}
+        entries={fallbackEntries(result.query, glossary, countryPacks, country)}
+        plainOf={(e) => pickCopy(e.term.plain, mode)}
+        onAsk={ask}
+        onPick={onPick}
+        labels={{
+          notInList: t("words.notinlist"),
+          ask: t("words.ask"),
+          aiLabel: t("words.ai"),
+          off: t("words.aioff"),
+          offHint: t("words.aioff.d"),
+          failed: t("words.aifail"),
+          closest: t("words.fallback"),
+          closestIn: (local) => t("words.closestpair", { country: cName, local }),
+        }}
+      />
     );
   }
 
   const term = result.term;
-  const eq = result.kind === "equivalent" ? result.equivalent : undefined;
-  const hasEq = eq && eq.status !== "none";
+  // lookup() only returns "equivalent" when there is a local name to show.
+  const eq = result.kind === "equivalent" || result.kind === "related" ? result.equivalent : undefined;
+  const hasEq = !!eq;
 
   return (
     <article className="overflow-hidden rounded-2xl border border-brume bg-white">
@@ -78,47 +81,50 @@ function ResultCard({ result, country, play }: { result: LookupResult; country: 
             </p>
           </div>
           <div>
-            <p className="text-sm font-semibold text-none">Plain words</p>
+            <p className="text-sm font-semibold text-none">{t("words.plain")}</p>
             <p className="mt-1 text-[17px] text-nuit">{pickCopy(term.plain, mode)}</p>
           </div>
         </div>
+        <TermExample term={term} className="text-[15px]" />
 
         {eq ? (
           <div className="rounded-[var(--radius-card)] bg-papier p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-semibold text-graphite">{t("words.closest", { country: cName })}</p>
+              <p className="font-semibold text-graphite">{result.kind === "related" ? t("words.closest.via", { country: cName, term: result.via.fr }) : t("words.closest", { country: cName })}</p>
               <EqStatusChip status={eq.status} />
             </div>
-            {hasEq ? (
-              <>
-                <p className="mt-1 font-display text-2xl font-bold text-nuit">{eq.local}</p>
-                <p className="mt-1 text-sm text-none">{t("step.closest")}</p>
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <h3 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-ok">
-                      <Check size={14} strokeWidth={3} aria-hidden /> {t("words.same")}
-                    </h3>
-                    <ul className="mt-2 space-y-1.5 text-[15px] text-nuit">
-                      {eq.same.length ? eq.same.map((s) => <li key={s}>{s}</li>) : <li className="text-none">—</li>}
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-warn">
-                      <Minus size={14} strokeWidth={3} aria-hidden /> {t("words.different")}
-                    </h3>
-                    <ul className="mt-2 space-y-1.5 text-[15px] text-nuit">
-                      {eq.differences.length ? eq.differences.map((s) => <li key={s}>{s}</li>) : <li className="text-none">—</li>}
-                    </ul>
-                  </div>
-                </div>
-              </>
-            ) : (
-              <p className="mt-2 text-lg text-nuit">{t("words.noeq")}</p>
+            <p className="mt-1 font-display text-2xl font-bold text-nuit">{eq.local}</p>
+            <p className="mt-1 text-sm text-none">{t("step.closest")}</p>
+            {result.kind === "related" && (
+              <p className="mt-2 text-[15px] text-graphite" data-testid="via-note">
+                {t("words.via", { term: term.fr, via: result.via.fr })}
+              </p>
             )}
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div>
+                <h3 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-ok">
+                  <Check size={14} strokeWidth={3} aria-hidden /> {t("words.same")}
+                </h3>
+                <ul className="mt-2 space-y-1.5 text-[15px] text-nuit">
+                  {eq.same.length ? eq.same.map((s) => <li key={s}>{s}</li>) : <li className="text-none">—</li>}
+                </ul>
+              </div>
+              <div>
+                <h3 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-warn">
+                  <Minus size={14} strokeWidth={3} aria-hidden /> {t("words.different")}
+                </h3>
+                <ul className="mt-2 space-y-1.5 text-[15px] text-nuit">
+                  {eq.differences.length ? eq.differences.map((s) => <li key={s}>{s}</li>) : <li className="text-none">—</li>}
+                </ul>
+              </div>
+            </div>
             <p className="mt-4 text-sm text-none">{eq.reviewedBy ? t("words.checkedby", { name: eq.reviewedBy }) : t("words.notreviewed", { country: cName })}</p>
           </div>
         ) : (
-          <p className="rounded-[var(--radius-card)] bg-papier p-5 text-lg text-nuit">{t("words.noeq")}</p>
+          <div className="rounded-[var(--radius-card)] bg-papier p-5" data-testid="no-equivalent">
+            <p className="text-lg text-nuit">{t("words.noeq", { country: cName })}</p>
+            {result.kind === "glossary" && result.note && <p className="mt-2 text-[15px] text-graphite">{result.note}</p>}
+          </div>
         )}
         {term.note && term.redFlag && <p className="rounded-lg bg-bad-bg p-3 font-semibold text-bad">{term.note}</p>}
       </div>
@@ -144,10 +150,10 @@ function WhoDoesWhat({ country }: { country: string }) {
           <thead className="bg-papier text-sm text-graphite">
             <tr>
               <th scope="col" className="px-5 py-3 font-semibold">France</th>
-              <th scope="col" className="px-5 py-3 font-semibold">Does</th>
+              <th scope="col" className="px-5 py-3 font-semibold">{t("words.does")}</th>
               <th scope="col" className="px-5 py-3 font-semibold">{countryName(country, lang)}</th>
               <th scope="col" className="px-5 py-3 font-semibold">
-                <span className="sr-only">Status</span>
+                <span className="sr-only">{t("words.status")}</span>
               </th>
             </tr>
           </thead>
@@ -246,7 +252,7 @@ function WordsInner() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
         <div className="space-y-6" aria-live="polite">
           {result ? (
-            <ResultCard result={result} country={country} play={play} />
+            <ResultCard key={submitted} result={result} country={country} play={play} onPick={run} />
           ) : (
             <div className="rounded-2xl border border-brume bg-white p-6">
               <p className="text-lg text-graphite">{t("words.search")}</p>
@@ -269,7 +275,7 @@ function WordsInner() {
               <CountryBadge code={country} dark className="h-10 min-w-12 text-base" />
               <span className="font-display text-xl font-bold text-white">{cName}</span>
             </div>
-            <p className="mt-3 text-sm text-white/75">{pack ? `${pack.entries.length} pairs · ${pack.entries.filter((e) => e.status === "sourced").length} sourced` : t("onb.q3.nopack")}</p>
+            <p className="mt-3 text-sm text-white/75">{pack ? t("words.pairs", { n: pack.entries.length, s: pack.entries.filter((e) => e.status === "sourced").length }) : t("onb.q3.nopack")}</p>
           </section>
           {recent.length > 0 && (
             <section className="rounded-2xl border border-brume bg-white p-5">

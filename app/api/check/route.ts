@@ -14,7 +14,7 @@ const Body = z.object({
 
 /** The code decides: the same pure evaluate() the browser uses. */
 export async function POST(req: Request) {
-  const g = guard(req);
+  const g = await guard(req);
   if (g) return errorJson(g);
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return errorJson({ status: 400, code: "BAD_REQUEST", message: "The request was not understood." });
