@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { CalendarCheck, Route, BookOpenText, UserRound, ScanSearch, Mail } from "lucide-react";
+import { CalendarCheck, Route, BookOpenText, UserRound, ScanSearch, Mail, MessageCircleQuestion } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { useHydrated, useMode, useT } from "@/store/hooks";
 import { Logo } from "./Logo";
@@ -15,6 +15,7 @@ const NAV = [
   { href: "/app", key: "nav.today", Icon: CalendarCheck },
   { href: "/app/path", key: "nav.path", Icon: Route },
   { href: "/app/words", key: "nav.words", Icon: BookOpenText },
+  { href: "/app/ask", key: "nav.ask", Icon: MessageCircleQuestion },
   { href: "/app/me", key: "nav.me", Icon: UserRound },
 ] as const;
 const EXTRA = [
@@ -166,7 +167,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Bottom nav (mobile) */}
       <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 border-t border-brume bg-white/95 backdrop-blur lg:hidden">
-        <ul className="mx-auto grid max-w-md grid-cols-4">
+        <ul className="mx-auto grid max-w-lg grid-cols-5">
           {NAV.map(({ href, key, Icon }) => (
             <li key={href}>
               <Link

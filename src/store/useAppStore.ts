@@ -29,6 +29,30 @@ export const LetterStep = z.object({
 });
 export type LetterStep = z.infer<typeof LetterStep>;
 
+/** One turn with the assistant. An answer keeps the snippet ids it was built from, not copies. */
+export const ChatMessage = z.object({
+  id: z.string(),
+  role: z.enum(["user", "assistant"]),
+  text: z.string().max(4000),
+  at: z.string(),
+  /** For an answer: the question it answers (snippets are rebuilt from it). */
+  question: z.string().max(600).optional(),
+  mode: z.enum(["rules", "ai", "handoff", "nothing"]).optional(),
+  snippetIds: z.array(z.string()).default([]),
+  followUps: z.array(z.string()).default([]),
+  /** Why an AI answer is not shown: off, failed, refused by the checks, busy. */
+  aiNote: z.enum(["off", "error", "invalid", "busy"]).optional(),
+});
+export type ChatMessage = z.infer<typeof ChatMessage>;
+
+export const Conversation = z.object({
+  id: z.string(),
+  title: z.string().max(80),
+  createdOn: z.string(),
+  messages: z.array(ChatMessage).max(80),
+});
+export type Conversation = z.infer<typeof Conversation>;
+
 const Persisted = z.object({
   version: z.literal(1),
   profile: Profile.nullable(),
@@ -41,6 +65,10 @@ const Persisted = z.object({
   profilingDismissed: z.boolean(),
   /** Problems the person reported. They reroute the plan. Device only. */
   issues: z.array(Issue).default([]),
+  /** Assistant conversations. Device only; deleted with "Erase everything". */
+  conversations: z.array(Conversation).max(30).default([]),
+  /** When the person agreed that assistant questions may go to the AI service. */
+  assistantConsentOn: z.string().optional(),
 });
 type Persisted = z.infer<typeof Persisted>;
 
@@ -63,6 +91,12 @@ type Actions = {
   loadSample: () => void;
   setMode: (m: UiMode) => void;
   setLanguage: (l: Language) => void;
+  startConversation: (title: string) => string;
+  addMessage: (conversationId: string, m: ChatMessage) => void;
+  updateMessage: (conversationId: string, messageId: string, patch: Partial<ChatMessage>) => void;
+  deleteConversation: (id: string) => void;
+  clearConversations: () => void;
+  setAssistantConsent: (on: boolean) => void;
 };
 
 export type AppState = Persisted & { planVersion: number } & Actions;
@@ -78,6 +112,8 @@ const empty: Persisted = {
   recentWords: [],
   profilingDismissed: false,
   issues: [],
+  conversations: [],
+  assistantConsentOn: undefined,
 };
 
 const pick = (s: AppState): Persisted => ({
@@ -91,6 +127,8 @@ const pick = (s: AppState): Persisted => ({
   recentWords: s.recentWords,
   profilingDismissed: s.profilingDismissed,
   issues: s.issues,
+  conversations: s.conversations,
+  assistantConsentOn: s.assistantConsentOn,
 });
 
 export const useAppStore = create<AppState>()(
@@ -156,6 +194,22 @@ export const useAppStore = create<AppState>()(
         }),
       setMode: (uiMode) => get().patchProfile({ uiMode }),
       setLanguage: (language) => get().patchProfile({ language }),
+      startConversation: (title) => {
+        const id = `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+        const c: Conversation = { id, title: title.slice(0, 80), createdOn: new Date().toISOString(), messages: [] };
+        // Newest first; keep the 30 most recent.
+        set({ conversations: [c, ...get().conversations].slice(0, 30) });
+        return id;
+      },
+      addMessage: (cid, m) =>
+        set({ conversations: get().conversations.map((c) => (c.id === cid ? { ...c, messages: [...c.messages, m].slice(-80) } : c)) }),
+      updateMessage: (cid, mid, patch) =>
+        set({
+          conversations: get().conversations.map((c) => (c.id === cid ? { ...c, messages: c.messages.map((m) => (m.id === mid ? { ...m, ...patch } : m)) } : c)),
+        }),
+      deleteConversation: (id) => set({ conversations: get().conversations.filter((c) => c.id !== id) }),
+      clearConversations: () => set({ conversations: [] }),
+      setAssistantConsent: (on) => set({ assistantConsentOn: on ? new Date().toISOString().slice(0, 10) : undefined }),
     }),
     {
       name: "cachet",

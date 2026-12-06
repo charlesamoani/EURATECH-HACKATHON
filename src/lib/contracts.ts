@@ -447,6 +447,8 @@ export const ApiErrorCode = z.enum([
   "AI_ERROR",
   "NOT_CONFIGURED",
   "NOT_FOUND",
+  "RED_FLAG",
+  "AI_INVALID",
 ]);
 export const ApiError = z.object({ error: z.object({ code: ApiErrorCode, message: z.string() }) });
 export type ApiError = z.infer<typeof ApiError>;
