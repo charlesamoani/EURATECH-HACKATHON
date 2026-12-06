@@ -255,6 +255,12 @@ export const GlossaryTerm = z.object({
   forms: z.array(z.string()).default([]),
   /** false: never link this term inside step copy (too common a word). */
   link: z.boolean().default(true),
+  /**
+   * Broader terms whose country comparison also tells you something about this one
+   * (CPAM is the local office of Ameli). Used only when a pack has no line for the term
+   * itself, and always shown as "through <related term>", never as this term's equivalent.
+   */
+  related: z.array(z.string()).default([]),
 });
 export type GlossaryTerm = z.infer<typeof GlossaryTerm>;
 export const GlossaryFile = z.array(GlossaryTerm);

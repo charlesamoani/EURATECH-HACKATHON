@@ -159,6 +159,9 @@ Choices made where the brief left room. The simpler option was taken each time.
 - The API accepts a request whose origin is the site's own host, so Vercel preview deployments work without listing each address. Same-origin GETs, which carry no Origin header, are accepted on the browser's `Sec-Fetch-Site: same-origin`.
 - `Referrer-Policy: same-origin`: official sites linked from Cachet receive no referrer.
 - `/app/` and `/api/` are excluded from search engines; the app holds nothing to index.
+- Product pass (December 2026): the brief arrived with parts of section 3 (country intelligence) and section 4 (the AI assistant) cut off. Section 3 was read as "no country is hard-coded in the interface; comparisons come from the registry for any country, and an unsupported one is said plainly". Section 4 was read from the list that did arrive (personalised answers, follow-up questions, sources, several languages, loading, error and retry states, delete and clear).
+- Country intelligence lives in `src/lib/country/intel.ts` and reads only the packs and the country document rules. The landing "Words" card is now `CountryCompareCard`: it shows the best line of the chosen country's pack (a sourced one first, a draft one labelled as draft) and says so when a country has no pack. It starts on the person's own country when they have one, otherwise on the pack with the most sourced lines. No `"GH"` default remains in the interface; a missing nationality means "no pack".
+- Glossary terms can name broader `related` terms. When a pack has no line for a term, the lookup tries the related term and says so ("CPAM is part of Ameli, so this is the closest equivalent of Ameli"); it is never shown as the term's own equivalent. Only CPAM and Carte Vitale point at Ameli for now.
 - Recommendations ("Cachet noticed") are fixed rules over the plan and the profile. Each shows why it appears. They never show an amount or a date that is not already on a step.
 
 ## Open items

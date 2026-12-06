@@ -353,6 +353,9 @@
     },
     "steps": [
       "s08-ameli"
+    ],
+    "related": [
+      "ameli"
     ]
   },
   {
@@ -821,7 +824,10 @@
       "fr": "Envoyez le formulaire à votre CPAM.",
       "en": "Send the form to your local health insurance office."
     },
-    "steps": []
+    "steps": [],
+    "related": [
+      "ameli"
+    ]
   },
   {
     "id": "attestation-de-droits",

@@ -34,7 +34,7 @@ export function WordChip({ termId, className }: { termId: string; className?: st
 export function WordSheet({ termId, onClose }: { termId: string; onClose: () => void }) {
   const t = useT();
   const mode = useMode();
-  const country = useAppStore((s) => s.profile?.nationality ?? "GH");
+  const country = useAppStore((s) => s.profile?.nationality ?? "");
   const lang = useAppStore((s) => s.profile?.language ?? "en");
   const ref = useRef<HTMLDialogElement>(null);
   const term = glossary.find((g) => g.id === termId)!;
@@ -66,10 +66,14 @@ export function WordSheet({ termId, onClose }: { termId: string; onClose: () => 
         </div>
         <p className="mt-5 text-lg text-nuit">{pickCopy(term.plain, mode)}</p>
         <TermExample term={term} className="mt-4 text-[15px]" />
-        {res.kind === "equivalent" && (
+        {(res.kind === "equivalent" || res.kind === "related") && (
           <div className="mt-5 rounded-[var(--radius-card)] bg-papier p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-sm font-semibold text-graphite">{t("words.closest", { country: countryName(country, lang) })}</span>
+              <span className="text-sm font-semibold text-graphite">
+                {res.kind === "related"
+                  ? t("words.closest.via", { country: countryName(country, lang), term: res.via.fr })
+                  : t("words.closest", { country: countryName(country, lang) })}
+              </span>
               <EqStatusChip status={res.equivalent.status} />
             </div>
             <p className="mt-1 font-display text-xl font-bold">

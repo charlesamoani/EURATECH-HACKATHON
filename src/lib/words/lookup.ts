@@ -13,6 +13,8 @@ export type NoEquivalentReason = "none" | "noentry" | "nopack";
 
 export type LookupResult =
   | { kind: "equivalent"; term: GlossaryTerm; equivalent: Equivalent }
+  /** No line for the term itself, but a broader term has one (CPAM through Ameli). */
+  | { kind: "related"; term: GlossaryTerm; via: GlossaryTerm; equivalent: Equivalent }
   | { kind: "glossary"; term: GlossaryTerm; reason: NoEquivalentReason; note?: string }
   | { kind: "unknown"; query: string; aiOption: true; closest: GlossaryTerm[] };
 
@@ -73,7 +75,14 @@ export function lookup(query: string, country: string, glossary: GlossaryTerm[],
   const pack = packs[(country ?? "").toUpperCase()];
   if (!pack) return { kind: "glossary", term, reason: "nopack" };
   const eq = pack.entries.find((e) => e.termId === term.id);
-  if (!eq) return { kind: "glossary", term, reason: "noentry" };
+  if (!eq) {
+    for (const id of term.related) {
+      const via = glossary.find((g) => g.id === id);
+      const viaEq = pack.entries.find((e) => e.termId === id);
+      if (via && isUsableEquivalent(viaEq)) return { kind: "related", term, via, equivalent: viaEq! };
+    }
+    return { kind: "glossary", term, reason: "noentry" };
+  }
   if (isUsableEquivalent(eq)) return { kind: "equivalent", term, equivalent: eq };
   const note = eq.differences[0];
   return note ? { kind: "glossary", term, reason: "none", note } : { kind: "glossary", term, reason: "none" };

@@ -57,7 +57,7 @@ function ResultCard({ result, country, play, onPick }: { result: LookupResult; c
 
   const term = result.term;
   // lookup() only returns "equivalent" when there is a local name to show.
-  const eq = result.kind === "equivalent" ? result.equivalent : undefined;
+  const eq = result.kind === "equivalent" || result.kind === "related" ? result.equivalent : undefined;
   const hasEq = !!eq;
 
   return (
@@ -81,7 +81,7 @@ function ResultCard({ result, country, play, onPick }: { result: LookupResult; c
             </p>
           </div>
           <div>
-            <p className="text-sm font-semibold text-none">Plain words</p>
+            <p className="text-sm font-semibold text-none">{t("words.plain")}</p>
             <p className="mt-1 text-[17px] text-nuit">{pickCopy(term.plain, mode)}</p>
           </div>
         </div>
@@ -90,11 +90,16 @@ function ResultCard({ result, country, play, onPick }: { result: LookupResult; c
         {eq ? (
           <div className="rounded-[var(--radius-card)] bg-papier p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-semibold text-graphite">{t("words.closest", { country: cName })}</p>
+              <p className="font-semibold text-graphite">{result.kind === "related" ? t("words.closest.via", { country: cName, term: result.via.fr }) : t("words.closest", { country: cName })}</p>
               <EqStatusChip status={eq.status} />
             </div>
             <p className="mt-1 font-display text-2xl font-bold text-nuit">{eq.local}</p>
             <p className="mt-1 text-sm text-none">{t("step.closest")}</p>
+            {result.kind === "related" && (
+              <p className="mt-2 text-[15px] text-graphite" data-testid="via-note">
+                {t("words.via", { term: term.fr, via: result.via.fr })}
+              </p>
+            )}
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <div>
                 <h3 className="flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-ok">
@@ -145,10 +150,10 @@ function WhoDoesWhat({ country }: { country: string }) {
           <thead className="bg-papier text-sm text-graphite">
             <tr>
               <th scope="col" className="px-5 py-3 font-semibold">France</th>
-              <th scope="col" className="px-5 py-3 font-semibold">Does</th>
+              <th scope="col" className="px-5 py-3 font-semibold">{t("words.does")}</th>
               <th scope="col" className="px-5 py-3 font-semibold">{countryName(country, lang)}</th>
               <th scope="col" className="px-5 py-3 font-semibold">
-                <span className="sr-only">Status</span>
+                <span className="sr-only">{t("words.status")}</span>
               </th>
             </tr>
           </thead>
@@ -270,7 +275,7 @@ function WordsInner() {
               <CountryBadge code={country} dark className="h-10 min-w-12 text-base" />
               <span className="font-display text-xl font-bold text-white">{cName}</span>
             </div>
-            <p className="mt-3 text-sm text-white/75">{pack ? `${pack.entries.length} pairs · ${pack.entries.filter((e) => e.status === "sourced").length} sourced` : t("onb.q3.nopack")}</p>
+            <p className="mt-3 text-sm text-white/75">{pack ? t("words.pairs", { n: pack.entries.length, s: pack.entries.filter((e) => e.status === "sourced").length }) : t("onb.q3.nopack")}</p>
           </section>
           {recent.length > 0 && (
             <section className="rounded-2xl border border-brume bg-white p-5">

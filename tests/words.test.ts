@@ -147,7 +147,8 @@ describe("packs for many countries", () => {
     }
   });
   it("names local things for a few countries, and flags false friends", () => {
-    expect(lookup("CPAM", "MA", glossary, countryPacks).kind).toBe("glossary");
+    // No CPAM line in the Morocco pack: the answer goes through Ameli, and says so.
+    expect(lookup("CPAM", "MA", glossary, countryPacks)).toMatchObject({ kind: "related", via: { id: "ameli" } });
     const ma = lookup("ameli", "MA", glossary, countryPacks);
     expect(ma.kind === "equivalent" && ma.equivalent.local).toMatch(/CNSS/);
     const br = lookup("mairie", "BR", glossary, countryPacks);

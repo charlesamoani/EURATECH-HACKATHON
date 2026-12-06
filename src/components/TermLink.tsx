@@ -126,7 +126,7 @@ export function TermLink({ termId, text }: { termId: string; text: string }) {
 function TermCard({ termId, onClose }: { termId: string; onClose: () => void }) {
   const t = useT();
   const mode = useMode();
-  const country = useAppStore((s) => s.profile?.nationality ?? "GH");
+  const country = useAppStore((s) => s.profile?.nationality ?? "");
   const lang = useAppStore((s) => s.profile?.language ?? "en");
   const term = glossary.find((g) => g.id === termId)!;
   const res = lookup(term.fr, country, glossary, countryPacks);
@@ -140,10 +140,13 @@ function TermCard({ termId, onClose }: { termId: string; onClose: () => void }) 
       </div>
       <p className="mt-3 text-[15px] text-nuit">{pickCopy(term.plain, mode)}</p>
       <TermExample term={term} className="mt-3 text-[14px]" />
-      <p className={cn("mt-3 text-[14px]", res.kind === "equivalent" ? "text-nuit" : "text-graphite")} data-testid="term-country">
-        {res.kind === "equivalent" ? (
+      <p className={cn("mt-3 text-[14px]", res.kind === "equivalent" || res.kind === "related" ? "text-nuit" : "text-graphite")} data-testid="term-country">
+        {res.kind === "equivalent" || res.kind === "related" ? (
           <>
-            {t("words.closest", { country: countryName(country, lang) })}:{" "}
+            {res.kind === "related"
+              ? t("words.closest.via", { country: countryName(country, lang), term: res.via.fr })
+              : t("words.closest", { country: countryName(country, lang) })}
+            :{" "}
             <span className="font-semibold">
               <span className="highlight">{res.equivalent.local}</span>
             </span>
