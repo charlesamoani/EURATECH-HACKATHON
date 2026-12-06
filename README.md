@@ -166,6 +166,9 @@ Choices made where the brief left room. The simpler option was taken each time.
 - Conversations are kept on the device (at most 30, 80 messages each), can be deleted one by one or all at once, and go with "Erase everything". An answer stores the ids of its snippets, not copies, so a corrected fact shows up in old answers too.
 - The hand-off links are now national (La Cimade, France Services, justice.fr, Allo Service Public) instead of Lille-only.
 - Country names in the landing picker are filled in after hydration, because Node and the browser name some countries differently ("Hong Kong SAR China" / "Hong Kong").
+- Every checker rule now carries `version`, `jurisdiction` (`FR` national, `FR-59` for the Nord préfecture list), `appliesTo` (student, employee, family, entrepreneur, refugee, all), `sourceUrl`, `sourceLabel` and `checkedOn`; packs carry a version and the authority that decides. Reports keep the version of each rule they used. Raise `version` whenever a rule's logic or source changes.
+- When a list is written for another category (for example the student renewal list opened from a worker journey), the check says so and points to the official page. It never drops a rule: the same documents give the same report whoever runs it.
+- The report keeps three things apart: items to review, checks that passed, and what the AI read (values read, corrected by you, unclear). It says plainly that it is not a decision and who decides.
 - Recommendations ("Cachet noticed") are fixed rules over the plan and the profile. Each shows why it appears. They never show an amount or a date that is not already on a step.
 
 ## Open items

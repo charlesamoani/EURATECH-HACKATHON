@@ -321,6 +321,13 @@ export const DocumentSlot = z.object({
 });
 export type DocumentSlot = z.infer<typeof DocumentSlot>;
 
+/** Who a rule is written for. "all" means anyone on that procedure. */
+export const UserCategory = z.enum(["student", "employee", "family", "entrepreneur", "refugee", "all"]);
+export type UserCategory = z.infer<typeof UserCategory>;
+
+/** "FR" for a national rule, "FR-59" for one department's préfecture list. */
+export const Jurisdiction = z.string().regex(/^FR(-[0-9AB]{2,3})?$/);
+
 export const Rule = z.object({
   id: z.string(),
   label: z.string(),
@@ -342,6 +349,11 @@ export const Rule = z.object({
   checkedOn: ISODate,
   quote: z.string().optional(),
   toReverify: z.boolean().optional(),
+  /** Raised each time the rule's logic or source changes, so a report says which rule it used. */
+  version: z.number().int().min(1).default(1),
+  jurisdiction: Jurisdiction.default("FR"),
+  appliesTo: z.array(UserCategory).min(1).default(["all"]),
+  sourceLabel: z.string().optional(),
 });
 export type Rule = z.infer<typeof Rule>;
 
@@ -352,6 +364,11 @@ export const Pack = z.object({
   slots: z.array(DocumentSlot),
   rules: z.array(Rule),
   notChecked: z.array(z.string()),
+  version: z.number().int().min(1).default(1),
+  jurisdiction: Jurisdiction.default("FR"),
+  /** Who decides on this file (the list belongs to them, not to Cachet). */
+  authority: z.string().optional(),
+  appliesTo: z.array(UserCategory).min(1).default(["all"]),
 });
 export type Pack = z.infer<typeof Pack>;
 
@@ -395,6 +412,11 @@ export const RuleResult = z.object({
   checkedOn: ISODate,
   quote: z.string().optional(),
   toReverify: z.boolean().optional(),
+  /** Which rule version decided this line (optional: reports saved before versions existed). */
+  ruleVersion: z.number().int().optional(),
+  jurisdiction: z.string().optional(),
+  appliesTo: z.array(UserCategory).optional(),
+  sourceLabel: z.string().optional(),
 });
 export type RuleResult = z.infer<typeof RuleResult>;
 
@@ -406,6 +428,9 @@ export const Report = z.object({
   noBlockingIssues: z.boolean(),
   reviewCount: z.number(),
   notChecked: z.array(z.string()),
+  packVersion: z.number().int().optional(),
+  jurisdiction: z.string().optional(),
+  authority: z.string().optional(),
 });
 export type Report = z.infer<typeof Report>;
 

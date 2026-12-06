@@ -5,12 +5,13 @@ import type { Extraction, Pack, Rule } from "@/lib/contracts";
 
 const D = "2026-12-05";
 const rule = (r: Partial<Rule> & Pick<Rule, "id" | "check" | "slot">): Rule => ({
-  label: r.id, severity: "error", messageKey: "name.match", sourceUrl: "https://example.org", checkedOn: D, ...r,
+  label: r.id, severity: "error", messageKey: "name.match", sourceUrl: "https://example.org", checkedOn: D,
+  version: 1, jurisdiction: "FR", appliesTo: ["all"], ...r,
 });
 const pack = (rules: Rule[], slots = ["a", "b"]): Pack => ({
   id: "t", title: "t", stepId: "x",
   slots: slots.map((id) => ({ id, docType: "other", label: id, icon: "document" })),
-  rules, notChecked: [],
+  rules, notChecked: [], version: 1, jurisdiction: "FR", appliesTo: ["all"],
 });
 const ex = (fields: Record<string, [string | null, number]>, extra: Partial<Extraction> = {}): Extraction => ({
   docType: "other", fields: Object.fromEntries(Object.entries(fields).map(([k, [value, confidence]]) => [k, { value, confidence }])), unreadableFields: [], corrected: [], ...extra,
